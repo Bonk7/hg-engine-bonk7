@@ -133,6 +133,9 @@ scrdef EchoOnix
 scrdef EchoLow
 scrdef EchoHigh
 scrdef EchoMiddle
+#define ROUTE_ACE(route, ...) scrdef RouteAce##route
+#include "../route_aces.def"
+#undef ROUTE_ACE
 scrdef_end
 
 CenterServices:
@@ -2299,3 +2302,4 @@ FalknerMegaGate:
 
 #include "event_quests.inc"
 #include "union_echo.inc"
+#include "route_aces.inc"

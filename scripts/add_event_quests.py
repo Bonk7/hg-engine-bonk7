@@ -19,3 +19,14 @@ if __name__ == "__main__":
         (292, 5, 7, 99, 2185),   # Ruins of Alph research center
     ):
         add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, script)
+
+    source = Path(__file__).resolve().parents[1] / "data/route_aces.def"
+    rows = [line.removeprefix("ROUTE_ACE(").removesuffix(")").split(", ")
+            for line in source.read_text().splitlines() if line.startswith("ROUTE_ACE(")]
+    routes = [int(row[0]) for row in rows]
+    if routes != [route for route in range(1, 49) if route != 23]:
+        raise ValueError("Expected one Ace per HeartGold route in script order")
+    for index, row in enumerate(rows):
+        bank, x, z = map(int, row[1:4])
+        sprite = {"M": 324, "F": 327}[row[5]]
+        add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, 2192 + index)

@@ -769,6 +769,23 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         VarSet(ctx->fsys, 0x8005, EventQuest_GiveGift(ctx, arg0));
         break;
 
+    case 31: {
+        u16 route = VarGet(ctx->fsys, 0x8004);
+        if (route == 0 || route > 48)
+            break;
+        u16 word = (route - 1) / 16;
+        u16 bit = 1u << ((route - 1) % 16);
+        u16 won = VarGet(ctx->fsys, VAR_ROUTE_ACE_WON + word);
+        u16 claimed = VarGet(ctx->fsys, VAR_ROUTE_ACE_CLAIMED + word);
+        if (arg0 == 1)
+            VarSet(ctx->fsys, VAR_ROUTE_ACE_WON + word, won | bit);
+        else if (arg0 == 2)
+            VarSet(ctx->fsys, VAR_ROUTE_ACE_CLAIMED + word, claimed | bit);
+        else
+            VarSet(ctx->fsys, 0x800C, (claimed & bit) ? 2 : ((won & bit) != 0));
+        break;
+    }
+
     case SCRIPT_NEW_CMD_REFRESH_APPEARANCE:
         PlayerAvatar_ReloadWalkingSprite(ctx->fsys->playerAvatar);
         break;

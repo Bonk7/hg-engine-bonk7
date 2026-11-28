@@ -31558,6 +31558,21 @@ const TrainerData sTrainerData[] = {
     },
 
 #include "../build/mega_research_trainers.inc"
+#define ROUTE_ACE(route, bank, x, z, person, sex, lvl, first, second, third, prize) \
+    [779 + route - (route > 23)] = { \
+        .name = #person, \
+        .data = {.trainerType = TRAINER_DATA_TYPE_ITEMS, .trainerClass = TRAINERCLASS_ACE_TRAINER_##sex##_GS, \
+                 .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE, .battleType = SINGLE_BATTLE}, \
+        .party = { \
+            {.ivs = 75, .level = lvl - 2, .species = SPECIES_##first}, \
+            {.ivs = 75, .level = lvl - (SPECIES_##third != SPECIES_NONE), .species = SPECIES_##second, \
+             .item = SPECIES_##third == SPECIES_NONE ? ITEM_##prize : ITEM_NONE}, \
+            {.ivs = 75, .level = lvl, .species = SPECIES_##third, .item = ITEM_##prize}, \
+        }, \
+        .text = {{.type = TRMSG_LOSE, .text = "You earned it!\n"}}, \
+    },
+#include "route_aces.def"
+#undef ROUTE_ACE
 };
 
 const u16 sTrainerTextOrder[] = {
@@ -32199,6 +32214,9 @@ const u16 sTrainerTextOrder[] = {
     630,
     778,
     779,
+#define ROUTE_ACE(route, ...) 779 + route - (route > 23),
+#include "route_aces.def"
+#undef ROUTE_ACE
 };
 
 const u32 sTrainerDataCount = sizeof(sTrainerData) / sizeof(sTrainerData[0]);

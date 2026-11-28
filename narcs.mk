@@ -705,7 +705,7 @@ SCR_SEQ_OBJ_DIR := $(BUILD)/scr_seq
 SCR_SEQ_NARC := $(BUILD_NARC)/scr_seq.narc
 SCR_SEQ_TARGET := $(FILESYS)/a/0/1/2
 SCR_SEQ_DEPENDENCIES_DIR := data/scr_seq
-SCR_SEQ_DEPS := $(SCRIPT_INCLUDES) $(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.inc)
+SCR_SEQ_DEPS := data/route_aces.def $(SCRIPT_INCLUDES) $(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.inc)
 
 # the five digit scripts are hg-engine's own common and trainer scripts and are always built
 # keep in sync with ENGINE_MANAGED_SCRIPTS in tools/source/dumptools/dump_event_scripts.py
@@ -815,7 +815,7 @@ endif
 endif
 # BUILD_DUMPED_EVENTDATA
 
-$(ZONE_EVENT_NARC): scripts/add_event_quests.py $(ZONE_EVENT_OBJS) $(BUILD)/mega_research_events.csv $(BUILD)/mega_research_npcs.csv | $(ZONE_EVENT_DIR)
+$(ZONE_EVENT_NARC): data/route_aces.def scripts/add_event_quests.py $(ZONE_EVENT_OBJS) $(BUILD)/mega_research_events.csv $(BUILD)/mega_research_npcs.csv | $(ZONE_EVENT_DIR)
 	$(NARCHIVE) extract $(ZONE_EVENT_TARGET) -o $(ZONE_EVENT_DIR) -nf
 	$(if $(ZONE_EVENT_OBJS),cp $(ZONE_EVENT_OBJS) $(ZONE_EVENT_DIR)/)
 	$(PYTHON) scripts/add_center_staff.py $(ZONE_EVENT_DIR)

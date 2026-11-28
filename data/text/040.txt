@@ -445,3 +445,7 @@ Onix uncurls. Beneath its tail,\nyou find a Metal Coat!
 Onix rests here, listening to the stones.
 Onix waits. You can try again later.
 Your Bag is full. Onix will keep\nthe Metal Coat here for you.
+My prize is the {STRVAR_1 0, 0, 0}!\nTake on my route team?
+Well battled! You earned the\n{STRVAR_1 0, 0, 0}!
+Your Bag is full. I will hold on to\nyour prize until you have room.
+That was a fine battle! I hear other\nroutes have their own Ace Trainers.

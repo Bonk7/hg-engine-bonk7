@@ -131,3 +131,16 @@ Elke ruil kan één keer. Je krijgt een basisevolutie op het level van de Pokém
 In de routegids (SELECT+X+Y) blader je met L/R. Houd ook A ingedrukt bij het openen van de gewenste pagina om de soort te volgen. Sluit de Pokédex en gebruik de aangegeven methode op die route. De zoeker gebruikt uitsluitend soorten in de actuele encountertabel, inclusief tijdstip en hengel. Na de ontmoeting vervalt de selectie.
 
 **Union Cave – de echostenen.** Zoek de slapende Onix in de oostelijke nis op B1F. Laat de drie stenen klinken in de volgorde van de inscriptie. Na winst of vangst krijg je één Metal Coat. Bij vluchten kun je terugkomen. Met een volle tas blijft de beloning beschikbaar.
+
+## Ace Trainers op de routes
+
+Op elk van de 47 genummerde routes in Johto en Kanto staat één Ace Trainer. Spreek de trainer aan om de prijs te horen en kies Yes om te vechten. Je kunt ook later terugkomen. De sterkste Pokémon draagt hetzelfde item dat je kunt winnen. Na verlies kun je het opnieuw proberen. Als je tas vol zit na winst, kun je de prijs later bij dezelfde trainer ophalen.
+
+| Route | Tegenstander | Sterkste Pokémon | Prijs |
+| --- | --- | --- | --- |
+| 29 | Bea | Sentret, Lv. 5 | Oran Berry |
+| 31 | Mira | Bellsprout, Lv. 9 | Miracle Seed |
+| 38 | Hugh | Magneton, Lv. 29 | Magnet |
+| 28 | Tor | Tyranitar, Lv. 70 | Stone Plate |
+
+De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../data/route_aces.def).
