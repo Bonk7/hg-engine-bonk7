@@ -989,3 +989,5 @@ Battle_RunNativeFrame = 0x02238358 | 1;
 Battle_RunTaskQueue = 0x0201F880 | 1;
 OptionsApp_HandleNativeInput = 0x021E681C | 1;
 OptionsApp_HighlightRow = 0x021E69D4 | 1;
+OptionsApp_RedrawNative = 0x021E6238 | 1;
+OptionsApp_ToggleLayer = 0x0201BC28 | 1;
