@@ -711,3 +711,5 @@ arm9 MegaQuestLog_ListInputHook 02001338 3
 arm9 PlayerAppearance_GetBattleBackpic 0207280C 2
 0012 BattleSpeed_FrameHook 02237A10 3
 0054 OptionsBattleSpeed_InputHook 021E5BCA 3
+0002 RouteSearch_SelectHook 02247D3A 3
+0002 RouteSearch_ConsumeHook 02247D84 3

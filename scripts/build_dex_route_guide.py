@@ -45,7 +45,7 @@ def main():
         index.extend(struct.pack("<HH", len(text) if records else 0, len(records) or 1))
         for number, (species, area, method, when, levels) in enumerate(records, 1):
             detail = f"{method}, {when}" if when else method
-            page = r"\n".join((f"{area} {number}/{len(records)} {names[species]}", detail, levels))
+            page = r"\n".join((f"{area} {number}/{len(records)} {names[species]}", detail, levels + "  A: Track"))
             text.extend((page, page + "  Caught"))
     for route_map in range(1024):
         for species, *_ in routes[route_map]:

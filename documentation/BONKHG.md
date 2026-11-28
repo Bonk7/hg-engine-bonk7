@@ -127,3 +127,5 @@ Als een bestaande build bij de gevechtsintro blijft hangen, gebruik dan `make -W
 | Goldenrod City, huis van de Friendship Checker | Drowzee | Swinub | Route 34 |
 
 Elke ruil kan één keer. Je krijgt een basisevolutie op het level van de Pokémon die je inlevert, met gemiddelde IV’s, de gewone level-up-moves en zonder vastgehouden bonusitem.
+
+In de routegids (SELECT+X+Y) blader je met L/R. Houd ook A ingedrukt bij het openen van de gewenste pagina om de soort te volgen. Sluit de Pokédex en gebruik de aangegeven methode op die route. De zoeker gebruikt uitsluitend soorten in de actuele encountertabel, inclusief tijdstip en hengel. Na de ontmoeting vervalt de selectie.

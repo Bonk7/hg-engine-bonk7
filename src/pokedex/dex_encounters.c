@@ -1,5 +1,6 @@
 #include "constants/buttons.h"
 #include "system.h"
+#include "route_search.h"
 
 struct DexGuideEntry {
     u16 firstPage;
@@ -81,6 +82,11 @@ u16 DexGuide_GetRoutePage(void)
     if (result != cachedResult) {
         ReadFromNarcMemberByIdPair(&species, DEX_AREA_ARCHIVE, 8605, 4096 + result - 1, sizeof(species));
         cachedResult = result;
+    }
+    if (gSystem.heldKeys & PAD_BUTTON_A) {
+        gRouteSearch.map = map;
+        gRouteSearch.species = species;
+        return 0xffff;
     }
     return result + !!Pokedex_CheckMonCaughtFlag(SaveData_GetDexPtr(saveData), species);
 }

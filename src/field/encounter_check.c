@@ -107,3 +107,28 @@ u8 LONG_CALL EncounterSlot_WildMonSlotRoll_Headbutt(void)
         return 5;
     }
 }
+
+#include "route_search.h"
+
+struct RouteEncounterSlot {
+    u32 species;
+    u16 maxLevel;
+    u16 minLevel;
+};
+
+// The field engine has already applied time, radio, swarm and rod substitutions.
+int RouteSearch_FindSlot(const struct RouteEncounterSlot *slots, unsigned method)
+{
+    static const u8 counts[] = {12, 5, 5, 2};
+    if (!gRouteSearch.species || method >= NELEMS(counts))
+        return -1;
+    if (*(u32 *)SaveArray_Get(SaveBlock2_get(), 5) != gRouteSearch.map) {
+        gRouteSearch.species = 0;
+        return -1;
+    }
+    for (unsigned i = 0; i < counts[method]; i++) {
+        if ((slots[i].species & 0x7ff) == gRouteSearch.species)
+            return i;
+    }
+    return -1;
+}

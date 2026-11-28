@@ -44,6 +44,13 @@ CheckRouteGuide:
     tst r3, r2
     beq EncounterText
     bl DexGuide_GetRoutePage
+    ldr r2, =0xffff
+    cmp r0, r2
+    bne RoutePage
+    mov r1, #1
+    ldr r0, =858
+    b LoadText
+RoutePage:
     mov r1, r0
     ldr r0, =857
     b LoadText
