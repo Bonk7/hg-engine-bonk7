@@ -434,3 +434,14 @@ Regular battle speed? Boss battles stay at 1x.\r
 2x
 3x
 4x
+Onix sleeps beside a carving.\rFrom deepest rumble to highest ring,\nlet the middle echo answer last.
+A deep rumble rolls across the cave.
+A high note rings out above the rumble.
+The middle stone hums. Across the cave,\nOnix lifts its head!
+The echoes fade. Try the sequence again.
+The stones are humming in harmony.
+Onix stamps the ground. Challenge this\nLv. 24 Onix?
+Onix uncurls. Beneath its tail,\nyou find a Metal Coat!
+Onix rests here, listening to the stones.
+Onix waits. You can try again later.
+Your Bag is full. Onix will keep\nthe Metal Coat here for you.

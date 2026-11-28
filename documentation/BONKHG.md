@@ -129,3 +129,5 @@ Als een bestaande build bij de gevechtsintro blijft hangen, gebruik dan `make -W
 Elke ruil kan één keer. Je krijgt een basisevolutie op het level van de Pokémon die je inlevert, met gemiddelde IV’s, de gewone level-up-moves en zonder vastgehouden bonusitem.
 
 In de routegids (SELECT+X+Y) blader je met L/R. Houd ook A ingedrukt bij het openen van de gewenste pagina om de soort te volgen. Sluit de Pokédex en gebruik de aangegeven methode op die route. De zoeker gebruikt uitsluitend soorten in de actuele encountertabel, inclusief tijdstip en hengel. Na de ontmoeting vervalt de selectie.
+
+**Union Cave – de echostenen.** Zoek de slapende Onix in de oostelijke nis op B1F. Laat de drie stenen klinken in de volgorde van de inscriptie. Na winst of vangst krijg je één Metal Coat. Bij vluchten kun je terugkomen. Met een volle tas blijft de beloning beschikbaar.

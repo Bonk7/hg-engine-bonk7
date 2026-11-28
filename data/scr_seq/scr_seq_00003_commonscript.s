@@ -129,6 +129,10 @@ scrdef EventQuestCelebi
 scrdef EventQuestSinjoh
 scrdef EventQuestLog
 scrdef EventQuestShaymin
+scrdef EchoOnix
+scrdef EchoLow
+scrdef EchoHigh
+scrdef EchoMiddle
 scrdef_end
 
 CenterServices:
@@ -2294,3 +2298,4 @@ FalknerMegaGate:
 #include "early_trades.inc"
 
 #include "event_quests.inc"
+#include "union_echo.inc"

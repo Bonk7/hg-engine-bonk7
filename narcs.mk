@@ -815,7 +815,7 @@ endif
 endif
 # BUILD_DUMPED_EVENTDATA
 
-$(ZONE_EVENT_NARC): $(ZONE_EVENT_OBJS) $(BUILD)/mega_research_events.csv $(BUILD)/mega_research_npcs.csv | $(ZONE_EVENT_DIR)
+$(ZONE_EVENT_NARC): scripts/add_event_quests.py $(ZONE_EVENT_OBJS) $(BUILD)/mega_research_events.csv $(BUILD)/mega_research_npcs.csv | $(ZONE_EVENT_DIR)
 	$(NARCHIVE) extract $(ZONE_EVENT_TARGET) -o $(ZONE_EVENT_DIR) -nf
 	$(if $(ZONE_EVENT_OBJS),cp $(ZONE_EVENT_OBJS) $(ZONE_EVENT_DIR)/)
 	$(PYTHON) scripts/add_center_staff.py $(ZONE_EVENT_DIR)
