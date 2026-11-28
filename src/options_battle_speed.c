@@ -75,7 +75,7 @@ static void DrawPage(struct OptionsSpeedView *view)
     }
     FillWindowPixelBuffer(&view->title, 0);
     CopyU16ArrayToString(text, title);
-    AddTextPrinterParameterizedWithColor(&view->title, 0, text, 2, 5, 0, COLOR_WHITE, NULL);
+    AddTextPrinterParameterizedWithColor(&view->title, 0, text, 2, 2, 0, COLOR_WHITE, NULL);
     if (view->speedPage) {
         static const u16 label[] = {
             0x12C, 0x145, 0x158, 0x158, 0x150, 0x149, 0x1DE,
