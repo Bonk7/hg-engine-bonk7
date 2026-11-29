@@ -39,7 +39,7 @@ u16 DexGuide_GetPage(u16 species, u16 guide)
     }
 
     u16 textPage = entry.firstPage + page;
-    if (guide == 0 && (gSystem.newKeys & PAD_BUTTON_A)) {
+    if (guide == 0 && (gSystem.heldKeys & PAD_BUTTON_A)) {
         u16 map;
         ReadFromNarcMemberByIdPair(&map, DEX_AREA_ARCHIVE, DEX_ENCOUNTER_INDEX_MEMBER,
                                    2048 * sizeof(entry) + textPage * sizeof(map), sizeof(map));
@@ -118,7 +118,7 @@ u16 DexGuide_GetPassportPage(void)
         lastFrame = gSystem.frameCounter;
     }
 
-    const u16 *vars = SaveArray_Get(SaveBlock2_get(), 16);
+    const u16 *vars = SaveArray_Get(SaveBlock2_get(), 4);
     u16 word = (route - 1) / 16;
     u16 bit = 1u << ((route - 1) % 16);
     u16 status = (vars[VAR_ROUTE_ACE_CLAIMED - 0x4000 + word] & bit) ? 2 :
