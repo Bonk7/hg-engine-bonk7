@@ -90,3 +90,26 @@ u16 DexGuide_GetRoutePage(void)
     }
     return result + !!Pokedex_CheckMonCaughtFlag(SaveData_GetDexPtr(saveData), species);
 }
+
+#include "constants/save.h"
+
+u16 DexGuide_GetPassportPage(void)
+{
+    static u16 route = 1;
+    static u32 lastFrame;
+    if (lastFrame != gSystem.frameCounter) {
+        u32 buttons = gSystem.heldKeys & (PAD_BUTTON_L | PAD_BUTTON_R);
+        if (buttons == PAD_BUTTON_R && route < 48)
+            route += route == 22 ? 2 : 1;
+        else if (buttons == PAD_BUTTON_L && route > 1)
+            route -= route == 24 ? 2 : 1;
+        lastFrame = gSystem.frameCounter;
+    }
+
+    const u16 *vars = SaveArray_Get(SaveBlock2_get(), 16);
+    u16 word = (route - 1) / 16;
+    u16 bit = 1u << ((route - 1) % 16);
+    u16 status = (vars[VAR_ROUTE_ACE_CLAIMED - 0x4000 + word] & bit) ? 2 :
+                 !!(vars[VAR_ROUTE_ACE_WON - 0x4000 + word] & bit);
+    return (route - 1 - (route > 23)) * 3 + status;
+}

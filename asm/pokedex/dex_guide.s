@@ -16,7 +16,7 @@ DexGuide_SelectText_hook:
 
     mov r2, #PAD_BUTTON_START
     tst r3, r2
-    bne TrainingText
+    bne CheckPassport
 
     ldr r2, =PAD_BUTTON_X
     tst r3, r2
@@ -65,6 +65,15 @@ SpeciesText:
     ldr r4, =856
     b GuidePage
 
+CheckPassport:
+    ldr r2, =PAD_BUTTON_X
+    tst r3, r2
+    beq TrainingText
+    bl DexGuide_GetPassportPage
+    mov r1, r0
+    ldr r0, =860
+    b LoadText
+
 TrainingText:
     mov r1, #2
     ldr r4, =859
@@ -78,6 +87,10 @@ GuidePage:
 GuideHelp:
     ldr r0, =858
     mov r1, #0
+    ldr r2, =PAD_BUTTON_R
+    tst r3, r2
+    beq LoadText
+    mov r1, #2
     b LoadText
 
 DefaultText:

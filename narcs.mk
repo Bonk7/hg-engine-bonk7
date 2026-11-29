@@ -1011,3 +1011,10 @@ $(MSGDATA_NARC): $(MSGDATA_DEPENDENCIES) $(MSGDATA_COMPILETIME_DEPENDENCIES) $(w
 # rebuild every build so edits other tools make to base/root are not overwritten by a stale copy
 .PHONY: $(BATTLEHUD_NARC) $(MOVEPARTICLES_NARC) $(OPENDEMO_NARC) $(BAGGFX_NARC) $(DEXGFX_NARC) $(BATTLEGFX_NARC)
 .PHONY: $(OTHERPOKE_NARC) $(FONT_NARC) $(TEXTBOX_NARC) $(BALL_SPA_NARC) $(MSGDATA_NARC)
+
+ROUTE_PASSPORT_TEXT := $(BUILD)/rawtext/860.txt
+$(ROUTE_PASSPORT_TEXT): scripts/build_route_passport.py data/route_aces.def data/text/222.txt include/constants/item.h
+	$(PYTHON) scripts/build_route_passport.py data/text/222.txt $@
+	$(PYTHON) tools/source/dumptools/validate_text_archive.py $(CHARMAP) $@
+
+MSGDATA_COMPILETIME_DEPENDENCIES += $(ROUTE_PASSPORT_TEXT)

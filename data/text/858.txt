@@ -1,2 +1,3 @@
-SELECT: Evo  +X: Wild  +Y: Stats\n+START: Training  +X+Y: Here\nL/R: Page  SELECT+L+R: Bio
+SELECT: Evo  +X: Wild  +Y: Stats\n+START: Training  +X+Y: Here\nL/R: Page  R: More help
 Tracking! Close the Pokédex.\nUse the listed method when the\nPokémon is available.
+SELECT+START+X: Passport\nL/R: Browse routes\nSELECT+L+R: Original entry

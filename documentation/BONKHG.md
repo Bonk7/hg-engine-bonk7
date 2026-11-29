@@ -144,3 +144,5 @@ Op elk van de 47 genummerde routes in Johto en Kanto staat één Ace Trainer. Sp
 | 28 | Tor | Tyranitar, Lv. 70 | Stone Plate |
 
 De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../data/route_aces.def).
+
+**Routepaspoort.** Houd bij een Pokédex-beschrijving SELECT+START+X vast. Blader met L/R door de routes. Het paspoort toont per Ace Trainer of het gevecht beschikbaar is, de prijs klaarligt of je die al hebt opgehaald. Het leest dezelfde voortgang als het gesprek met de Ace Trainer, ook in bestaande saves.
