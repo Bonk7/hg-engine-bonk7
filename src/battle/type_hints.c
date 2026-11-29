@@ -3,6 +3,7 @@
 #include "constants/save.h"
 #include "message.h"
 #include "save.h"
+#include "window.h"
 
 #define HINT_COLOR(fg, shadow) (((fg) << 16) | ((shadow) << 8))
 
@@ -148,8 +149,14 @@ static String *HintText(const char *label, const char *suffix)
     return text;
 }
 
-void BattleTypeHint_Create(void *input, void *object, u16 move, int slot, int color,
-                          int palette, int resource, int x, int y, int centered, void *cached)
+struct CachedMoveText {
+    struct Window window;
+    u16 tileWidth;
+    u16 textWidth;
+};
+
+void BattleTypeHint_Create(void *input, void *object, u16 move, int UNUSED slot, int color,
+                          int palette, int resource, int x, int y, int centered, const struct CachedMoveText *cached)
 {
     const int effect = GetHint(*(struct BattleSystem **)input, move);
     String *text = NULL;
@@ -163,14 +170,30 @@ void BattleTypeHint_Create(void *input, void *object, u16 move, int slot, int co
         text = HintText(MultiplierLabel(effect), "");
         color = effect > 0 ? HINT_COLOR(10, 9) : effect < 0 ? HINT_COLOR(5, 6) : HINT_COLOR(1, 2);
     }
-    if (text) {
-        // The narrow badge sits on its own line below the type and PP.
-        BattleInput_CreateTextObject(input, object, text, 0, color, palette, resource,
-                                     (slot & 1) ? 208 : 80, y + 8, TRUE, NULL);
-        String_Delete(text);
+    enum { LABEL_TILES = 8, LABEL_ROWS = 4, TILE_BYTES = 32, MATCHUP_Y = 11 };
+    if (text && cached->window.pixelBuffer && cached->window.width <= LABEL_TILES
+        && cached->window.height <= LABEL_ROWS) {
+        // Keep the native PP label and its color. The same text object carries
+        // both rows, so the matchup scrolls and is freed with the PP display.
+        u32 tiles[LABEL_TILES * LABEL_ROWS * TILE_BYTES / sizeof(u32)] = {0};
+        struct CachedMoveText output = *cached;
+        const unsigned ppRowBytes = cached->window.width * TILE_BYTES;
+        for (unsigned row = 0; row < cached->window.height; row++)
+            memcpy((u8 *)tiles + row * LABEL_TILES * TILE_BYTES,
+                   (const u8 *)cached->window.pixelBuffer + row * ppRowBytes, ppRowBytes);
+
+        output.window.width = LABEL_TILES;
+        output.window.height = LABEL_ROWS;
+        output.window.pixelBuffer = tiles;
+        output.tileWidth = LABEL_TILES;
+        unsigned labelX = FontID_String_GetCenterAlignmentX(0, text, 0, 56);
+        AddTextPrinterParameterizedWithColor(&output.window, 0, text, labelX, MATCHUP_Y, 0xFF, color, NULL);
+        BattleInput_CreateTextObject(input, object, NULL, 0, color, palette, resource, x, y, centered, &output);
     } else {
-        BattleInput_CreateTextObject(input, object, NULL, 0, color, palette, resource, x, y, centered, cached);
+        BattleInput_CreateTextObject(input, object, NULL, 0, color, palette, resource, x, y, centered, (void *)cached);
     }
+    if (text)
+        String_Delete(text);
 }
 
 struct MoveMenuTextObject {
