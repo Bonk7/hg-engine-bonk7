@@ -104,30 +104,41 @@ static int GetHint(struct BattleSystem *battle, u16 move)
     return first;
 }
 
-static String *HintText(const char *label)
+// The matchup combines up to three defending types and two attacking types.
+static const char *MultiplierLabel(int effect)
+{
+    static const char *const labels[] = {
+        "*0,015625", "*0,03125", "*0,0625", "*0,125", "*0,25", "*0,5",
+        "*1", "*2", "*4", "*8", "*16", "*32", "*64"
+    };
+    return labels[effect + 6];
+}
+
+static String *HintText(const char *label, const char *suffix)
 {
     u16 encoded[32];
     unsigned length = 0;
-    for (const char *p = label; *p && length < NELEMS(encoded) - 1; p++) {
-        const char character = *p;
-        if (character >= '0' && character <= '9')
-            encoded[length++] = 0x121 + character - '0';
-        else if (character >= 'A' && character <= 'Z')
-            encoded[length++] = 0x12B + character - 'A';
-        else if (character >= 'a' && character <= 'z')
-            encoded[length++] = 0x145 + character - 'a';
-        else if (character == ' ')
-            encoded[length++] = 0x1DE;
-        else if (character == ':')
-            encoded[length++] = 0x1C4;
-        else if (character == '/')
-            encoded[length++] = 0x1B1;
-        else if (character == '+')
-            encoded[length++] = 0x1BD;
-        else if (character == '-')
-            encoded[length++] = 0x1BE;
-        else if (character == '?')
-            encoded[length++] = 0x1AC;
+    const char *const parts[] = {label, suffix};
+    for (unsigned i = 0; i < NELEMS(parts); i++) {
+        for (const char *p = parts[i]; *p && length < NELEMS(encoded) - 1; p++) {
+            const char character = *p;
+            if (character >= '0' && character <= '9')
+                encoded[length++] = 0x121 + character - '0';
+            else if (character >= 'A' && character <= 'Z')
+                encoded[length++] = 0x12B + character - 'A';
+            else if (character >= 'a' && character <= 'z')
+                encoded[length++] = 0x145 + character - 'a';
+            else if (character == ' ')
+                encoded[length++] = 0x1DE;
+            else if (character == ':')
+                encoded[length++] = 0x1C4;
+            else if (character == '-')
+                encoded[length++] = 0x1BE;
+            else if (character == '*')
+                encoded[length++] = 0x176; // Multiplication sign.
+            else if (character == ',')
+                encoded[length++] = 0x1AD;
+        }
     }
     encoded[length] = 0xFFFF;
 
@@ -142,31 +153,15 @@ void BattleTypeHint_Create(void *input, void *object, u16 move, int slot, int co
 {
     const int effect = GetHint(*(struct BattleSystem **)input, move);
     String *text = NULL;
-    if (effect != EFFECT_NORMAL && effect != EFFECT_UNAVAILABLE) {
-        u16 badge[7];
-        unsigned n = 0;
-        if (effect == EFFECT_IMMUNE) {
-            badge[n++] = 0x176; // Cross (multiplication glyph).
-            color = HINT_COLOR(7, 8);
-        } else if (effect == EFFECT_VARIES) {
-            badge[n++] = 0x1AC;
-            color = HINT_COLOR(1, 2);
-        } else {
-            unsigned magnitude = 1u << (effect < 0 ? -effect : effect);
-            badge[n++] = effect > 0 ? 0x1DB : 0x1DC;
-            if (effect < 0) {
-                badge[n++] = 0x122;
-                badge[n++] = 0x1B1;
-            }
-            if (magnitude >= 10)
-                badge[n++] = 0x121 + magnitude / 10;
-            badge[n++] = 0x121 + magnitude % 10;
-            color = effect > 0 ? HINT_COLOR(10, 9) : HINT_COLOR(5, 6);
-        }
-        badge[n] = 0xFFFF;
-        text = String_New(n + 1, HEAPID_BATTLE_HEAP);
-        if (text)
-            CopyU16ArrayToString(text, badge);
+    if (effect == EFFECT_IMMUNE) {
+        text = HintText("No effect", "");
+        color = HINT_COLOR(7, 8);
+    } else if (effect == EFFECT_VARIES) {
+        text = HintText("Varies", "");
+        color = HINT_COLOR(1, 2);
+    } else if (effect != EFFECT_UNAVAILABLE) {
+        text = HintText(MultiplierLabel(effect), "");
+        color = effect > 0 ? HINT_COLOR(10, 9) : effect < 0 ? HINT_COLOR(5, 6) : HINT_COLOR(1, 2);
     }
     if (text) {
         // The narrow badge sits on its own line below the type and PP.
@@ -191,26 +186,23 @@ void LONG_CALL BattleMenu_ReleaseTextTiles(u32 *transfer);
 
 BOOL BattleTypeHint_UpdateHelp(void *input, u16 move, int center, BOOL show)
 {
-    static const char *const stronger[] = {"Super effective", "Super effective x2",
-        "Super effective x4", "Super effective x8", "Super effective x16", "Super effective x32", "Super effective x64"};
-    static const char *const weaker[] = {"Resisted", "Resisted x1/2", "Resisted x1/4",
-        "Resisted x1/8", "Resisted x1/16", "Resisted x1/32", "Resisted x1/64"};
     const char *label = "D-Pad  A: OK  START: Info";
+    const char *suffix = "";
     if (show) {
         const int effect = GetHint(*(struct BattleSystem **)input, move);
         if (effect == EFFECT_UNAVAILABLE)
             label = "No type hint";
         else if (effect == EFFECT_IMMUNE)
-            label = "No effect x0";
+            label = "No effect";
         else if (effect == EFFECT_VARIES)
             label = "Varies by target";
-        else if (effect == EFFECT_NORMAL)
-            label = "Normal effectiveness";
-        else
-            label = effect > 0 ? stronger[effect] : weaker[-effect];
+        else {
+            label = effect > 0 ? "Super effective " : effect < 0 ? "Resisted " : "Normal effectiveness ";
+            suffix = MultiplierLabel(effect);
+        }
     }
 
-    String *text = HintText(label);
+    String *text = HintText(label, suffix);
     if (!text)
         return FALSE;
     // Native Fight menu: text object 4 is the label on the Back button.
