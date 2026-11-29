@@ -71,7 +71,7 @@ CheckPassport:
     beq TrainingText
     bl DexGuide_GetPassportPage
     mov r1, r0
-    ldr r0, =860
+    ldr r0, =861
     b LoadText
 
 TrainingText:
@@ -80,8 +80,21 @@ TrainingText:
 GuidePage:
     mov r0, r5
     bl DexGuide_GetPage
+    ldr r2, =0xfffe
+    cmp r0, r2
+    beq TrackWrongRoute
+    bhi TrackFromSpecies
     mov r1, r0
     mov r0, r4
+    b LoadText
+
+TrackWrongRoute:
+    mov r1, #3
+    b TrackMessage
+TrackFromSpecies:
+    mov r1, #1
+TrackMessage:
+    ldr r0, =858
     b LoadText
 
 GuideHelp:

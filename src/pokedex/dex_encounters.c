@@ -1,6 +1,7 @@
 #include "constants/buttons.h"
 #include "system.h"
 #include "route_search.h"
+#include "save.h"
 
 struct DexGuideEntry {
     u16 firstPage;
@@ -37,10 +38,21 @@ u16 DexGuide_GetPage(u16 species, u16 guide)
         lastFrame = gSystem.frameCounter;
     }
 
-    return entry.firstPage + page;
+    u16 textPage = entry.firstPage + page;
+    if (guide == 0 && (gSystem.newKeys & PAD_BUTTON_A)) {
+        u16 map;
+        ReadFromNarcMemberByIdPair(&map, DEX_AREA_ARCHIVE, DEX_ENCOUNTER_INDEX_MEMBER,
+                                   2048 * sizeof(entry) + textPage * sizeof(map), sizeof(map));
+        if (map && map == *(const u32 *)SaveArray_Get(SaveBlock2_get(), 5)) {
+            gRouteSearch.map = map;
+            gRouteSearch.species = species & 0x7ff;
+            return 0xffff;
+        }
+        if (map)
+            return 0xfffe;
+    }
+    return textPage;
 }
-
-#include "save.h"
 
 BOOL LONG_CALL Pokedex_CheckMonCaughtFlag(const void *pokedex, u16 species);
 
@@ -95,10 +107,10 @@ u16 DexGuide_GetRoutePage(void)
 
 u16 DexGuide_GetPassportPage(void)
 {
-    static u16 route = 1;
+    static u16 route = 29;
     static u32 lastFrame;
     if (lastFrame != gSystem.frameCounter) {
-        u32 buttons = gSystem.heldKeys & (PAD_BUTTON_L | PAD_BUTTON_R);
+        u32 buttons = gSystem.newAndRepeatedKeys & (PAD_BUTTON_L | PAD_BUTTON_R);
         if (buttons == PAD_BUTTON_R && route < 48)
             route += route == 22 ? 2 : 1;
         else if (buttons == PAD_BUTTON_L && route > 1)

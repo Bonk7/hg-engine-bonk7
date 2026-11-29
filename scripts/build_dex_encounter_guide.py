@@ -14,6 +14,11 @@ PERIODS = ("Morning", "Day", "Night")
 METHODS = ("Surf", "Rock Smash", "Old Rod", "Good Rod", "Super Rod")
 SPECIES_MASK = 0x7FF
 
+# Slot rolls in src/field/encounter_check.c, conditional on an encounter.
+WALK_WEIGHTS = (20, 20, 10, 10, 10, 10, 5, 5, 4, 4, 1, 1)
+FISHING_WEIGHTS = (40, 30, 15, 10, 5)
+METHOD_WEIGHTS = ((60, 30, 5, 4, 1), (80, 20), FISHING_WEIGHTS, FISHING_WEIGHTS, FISHING_WEIGHTS)
+
 
 def title(label):
     text = label.replace("_", " ").title()
@@ -35,7 +40,15 @@ def add(data, slots, area, method, period):
             data[species & SPECIES_MASK][(area, method)][period].update(range(low, high + 1))
 
 
-def standard_encounters(data, archive):
+def standard_encounters(data, archive, odds=None):
+    def record(slots, area, method, period, weights):
+        add(data, slots, area, method, period)
+        if odds is None:
+            return
+        for (species, low, high), weight in zip(slots, weights):
+            if species & SPECIES_MASK and 0 < low <= high <= 100:
+                odds[(species & SPECIES_MASK, area, method, period)] += weight
+
     names = area_names()
     for index, entry in enumerate(archive.files):
         if index not in names:
@@ -48,13 +61,14 @@ def standard_encounters(data, archive):
         land_swarm, surf_swarm, night_fish, fish_swarm = struct.unpack_from("<4H", entry, 188)
         if rates[0]:
             for period, species in zip(PERIODS, land):
-                add(data, ((mon, level, level) for mon, level in zip(species, levels)), area, "Walking", period)
+                record(list(zip(species, levels, levels)), area, "Walking", period, WALK_WEIGHTS)
             for group, method in enumerate(("Hoenn Sound", "Sinnoh Sound")):
                 add(data, ((radio[group * 2 + i // 2], levels[2 + i], levels[2 + i]) for i in range(4)), area, method, "Any time")
             add(data, ((land_swarm, level, level) for level in levels[:2]), area, "Walking, swarm", "Any time")
 
         cursor = 100
-        for method, rate, count in zip(METHODS, rates[1:], (5, 2, 5, 5, 5)):
+        for method, rate, weights in zip(METHODS, rates[1:], METHOD_WEIGHTS):
+            count = len(weights)
             slots = [(species, low, high) for low, high, species in struct.iter_unpack("<BBH", entry[cursor:cursor + count * 4])]
             cursor += count * 4
             if not rate:
@@ -62,14 +76,14 @@ def standard_encounters(data, archive):
             if method in ("Good Rod", "Super Rod"):
                 night_slot = 3 if method == "Good Rod" else 1
                 if night_fish != slots[night_slot][0]:
-                    add(data, slots, area, method, "Daytime")
+                    record(slots, area, method, "Daytime", weights)
                     night_slots = list(slots)
                     night_slots[night_slot] = (night_fish, *slots[night_slot][1:])
-                    add(data, night_slots, area, method, "Night")
+                    record(night_slots, area, method, "Night", weights)
                 else:
-                    add(data, slots, area, method, "Any time")
+                    record(slots, area, method, "Any time", weights)
             else:
-                add(data, slots, area, method, "Any time")
+                record(slots, area, method, "Any time", weights)
             swarm_indices = {"Surf": (0,), "Old Rod": (2,), "Good Rod": (0, 2, 3), "Super Rod": range(5)}
             if method in swarm_indices:
                 swarm = surf_swarm if method == "Surf" else fish_swarm
@@ -114,40 +128,54 @@ def level_display(levels):
     return "Lv. " + ", ".join(str(lo) if lo == hi else f"{lo}-{hi}" for lo, hi in runs)
 
 
-def pages_for_species(areas):
+def pages_for_species(species, areas, odds, routes):
     pages = []
     for (area, method), periods in areas.items():
         by_level = defaultdict(list)
         for period, levels in periods.items():
-            by_level[tuple(sorted(levels))].append(period)
-        for levels, matching_periods in by_level.items():
+            by_level[(tuple(sorted(levels)), odds.get((species, area, method, period)))].append(period)
+        for (levels, chance), matching_periods in by_level.items():
             period = ", ".join(matching_periods)
             if period in ("Morning, Day, Night", "Daytime, Night"):
                 period = "Any time"
             summary = f"{method}, {period}" if period != "Any time" else method
-            # Each page uses the three native Pokédex description lines.
-            pages.append([area, summary, level_display(levels)])
+            map_id = routes.get(area, 0) if chance is not None else 0
+            detail = level_display(levels)
+            if chance is not None:
+                detail += f"  {chance}% base"
+            # A route page can be tracked when the player is on that route.
+            if map_id:
+                detail += "  A: Track"
+            pages.append((area, summary, detail, map_id))
     count = len(pages)
-    return [r"\n".join((f"{i}/{count} {area}", summary, levels))
-            for i, (area, summary, levels) in enumerate(pages, 1)] or ["No listed wild encounters."]
+    return [(r"\n".join((f"{i}/{count} {area}", summary, detail)), map_id)
+            for i, (area, summary, detail, map_id) in enumerate(pages, 1)] or [("No listed wild encounters.", 0)]
 
 
 def main():
     build, text_file, index_file = map(Path, sys.argv[1:])
     data = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
-    for reader, archive in ((standard_encounters, "encounters"), (safari_encounters, "safari"), (headbutt_encounters, "headbutt")):
+    odds = defaultdict(int)
+    standard_encounters(data, NARC.fromFile(build / "narc/encounters.narc"), odds)
+    routes = {f"Route {int(route)}": int(map_id) for route, map_id in re.findall(
+        r"^\.equ MAP_[RW](\d\d), (\d+)$", Path("asm/include/maps.inc").read_text(), re.M)}
+    for reader, archive in ((safari_encounters, "safari"), (headbutt_encounters, "headbutt")):
         reader(data, NARC.fromFile(build / "narc" / f"{archive}.narc"))
 
     # Reserve all 11-bit dex species numbers so the ARM lookup cannot overrun the index.
     text = []
     index = bytearray()
+    page_maps = bytearray()
     for species in range(SPECIES_MASK + 1):
-        pages = pages_for_species(data.get(species, {}))
+        pages = pages_for_species(species, data.get(species, {}), odds, routes)
         index.extend(struct.pack("<HH", len(text), len(pages)))
-        text.extend(pages)
-    assert len(text) <= 65535
+        for text_page, map_id in pages:
+            text.append(text_page)
+            page_maps.extend(struct.pack("<H", map_id))
+    assert len(text) < 0xfffe
+    assert all(0 < chance <= 100 for chance in odds.values())
     text_file.write_text("\n".join(text) + "\n", encoding="utf-8")
-    index_file.write_bytes(index)
+    index_file.write_bytes(index + page_maps)
 
 
 if __name__ == "__main__":
