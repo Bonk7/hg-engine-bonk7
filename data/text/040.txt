@@ -459,3 +459,5 @@ Salt clings to the upper notch.\nThe last tide rose higher than usual.
 The upper notch? I will mark the route\non my chart. Here, take this Mystic Water.
 A weathered marker. It looks like\nsomeone still checks it regularly.
 Thanks for the report. It will help\nthe next traveler who comes this way.
+Did the tide reach the upper notch?
+I need to know if it reached that mark.\nTake another look if you are unsure.
