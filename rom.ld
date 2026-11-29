@@ -312,7 +312,6 @@ PokeList_FormDemoOverlayLoad = 0x0207CB54 | 1;
 
 /* save stuff */
 SaveBlock2_get = 0x020272B0 | 1;
-PlayerAvatar_ReloadWalkingSprite = 0x021F1B38 | 1;
 Sav2_Misc_get = 0x0202A954 | 1;
 SavArray_Flags_get = 0x020503D0 | 1;
 PokeParty_Delete = 0x0207456C | 1;
@@ -981,9 +980,6 @@ BagAppMainTask_CancelContextMenu = 0x021FB604 | 1;
 /* Native follower checks for the Johto gift events. */
 ScrCmd_FollowerPokeIsEventTrigger = 0x02046A1C | 1;
 
-AvatarCard_LoadTiles = 0x0201C0C0 | 1;
-AvatarCard_CopyTilemap = 0x0201C4EC | 1;
-AvatarCard_CommitTilemap = 0x0201BF7C | 1;
 
 OptionsApp_HandleNativeInput = 0x021E681C | 1;
 

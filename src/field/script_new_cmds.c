@@ -24,9 +24,7 @@
 #define SCRIPT_NEW_CMD_EDIT_STATS 3
 #define SCRIPT_NEW_CMD_COUNT_MISSING_DEX 4
 #define SCRIPT_NEW_CMD_CENTER_EGG_MOVES 27
-#define SCRIPT_NEW_CMD_REFRESH_APPEARANCE 30
 
-extern void LONG_CALL PlayerAvatar_ReloadWalkingSprite(FIELD_PLAYER_AVATAR *avatar);
 
 enum {
     EGG_TUTOR_COUNT,
@@ -785,10 +783,6 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
             VarSet(ctx->fsys, 0x800C, (claimed & bit) ? 2 : ((won & bit) != 0));
         break;
     }
-
-    case SCRIPT_NEW_CMD_REFRESH_APPEARANCE:
-        PlayerAvatar_ReloadWalkingSprite(ctx->fsys->playerAvatar);
-        break;
 
     case SCRIPT_NEW_CMD_CENTER_EGG_MOVES:
         return CenterEggMoves(ctx, arg0);

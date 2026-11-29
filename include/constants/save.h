@@ -51,7 +51,7 @@
 #define FLAG_WHIRL_FOUND 2882
 #define FLAG_WHIRL_PAID 2883
 // Save variable 0x416C was used by a retired setting.
-#define VAR_PLAYER_APPEARANCE 0x416D
+// Save variable 0x416D was used by custom player avatars.
 // Three 16-bit words each, one bit per route.
 #define VAR_ROUTE_ACE_WON 0x4166
 #define VAR_ROUTE_ACE_CLAIMED 0x4169

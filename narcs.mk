@@ -474,17 +474,8 @@ $(OVERWORLDS_DIR)/1_%.bin:$(OVERWORLDS_DEPENDENCIES_DIR)/%.bin
 $(OVERWORLDS_DIR)/2_%.btx0:$(OVERWORLDS_DEPENDENCIES_DIR)/custom/%.png $(OVERWORLDS_DEPENDENCIES_DIR)/custom/%.json $(OVERWORLDS_DEPENDENCIES_DIR)/custom/%*.pal
 	$(BTX) $< $@
 
-# Followers are 3_. Keep playable avatar textures after them.
-PLAYER_AVATAR_DIR := data/graphics/player_avatars
-PLAYER_AVATAR_SRCS := $(wildcard $(PLAYER_AVATAR_DIR)/*.png)
-PLAYER_AVATAR_OBJS := $(patsubst $(PLAYER_AVATAR_DIR)/%.png,$(OVERWORLDS_DIR)/4_%.btx0,$(PLAYER_AVATAR_SRCS))
-
-$(OVERWORLDS_DIR)/4_%.btx0: $(PLAYER_AVATAR_DIR)/%.png $(PLAYER_AVATAR_DIR)/%.json $(PLAYER_AVATAR_DIR)/%*.pal | $(BTX)
-	$(BTX) $< $@
-
-
-$(OVERWORLDS_NARC): $(ALL_OVERWORLDS_SRCS) $(ALL_OVERWORLDS_OBJS) $(PLAYER_AVATAR_OBJS)
-	@test $(words $(filter-out 4_%,$(notdir $(wildcard $(OVERWORLDS_DIR)/*)))) -eq $(shell sed -n 's/^#define PLAYER_AVATAR_FIRST_TEXTURE //p' include/constants/player_appearance.h)
+$(OVERWORLDS_NARC): $(ALL_OVERWORLDS_SRCS) $(ALL_OVERWORLDS_OBJS) narcs.mk
+	rm -f $(OVERWORLDS_DIR)/4_*.btx0
 	$(NARCHIVE) create $@ $(OVERWORLDS_DIR) -nf
 
 NARC_FILES += $(OVERWORLDS_NARC)
@@ -924,27 +915,8 @@ $(TRAINER_GFX_BACK_DIR)/6_%-03.NANR:$(TRAINER_GFX_BACK_DEPENDENCIES_DIR)/%_anim.
 $(TRAINER_GFX_BACK_DIR)/6_%-04.NCGR:$(TRAINER_GFX_BACK_DEPENDENCIES_DIR)/%_enc.png
 	$(GFX) $< $@ -bitdepth 4 -scanned -mwidth 20
 
-PLAYER_BATTLE_DIR := data/graphics/player_battle
-PLAYER_BATTLE_INDICES := 17 18 19 20
-PLAYER_BATTLE_MEMBERS := 00.NCGR 01.NCLR 02.NCER 03.NANR 04.NCGR
-PLAYER_BATTLE_OBJS := $(foreach index,$(PLAYER_BATTLE_INDICES),$(addprefix $(TRAINER_GFX_BACK_DIR)/6_$(index)-,$(PLAYER_BATTLE_MEMBERS)))
-
-$(TRAINER_GFX_BACK_DIR)/6_%-00.NCGR: $(PLAYER_BATTLE_DIR)/%.png $(TRAINER_GFX_BACK_DEPENDENCIES_DIR)/00_cell.json
-	$(GFX) $< $@ -cell $(word 2,$^) -clobbersize -version101 -bitdepth 4 -vram -mappingtype 64
-
-$(TRAINER_GFX_BACK_DIR)/6_%-01.NCLR: $(PLAYER_BATTLE_DIR)/%.png
-	$(GFX) $< $@ -ir -bitdepth 4
-
-$(filter %-02.NCER,$(PLAYER_BATTLE_OBJS)): $(TRAINER_GFX_BACK_DIR)/6_00-02.NCER
-	cp $< $@
-
-$(filter %-03.NANR,$(PLAYER_BATTLE_OBJS)): $(TRAINER_GFX_BACK_DIR)/6_00-03.NANR
-	cp $< $@
-
-$(TRAINER_GFX_BACK_DIR)/6_%-04.NCGR: $(PLAYER_BATTLE_DIR)/%_enc.png $(PLAYER_BATTLE_DIR)/%_enc.png.key
-	$(GFX) $< $@ -bitdepth 4 -scanned -mwidth 20
-
-$(TRAINER_GFX_BACK_NARC): $(TRAINER_GFX_BACK_DEPENDENCIES) $(TRAINER_GFX_BACK_OBJS) $(PLAYER_BATTLE_OBJS)
+$(TRAINER_GFX_BACK_NARC): $(TRAINER_GFX_BACK_DEPENDENCIES) $(TRAINER_GFX_BACK_OBJS) narcs.mk
+	rm -f $(foreach id,17 18 19 20,$(TRAINER_GFX_BACK_DIR)/6_$(id)-*)
 	$(NARCHIVE) create $@ $(TRAINER_GFX_BACK_DIR) -nf
 
 NARC_FILES += $(TRAINER_GFX_BACK_NARC)

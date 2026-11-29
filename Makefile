@@ -354,15 +354,18 @@ $(LINK): $(OBJS) rom.ld $(C_SUBDIR)/linker.ld
 $(OUTPUT):$(LINK)
 	$(OBJCOPY) -O binary $< $@
 
-# only reextract from the rom if the romname is newer than the extracted arm9.bin
+# Allow older generated dependency files to rebuild after avatar support was removed.
+$(CURDIR)/include/constants/player_appearance.h:
+
+# Re-extract when the base ROM or hook table changes so removed hooks cannot survive an incremental build.
 ifeq ($(ROM_TOOL),$(DSROM))
-$(BASE)/arm9.bin: $(ROMNAME) $(DSROM) scripts/dsrom_bridge.py | $(VENV_READY)
+$(BASE)/arm9.bin: $(ROMNAME) hooks $(DSROM) scripts/dsrom_bridge.py | $(VENV_READY)
 	rm -rf $(BASE) $(BASE)_dsrom
 	@mkdir -p $(REQUIRED_DIRECTORIES)
 	$(DSROM_BRIDGE) extract --rom $(ROMNAME)
 	$(NARCHIVE) extract $(FILESYS)/a/0/2/8 -o $(BUILD)/a028/ -nf
 else
-$(BASE)/arm9.bin: $(ROMNAME) $(NDSTOOL) | $(VENV_READY)
+$(BASE)/arm9.bin: $(ROMNAME) hooks $(NDSTOOL) | $(VENV_READY)
 	rm -rf $(BASE)
 	@mkdir -p $(REQUIRED_DIRECTORIES)
 	$(NDSTOOL) -x $(ROMNAME) -9 $(BASE)/arm9.bin -7 $(BASE)/arm7.bin -y9 $(BASE)/overarm9.bin -y7 $(BASE)/overarm7.bin -d $(FILESYS) -y $(BASE)/overlay -t $(BASE)/banner.bin -h $(BASE)/header.bin
@@ -375,7 +378,6 @@ all: $(OUTPUT) $(OVERLAY_OUTPUTS) $(TOOLS) $(BASE)/arm9.bin | $(VENV_READY)
 	$(PYTHON) scripts/make.py $(CFLAGS)
 # TODO: find a convenient way to not have this be a separate $(MAKE)
 	$(MAKE) move_narc
-	$(PYTHON) scripts/pack_player_card.py $(FILESYS)/a/0/4/9 data/graphics/player_card
 	$(ARMIPS) armips/global.s $(ARMIPS_FLAGS)
 	$(NARCHIVE) create $(FILESYS)/a/0/2/8 $(BUILD)/a028/ -nf
 	@echo "Making ROM..."

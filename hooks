@@ -19,7 +19,6 @@
 #0224C690
 0012 ServerHPCalc 08014DD0 2
 
-arm9 PlayerAppearance_GetSprite 0205C898 2
 arm9 GetMonSpriteCharAndPlttNarcIdsEx 020701E4
 arm9 GetMonPicHeightBySpeciesGenderForm 020708D8
 arm9 PokeOtherFormMonsNoGet 08072634 2
@@ -707,10 +706,7 @@ arm9 CaptureReview_FieldHook 02040764 3
 # R opens the sort menu while the Mega Quest Log is displaying its list.
 arm9 MegaQuestLog_ListInputHook 02001338 3
 
-0051 PlayerAppearance_DrawTrainerCard 021E6C6C 3
-arm9 PlayerAppearance_GetBattleBackpic 0207280C 2
 0054 OptionsLive_InputHook 021E5BCA 3
 0002 RouteSearch_SelectHook 02247D3A 3
 0002 RouteSearch_ConsumeHook 02247D84 3
-0012 PlayerAppearance_TrainerThrowHook 0225A2FC 3
 0012 BattleInput_MoveMenuCursor 02269DD4 3

@@ -2,60 +2,6 @@
 DebugSaveSetup:
     setvar VAR_DEBUG_SETUP, 0
     lockall
-DebugSaveAppearance:
-    msgbox_extern 40, 416
-    touchscreen_menu_hide
-    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
-    menu_item_add 417, 255, 1
-    menu_item_add 418, 255, 2
-    menu_item_add 419, 255, 3
-    menu_item_add 420, 255, 4
-    menu_item_add 421, 255, 5
-    menu_item_add 424, 255, 8
-    menu_exec
-    touchscreen_menu_show
-    closemsg
-    compare VAR_SPECIAL_RESULT, 8
-    goto_if_eq DebugSaveAppearanceMore
-    compare VAR_SPECIAL_RESULT, 5
-    goto_if_gt DebugSaveAppearance
-    goto DebugSaveAppearanceApply
-
-DebugSaveAppearanceMore:
-    msgbox_extern 40, 416
-    touchscreen_menu_hide
-    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
-    menu_item_add 422, 255, 6
-    menu_item_add 423, 255, 7
-    menu_item_add 425, 255, 8
-    menu_item_add 426, 255, 9
-    menu_item_add 427, 255, 10
-    menu_item_add 424, 255, 13
-    menu_exec
-    touchscreen_menu_show
-    closemsg
-    compare VAR_SPECIAL_RESULT, 13
-    goto_if_eq DebugSaveAppearanceLast
-    compare VAR_SPECIAL_RESULT, 10
-    goto_if_gt DebugSaveAppearance
-    goto DebugSaveAppearanceApply
-
-DebugSaveAppearanceLast:
-    msgbox_extern 40, 416
-    touchscreen_menu_hide
-    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
-    menu_item_add 428, 255, 11
-    menu_item_add 429, 255, 12
-    menu_item_add 131, 255, 13
-    menu_exec
-    touchscreen_menu_show
-    closemsg
-    compare VAR_SPECIAL_RESULT, 12
-    goto_if_gt DebugSaveAppearanceMore
-
-DebugSaveAppearanceApply:
-    copyvar VAR_PLAYER_APPEARANCE, VAR_SPECIAL_RESULT
-    RunNewCommand 30, 0
     npc_msg 174
     touchscreen_menu_hide
     menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
