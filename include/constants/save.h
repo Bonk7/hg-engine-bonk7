@@ -56,6 +56,7 @@
 // Save variable 0x416C was used by a retired setting.
 // Save variable 0x416D was used by custom player avatars.
 // Three 16-bit words each, one bit per route.
+#define VAR_TRAVEL_JOURNAL_PIN 0x4160
 #define VAR_ROUTE_ACE_WON 0x4166
 #define VAR_ROUTE_ACE_CLAIMED 0x4169
 #define VAR_MEGA_QUEST_MILESTONES_CLAIMED 0x416E

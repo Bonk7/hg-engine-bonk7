@@ -140,6 +140,7 @@ scrdef MortarSurvey
 scrdef MortarMarker
 scrdef WhirlSurvey
 scrdef WhirlMarker
+scrdef TravelJournal
 scrdef_end
 
 CenterServices:
@@ -2309,3 +2310,6 @@ FalknerMegaGate:
 #include "route_aces.inc"
 
 #include "cave_fieldwork.inc"
+
+#include "travel_journal.inc"
+

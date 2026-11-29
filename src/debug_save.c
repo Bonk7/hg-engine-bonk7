@@ -1,6 +1,8 @@
 #include "types.h"
 #include "save.h"
 #include "debug_catalog.h"
+#include "constants/buttons.h"
+#include "system.h"
 
 // The naming screen can reload the field overlay before the results appear.
 struct DebugCatalogState gDebugCatalog = { .query = { CATALOG_TEXT_END } };
@@ -24,6 +26,17 @@ void LONG_CALL sys_FreeMemoryEz(void *ptr);
 #define FIELD_MENU_STATE_OFFSET 0xD2
 #define DEBUG_MENU_SCRIPT 2077
 
+static void OpenPlayerMenuScript(void *task, void *fieldSystem, void *menu, u16 script)
+{
+    PlayerMenu_SetInteractionMode(fieldSystem, 0);
+    PlayerMenu_TransitionToAction(fieldSystem);
+    PlayerMenu_DestroyCursor(menu, fieldSystem);
+    *(u16 *)((u8 *)fieldSystem + FIELD_LAST_TOUCH_MENU_INPUT_OFFSET) = 0;
+    *((u8 *)fieldSystem + FIELD_MENU_STATE_OFFSET) &= 0xC0;
+    StartScriptFromMenu(task, script, NULL);
+    sys_FreeMemoryEz(menu);
+}
+
 BOOL DebugSave_TryOpenMenu(void *task, void *fieldSystem, void *menu)
 {
     u32 inhibit = *(u32 *)((u8 *)menu + PLAYER_MENU_INHIBIT_OFFSET);
@@ -32,12 +45,19 @@ BOOL DebugSave_TryOpenMenu(void *task, void *fieldSystem, void *menu)
         return FALSE;
     }
 
-    PlayerMenu_SetInteractionMode(fieldSystem, 0);
-    PlayerMenu_TransitionToAction(fieldSystem);
-    PlayerMenu_DestroyCursor(menu, fieldSystem);
-    *(u16 *)((u8 *)fieldSystem + FIELD_LAST_TOUCH_MENU_INPUT_OFFSET) = 0;
-    *((u8 *)fieldSystem + FIELD_MENU_STATE_OFFSET) &= 0xC0;
-    StartScriptFromMenu(task, DEBUG_MENU_SCRIPT, NULL);
-    sys_FreeMemoryEz(menu);
+    OpenPlayerMenuScript(task, fieldSystem, menu, DEBUG_MENU_SCRIPT);
     return TRUE;
+}
+
+void *LONG_CALL GearMenu_GetField(void *task);
+void *LONG_CALL GearMenu_GetState(void *task);
+BOOL LONG_CALL GearMenu_SelectNative(void *task);
+
+BOOL GearMenu_Select(void *task)
+{
+    if (!(gSystem.heldKeysRaw & PAD_BUTTON_L))
+        return GearMenu_SelectNative(task);
+
+    OpenPlayerMenuScript(task, GearMenu_GetField(task), GearMenu_GetState(task), 2243);
+    return FALSE;
 }

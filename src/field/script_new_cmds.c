@@ -34,6 +34,7 @@ enum {
 };
 
 void EventQuest_FillLog(SCRIPTCONTEXT *ctx);
+void TravelJournal_Command(SCRIPTCONTEXT *ctx, unsigned command);
 BOOL EventQuest_GiveGift(SCRIPTCONTEXT *ctx, u16 gift);
 
 u16 Training_GetTargetLevel(void *saveData);
@@ -765,6 +766,10 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
     case 29:
         VarSet(ctx->fsys, 0x8005, EventQuest_GiveGift(ctx, arg0));
+        break;
+
+    case 33:
+        TravelJournal_Command(ctx, arg0);
         break;
 
     case 32: {

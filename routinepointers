@@ -15,3 +15,8 @@ arm9 BagMega_Main 020FA468
 arm9 BagMega_Exit 020FA46C
 0015 BagMega_UseItem 02201368
 arm9 EventQuest_FollowerTrigger 020FB7E8
+
+# All three Pokégear variants in the field menu.
+arm9 GearMenu_Select 020FA140
+arm9 GearMenu_Select 020FA148
+arm9 GearMenu_Select 020FA150

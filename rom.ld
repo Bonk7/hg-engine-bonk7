@@ -988,3 +988,7 @@ BattleCursor_CheckKeyInput = 0x0226A6EC | 1;
 BattleCursor_Draw = 0x0226BB1C | 1;
 BattleMenu_DeleteFontSprite = 0x02013660 | 1;
 BattleMenu_ReleaseTextTiles = 0x02021B5C | 1;
+
+GearMenu_GetField = 0x0205064C | 1;
+GearMenu_GetState = 0x02050650 | 1;
+GearMenu_SelectNative = 0x0203D500 | 1;

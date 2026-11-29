@@ -462,3 +462,33 @@ Thanks for the report. It will help\nthe next traveler who comes this way.
 Did the tide reach the upper notch?
 I need to know if it reached that mark.\nTake another look if you are unsure.
 Champion! I have been training for a\nrematch. The prize is {STRVAR_1 0, 0, 0}.\rReady for another battle?
+Travel Journal  -  Choose a lead
+Pinned lead
+Regional Event Quests
+Mega Stone Research
+Unpin this lead?
+Union Cave echoes
+Union Cave B1F\nUse the stone inscription to wake Onix.
+Union Cave B1F\nReturn to Onix for your Metal Coat.
+Union Cave B1F\nComplete. Metal Coat collected.
+Mt. Mortar survey
+Mt. Mortar\nCheck the marker on the upper floor.
+Mt. Mortar\nReport to the entrance researcher.
+Mt. Mortar\nComplete. Expert Belt collected.
+Whirl Islands survey
+Whirl Islands B1F\nLook west for the tide marker.
+Whirl Islands\nTell the researcher what you saw.
+Whirl Islands\nComplete. Mystic Water collected.
+Route 29 letter from Bea
+Bea, Route 29\nI have a stronger team now. Rematch?
+Bea, Route 29\nCome back for your Silk Scarf.
+Bea, Route 29\nComplete. Silk Scarf collected.
+Route 38 letter from Hugh
+Hugh, Route 38\nMy Magneton evolved. Let us battle!
+Hugh, Route 38\nCome back for your Magnet.
+Hugh, Route 38\nComplete. Magnet collected.
+Route 15 letter from Jules
+Jules, Route 15\nCould your League team beat mine?
+Jules, Route 15\nCome back for your Expert Belt.
+Jules, Route 15\nComplete. Expert Belt collected.
+Pin this lead at the top of the Journal?
