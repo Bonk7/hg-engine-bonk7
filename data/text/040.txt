@@ -561,3 +561,15 @@ Fine scratches run north toward the\npuddle. The burrow is on dry ground\njust b
 You hear a soft rustle underground.\nA Dunsparce is peeking out.\nApproach it? (Lv. 8)
 A worn Smoke Ball lies by the burrow.\nYou brush off the dust and take it.
 Dark Cave\nFind the burrow just south of the\nnorthern puddle.
+A Rift in Time
+Ilex Forest\nSpeak to Celebi by the shrine.\rGrovyle needs a path back to\nTemporal Tower.
+Ilex Forest\nGrovyle made it home.\rCelebi has something for you\nby the shrine.
+Ilex Forest\nGrovyle returned to Temporal Tower.
+Grovyle: This forest is too still.\nEven the shadows are wrong.\rI was heading for Temporal Tower\nwhen the path tore open.\rIf I miss my moment, the Time Gear\nwill never reach the tower.\rCould you ask Celebi at the shrine\nto open a path back for me?
+Grovyle: Celebi will know where\nto send me. The shrine is just east.
+Celebi: I can hear the tower’s bell\nthrough that tear in time.\rI can send you back just before\nthe next ring. Are you ready?
+Grovyle: I am. Someone back there\nis counting on me.\rIf this works, look after this\nquiet forest for me, all right?
+Celebi: He made it. For a moment,\nI heard two sets of footsteps.\rHere. He left something bright\namong the roots for you.
+You received a Shiny Ball!
+Celebi is listening to a faint sound\ncoming from the west.
+Your Bag is full. Celebi will keep\nthe Shiny Ball here for you.

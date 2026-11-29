@@ -160,6 +160,8 @@ scrdef TideTrailEncounter
 scrdef BurrowTrailNotice
 scrdef BurrowTrailTracks
 scrdef BurrowTrailEncounter
+scrdef GrovyleTimeQuest
+scrdef CelebiTimeQuest
 scrdef_end
 
 CenterServices:
@@ -2335,3 +2337,5 @@ FalknerMegaGate:
 #include "leader_excursions.inc"
 
 #include "wild_trails.inc"
+
+#include "grovyle_time_quest.inc"

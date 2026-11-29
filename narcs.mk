@@ -474,6 +474,17 @@ $(OVERWORLDS_DIR)/1_%.bin:$(OVERWORLDS_DEPENDENCIES_DIR)/%.bin
 $(OVERWORLDS_DIR)/2_%.btx0:$(OVERWORLDS_DEPENDENCIES_DIR)/custom/%.png $(OVERWORLDS_DEPENDENCIES_DIR)/custom/%.json $(OVERWORLDS_DEPENDENCIES_DIR)/custom/%*.pal
 	$(BTX) $< $@
 
+GROVYLE_OVERWORLD := data/graphics/sprites/grovyle/overworld
+ALL_OVERWORLDS_OBJS += $(OVERWORLDS_DIR)/5_0000.btx0
+
+# The quest NPC always uses Grovyle's shiny palette.
+$(OVERWORLDS_DIR)/5_0000.btx0: $(GROVYLE_OVERWORLD).png $(GROVYLE_OVERWORLD).json $(GROVYLE_OVERWORLD)-tsure_poke1.pal
+	mkdir -p $(BUILD)/grovyle_quest
+	cp $(GROVYLE_OVERWORLD).png $(GROVYLE_OVERWORLD).json $(BUILD)/grovyle_quest/
+	cp $(GROVYLE_OVERWORLD)-tsure_poke1.pal $(BUILD)/grovyle_quest/overworld-tsure_poke0.pal
+	cp $(GROVYLE_OVERWORLD)-tsure_poke1.pal $(BUILD)/grovyle_quest/overworld-tsure_poke1.pal
+	$(BTX) $(BUILD)/grovyle_quest/overworld.png $@
+
 $(OVERWORLDS_NARC): $(ALL_OVERWORLDS_SRCS) $(ALL_OVERWORLDS_OBJS) narcs.mk
 	rm -f $(OVERWORLDS_DIR)/4_*.btx0
 	$(NARCHIVE) create $@ $(OVERWORLDS_DIR) -nf

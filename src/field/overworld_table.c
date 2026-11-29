@@ -375,6 +375,7 @@ struct OVERWORLD_TAG gOWTagToFileNum[] = // skip down a bit to see the parts tha
         { .tag = 1049, .gfx = MON_OVERWORLD_GFX_START + SPECIES_FERALIGATR, .callback_params = OVERWORLD_SIZE_SMALL },
 
         { .tag = 1050, .gfx = MON_OVERWORLD_GFX_START + SPECIES_ONIX, .callback_params = OVERWORLD_SIZE_SMALL },
+        { .tag = 1051, .gfx = MON_OVERWORLD_GFX_START + MAX_SPECIES_OVERWORLD_GENDER_FORMS + 1, .callback_params = OVERWORLD_SIZE_SMALL },
 
         // pokémon follower specific overworlds start here... left off on gfx 1451 - galarian stunfisk which was inserted after all the others
 

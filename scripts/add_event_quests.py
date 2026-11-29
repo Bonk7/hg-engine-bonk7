@@ -7,6 +7,10 @@ from patch_mega_story import add_quest_object
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
+    # Fixed IDs so the common script can stage the departure in Ilex Forest.
+    ilex = directory / "2_114"
+    add_quest_object(ilex, 10, 21, 1051, 2263, 2917, local_id=90)
+    add_quest_object(ilex, 14, 21, 1040, 2264, 2918, local_id=91)
     for bank, x, z, sprite, script, *hide_flag in (
         (169, 4, 24, 99, 2260),   # Dark Cave, Route 31 side researcher
         (169, 8, 21, 84, 2261),   # Scraped stone

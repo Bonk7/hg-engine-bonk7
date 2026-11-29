@@ -176,3 +176,5 @@ De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaa
 | Gligar | Immunity | Night Slash | HP, Defense, Speed |
 | Kingler | Sheer Force | Liquidation | HP, Attack, Defense |
 | Dunsparce | Rattled | Headbutt | HP, Attack, Sp. Def |
+
+**A Rift in Time.** Praat met de shiny Grovyle ten westen van het altaar in Ilex Forest. Celebi kan hem vanaf het altaar terugsturen naar Temporal Tower. Na zijn vertrek krijg je een Shiny Ball. Bij een volle tas bewaart Celebi de bal. De voortgang staat in het reisdagboek.
