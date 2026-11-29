@@ -166,7 +166,7 @@ void BattleTypeHint_Create(void *input, void *object, u16 move, int slot, int co
     if (text) {
         // The narrow badge sits on its own line below the type and PP.
         BattleInput_CreateTextObject(input, object, text, 0, color, palette, resource,
-                                     (slot & 1) ? 192 : 64, y + 8, TRUE, NULL);
+                                     (slot & 1) ? 208 : 80, y + 8, TRUE, NULL);
         String_Delete(text);
     } else {
         BattleInput_CreateTextObject(input, object, NULL, 0, color, palette, resource, x, y, centered, cached);
