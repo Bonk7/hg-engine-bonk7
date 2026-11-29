@@ -136,6 +136,10 @@ scrdef EchoMiddle
 #define ROUTE_ACE(route, ...) scrdef RouteAce##route
 #include "../route_aces.def"
 #undef ROUTE_ACE
+scrdef MortarSurvey
+scrdef MortarMarker
+scrdef WhirlSurvey
+scrdef WhirlMarker
 scrdef_end
 
 CenterServices:
@@ -2303,3 +2307,5 @@ FalknerMegaGate:
 #include "event_quests.inc"
 #include "union_echo.inc"
 #include "route_aces.inc"
+
+#include "cave_fieldwork.inc"

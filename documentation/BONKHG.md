@@ -146,3 +146,5 @@ Op elk van de 47 genummerde routes in Johto en Kanto staat één Ace Trainer. Sp
 De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../data/route_aces.def).
 
 **Routepaspoort.** Houd bij een Pokédex-beschrijving SELECT+START+X vast. Blader met L/R door de routes. Het paspoort toont per Ace Trainer of het gevecht beschikbaar is, de prijs klaarligt of je die al hebt opgehaald. Het leest dezelfde voortgang als het gesprek met de Ace Trainer, ook in bestaande saves.
+
+**Veldwerk in Mt. Mortar en de Whirl Islands.** Spreek de veldonderzoekers bij de ingang aan. In Mt. Mortar volg je het trainingspad naar een markering op de bovenverdieping voor een Expert Belt. In de Whirl Islands lees je op B1F een getijdenmarkering af voor Mystic Water. Meld je bevinding bij dezelfde onderzoeker. Een volle tas stelt het ophalen van de beloning uit.

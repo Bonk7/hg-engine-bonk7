@@ -8,6 +8,10 @@ from patch_mega_story import add_quest_object
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
     for bank, x, z, sprite, script in (
+        (116, 25, 14, 99, 2239),  # Mt. Mortar entrance survey
+        (237, 18, 46, 84, 2240),  # Mt. Mortar 2F survey marker
+        (118, 27, 48, 99, 2241),  # Whirl Islands survey
+        (228, 14, 36, 84, 2242),  # Whirl Islands B1F tide marker
         (148, 26, 29, 1050, 2188),  # Union Cave: Onix and its three singing stones
         (148, 20, 24, 84, 2189),
         (148, 24, 28, 84, 2190),

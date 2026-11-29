@@ -449,3 +449,13 @@ My prize is the {STRVAR_1 0, 0, 0}!\nTake on my route team?
 Well battled! You earned the\n{STRVAR_1 0, 0, 0}!
 Your Bag is full. I will hold on to\nyour prize until you have room.
 That was a fine battle! I hear other\nroutes have their own Ace Trainers.
+The Karate King trains here. I map the\npaths his students use. Could you help?\rFind the stone marker on the upper\nfloor. I need to know if it still stands.
+Look above the entrance chambers.\nThe marker is near the upper trail.
+The marker is firm. Someone has carved\na fist into the stone.
+The upper trail is still marked. Good!\nTake this Expert Belt for your trouble.
+The currents change faster than my map.\nCould you check my tide marker?\rGo down one floor and look west.\nTell me where the water left its mark.
+The tide marker is one floor down,\non the west side of the island.
+Salt clings to the upper notch.\nThe last tide rose higher than usual.
+The upper notch? I will mark the route\non my chart. Here, take this Mystic Water.
+A weathered marker. It looks like\nsomeone still checks it regularly.
+Thanks for the report. It will help\nthe next traveler who comes this way.
