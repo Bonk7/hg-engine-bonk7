@@ -44,6 +44,9 @@
 #define FLAG_ECHO_AWAKE 2875
 #define FLAG_ECHO_WON 2876
 #define FLAG_ECHO_REWARDED 2877
+// One won and one reward flag per rematch trainer, in trainer ID order.
+#define FLAG_ROUTE_REMATCH_WON 2884
+#define FLAG_ROUTE_REMATCH_PAID 2887
 #define FLAG_MORTAR_SURVEY 2878
 #define FLAG_MORTAR_FOUND 2879
 #define FLAG_MORTAR_PAID 2880

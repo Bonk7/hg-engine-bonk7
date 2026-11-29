@@ -767,6 +767,32 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
         VarSet(ctx->fsys, 0x8005, EventQuest_GiveGift(ctx, arg0));
         break;
 
+    case 32: {
+        static const struct { u8 route; u16 trainer; u16 prize; } rematches[] = {
+#define ACE_REMATCH(route, id, person, sex, lvl, prize, ...) {route, id, ITEM_##prize},
+#include "../../data/route_ace_rematches.def"
+#undef ACE_REMATCH
+        };
+        u16 route = VarGet(ctx->fsys, 0x8004);
+        VarSet(ctx->fsys, 0x800C, 0);
+        if (!CheckScriptFlag(FLAG_CHAMPION_CLEARED))
+            break;
+        for (unsigned i = 0; i < NELEMS(rematches); i++) {
+            if (route != rematches[i].route)
+                continue;
+            if (arg0 == 1)
+                SetScriptFlag(FLAG_ROUTE_REMATCH_WON + i);
+            else if (arg0 == 2)
+                SetScriptFlag(FLAG_ROUTE_REMATCH_PAID + i);
+            VarSet(ctx->fsys, 0x8005, rematches[i].trainer);
+            VarSet(ctx->fsys, 0x8006, rematches[i].prize);
+            VarSet(ctx->fsys, 0x800C, CheckScriptFlag(FLAG_ROUTE_REMATCH_PAID + i) ? 0 :
+                   CheckScriptFlag(FLAG_ROUTE_REMATCH_WON + i) ? 2 : 1);
+            break;
+        }
+        break;
+    }
+
     case 31: {
         u16 route = VarGet(ctx->fsys, 0x8004);
         if (route == 0 || route > 48)

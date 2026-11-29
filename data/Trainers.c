@@ -31573,6 +31573,24 @@ const TrainerData sTrainerData[] = {
     },
 #include "route_aces.def"
 #undef ROUTE_ACE
+#define ACE_REMATCH(route, id, person, sex, lvl, prize, one, two, three, four, five, ace) \
+    [id] = { \
+        .name = #person, \
+        .data = {.trainerType = TRAINER_DATA_TYPE_ITEMS, .trainerClass = TRAINERCLASS_ACE_TRAINER_##sex##_GS, \
+                 .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE | F_EVALUATE_ATTACKS, .battleType = SINGLE_BATTLE}, \
+        .party = { \
+            {.ivs = 120, .level = lvl - 3, .species = SPECIES_##one}, \
+            {.ivs = 120, .level = lvl - 3, .species = SPECIES_##two}, \
+            {.ivs = 120, .level = lvl - 2, .species = SPECIES_##three}, \
+            {.ivs = 120, .level = lvl - 2, .species = SPECIES_##four}, \
+            {.ivs = 120, .level = lvl - 1, .species = SPECIES_##five}, \
+            {.ivs = 120, .level = lvl, .species = SPECIES_##ace, .item = ITEM_##prize}, \
+        }, \
+        .text = {{.type = TRMSG_LOSE, .text = "That's why you're Champion!\n"}}, \
+    },
+#include "route_ace_rematches.def"
+#undef ACE_REMATCH
+
 };
 
 const u16 sTrainerTextOrder[] = {
@@ -32217,6 +32235,9 @@ const u16 sTrainerTextOrder[] = {
 #define ROUTE_ACE(route, ...) 779 + route - (route > 23),
 #include "route_aces.def"
 #undef ROUTE_ACE
+#define ACE_REMATCH(route, id, ...) id,
+#include "route_ace_rematches.def"
+#undef ACE_REMATCH
 };
 
 const u32 sTrainerDataCount = sizeof(sTrainerData) / sizeof(sTrainerData[0]);

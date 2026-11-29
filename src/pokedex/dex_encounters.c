@@ -123,5 +123,19 @@ u16 DexGuide_GetPassportPage(void)
     u16 bit = 1u << ((route - 1) % 16);
     u16 status = (vars[VAR_ROUTE_ACE_CLAIMED - 0x4000 + word] & bit) ? 2 :
                  !!(vars[VAR_ROUTE_ACE_WON - 0x4000 + word] & bit);
+    if (status == 2 && CheckScriptFlag(FLAG_CHAMPION_CLEARED)) {
+        static const u8 rematchRoutes[] = {
+#define ACE_REMATCH(route, ...) route,
+#include "../../data/route_ace_rematches.def"
+#undef ACE_REMATCH
+        };
+        for (unsigned i = 0; i < NELEMS(rematchRoutes); i++) {
+            if (route != rematchRoutes[i])
+                continue;
+            u16 rematch = CheckScriptFlag(FLAG_ROUTE_REMATCH_PAID + i) ? 2 :
+                          CheckScriptFlag(FLAG_ROUTE_REMATCH_WON + i) ? 1 : 0;
+            return 47 * 3 + i * 3 + rematch;
+        }
+    }
     return (route - 1 - (route > 23)) * 3 + status;
 }

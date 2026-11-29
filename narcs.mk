@@ -972,7 +972,7 @@ MSGDATA_COMPILETIME_DEPENDENCIES += $(DEX_ROUTE_GUIDE_TEXT)
 # if no keys.csv, fall back to msgenc's own key as before
 
 ROUTE_PASSPORT_TEXT := $(BUILD)/rawtext/861.txt
-$(ROUTE_PASSPORT_TEXT): scripts/build_route_passport.py data/route_aces.def data/text/222.txt include/constants/item.h
+$(ROUTE_PASSPORT_TEXT): scripts/build_route_passport.py data/route_aces.def data/route_ace_rematches.def data/text/222.txt include/constants/item.h
 	$(PYTHON) scripts/build_route_passport.py data/text/222.txt $@
 	$(PYTHON) tools/source/dumptools/validate_text_archive.py $(CHARMAP) $@
 
