@@ -23,6 +23,11 @@
 
 void SetupAndStartTotemBattle(TaskManager *taskManager, u16 species, u8 level, u32 *winFlag, BOOL shiny);
 
+enum {
+    WILD_BATTLE_TRAIL_REWARD = 0x80,
+    SCRIPTED_WILD_CAN_FLEE = 8,
+};
+
 /**
  *  @brief script command to give an egg adapted to set the hidden ability
  *
@@ -321,12 +326,70 @@ BOOL ScrCmd_DaycareSanitizeMon(SCRIPTCONTEXT *ctx)
     return FALSE;
 }
 
+static BOOL StartWildTrailBattle(SCRIPTCONTEXT *ctx, u16 species, u8 level, u32 *winFlag)
+{
+    static const struct {
+        u16 species;
+        u16 move;
+        u8 perfectStats[3];
+    } rewards[] = {
+        {SPECIES_FARFETCHD, MOVE_LEAF_BLADE, {MON_DATA_ATK_IV, MON_DATA_SPEED_IV, MON_DATA_HP_IV}},
+        {SPECIES_GLIGAR, MOVE_NIGHT_SLASH, {MON_DATA_HP_IV, MON_DATA_DEF_IV, MON_DATA_SPEED_IV}},
+        {SPECIES_KINGLER, MOVE_LIQUIDATION, {MON_DATA_ATK_IV, MON_DATA_DEF_IV, MON_DATA_HP_IV}},
+        {SPECIES_DUNSPARCE, MOVE_HEADBUTT, {MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_SPDEF_IV}},
+    };
+    unsigned i = 0;
+    while (i < NELEMS(rewards) && rewards[i].species != species) {
+        i++;
+    }
+    if (i == NELEMS(rewards)) {
+        return FALSE;
+    }
+
+    FieldSystem *field = ctx->fsys;
+    BattleSetup *setup = BattleSetup_New(HEAPID_WORLD, BATTLE_TYPE_WILD_MON);
+    BattleSetup_InitFromFieldSystem(setup, field);
+    ov02_02247F30(field, species, level, FALSE, setup);
+    setup->battleSpecial |= SCRIPTED_WILD_CAN_FLEE;
+
+    struct PartyPokemon *mon = Party_GetMonByIndex(setup->party[BATTLER_ENEMY], 0);
+    u16 ability = GetMonHiddenAbility(species, GetMonData(mon, MON_DATA_FORM, NULL));
+    SET_MON_HIDDEN_ABILITY_BIT(mon);
+    SetMonData(mon, MON_DATA_ABILITY, &ability);
+    u32 iv = 31;
+    for (unsigned stat = 0; stat < NELEMS(rewards[i].perfectStats); stat++) {
+        SetMonData(mon, rewards[i].perfectStats[stat], &iv);
+    }
+    unsigned moveField = MON_DATA_MOVE1;
+    while (moveField <= MON_DATA_MOVE4 && GetMonData(mon, moveField, NULL) != rewards[i].move) {
+        moveField++;
+    }
+    if (moveField > MON_DATA_MOVE4) {
+        SetPartyPokemonMoveAtPos(mon, rewards[i].move, 0);
+    }
+    RecalcPartyPokemonStats(mon);
+    u32 hp = GetMonData(mon, MON_DATA_MAXHP, NULL);
+    SetMonData(mon, MON_DATA_HP, &hp);
+
+    GameStats_Inc(Save_GameStats_Get(field->savedata), GAME_STAT_WILD_ENCOUNTERS);
+    CallTask_StartEncounter(ctx->taskman, setup, BattleSetup_GetWildTransitionEffect(setup),
+                            BattleSetup_GetWildBattleMusic(setup), winFlag);
+    return TRUE;
+}
+
 BOOL ScrCmd_WildBattle(SCRIPTCONTEXT *ctx)
 {
     u32 *winFlag = FieldSysGetAttrAddr(ctx->fsys, 24); // SCRIPTENV_BATTLE_WIN_FLAG = 24
     u16 species = ScriptGetVar(ctx);
     u16 level = ScriptGetVar(ctx);
     u8 shiny = ScriptReadByte(ctx);
+    // This argument mode is emitted only by the wild trail script macro.
+    if (shiny == WILD_BATTLE_TRAIL_REWARD) {
+        if (!StartWildTrailBattle(ctx, species, level, winFlag)) {
+            SetupAndStartWildBattle(ctx->taskman, species, level, winFlag, TRUE, FALSE);
+        }
+        return TRUE;
+    }
     // Set this var to 1 in DSPRE just prior to starting a forced wild battle to turn it into a Totem battle.
     if (GetScriptVar(0x800B)) {
         SetupAndStartTotemBattle(ctx->taskman, species, level, winFlag, shiny);

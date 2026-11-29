@@ -1,3 +1,5 @@
+.equ WILD_BATTLE_TRAIL_REWARD, 0x80
+
 // Each trail keeps the encounter available after fleeing, and the reward
 // available after the battle if the Bag could not hold it.
 .macro wild_trail label, started, ready, won, paid, species, level, prize, intro, clue, offer, reward, tracked=0
@@ -34,7 +36,7 @@
     count_alive_mons VAR_SPECIAL_RESULT, 6
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq WildTrailRetry
-    wild_battle \species, \level, 0
+    wild_battle \species, \level, WILD_BATTLE_TRAIL_REWARD
     get_static_encounter_outcome VAR_SPECIAL_RESULT
     switch VAR_SPECIAL_RESULT
     case 1, WildTrailWon\@

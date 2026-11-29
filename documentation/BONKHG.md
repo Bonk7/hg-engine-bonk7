@@ -167,3 +167,12 @@ Nieuwe aanwijzingen verschijnen in je reisdagboek zodra je de persoon langs de r
 | 45 | Lees eerst de bovenste markering en volg daarna de helling naar de lagere markering. | Gligar, Lv. 40 | Razor Fang |
 | 12 | Lees de vloedlijn bij de oostelijke steiger en volg de krassporen naar het zuiden. | Kingler, Lv. 55 | Shell Bell |
 | Dark Cave, ingang bij Route 31 | Volg de krassen langs het droge pad naar een hol bij het water. | Dunsparce, Lv. 8 | Smoke Ball |
+
+De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaanval en drie gegarandeerde IV's van 31. De overige IV's, Nature en shiny-kans volgen de gewone wilde ontmoeting.
+
+| Pokémon | Verborgen Ability | Bonusaanval | Gegarandeerde IV's van 31 |
+| --- | --- | --- | --- |
+| Farfetch’d | Defiant | Leaf Blade | HP, Attack, Speed |
+| Gligar | Immunity | Night Slash | HP, Defense, Speed |
+| Kingler | Sheer Force | Liquidation | HP, Attack, Defense |
+| Dunsparce | Rattled | Headbutt | HP, Attack, Sp. Def |
