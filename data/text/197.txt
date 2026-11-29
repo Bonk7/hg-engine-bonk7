@@ -927,7 +927,7 @@ BAG
 POKéMON
 RUN
 CANCEL
-D-Pad: Move  A: OK  B: Back
+D-Pad  A: OK  START: Info
 CANCEL
 BALL
 BAIT

@@ -913,7 +913,7 @@ struct MoveMenuCursor {
     u8 enabled;
     s8 row;
     s8 column;
-    u8 unused;
+    u8 showingTypeHelp;
 };
 
 struct MoveMenuCursorMemory {
@@ -945,6 +945,8 @@ static void DrawMoveCursor(const struct MoveMenuInput *input, const ButtonTBL *b
     BattleCursor_Draw(input->cursorSprite, button->left + 8, button->right - 8,
                       button->top + 8, button->bottom - 8, 272 << 12);
 }
+
+BOOL BattleTypeHint_UpdateHelp(void *input, u16 move, int center, BOOL show);
 
 int BattleInput_MoveMenuCursor(struct MoveMenuInput *input, BOOL initialize)
 {
@@ -984,6 +986,16 @@ int BattleInput_MoveMenuCursor(struct MoveMenuInput *input, BOOL initialize)
         key = BattleCursor_CheckKeyInput(cursor, WIDTH, HEIGHT, grid);
 
     u8 selected = grid[cursor->row * WIDTH + cursor->column];
+    if ((gSystem.newKeys & PAD_BUTTON_START) && selected >= TOUCH_DATA_MOVE_1 && selected <= TOUCH_DATA_MOVE_4) {
+        BOOL show = !cursor->showingTypeHelp;
+        if (BattleTypeHint_UpdateHelp(input, input->moves[selected - TOUCH_DATA_MOVE_1],
+                                      GrabCancelXValue(), show))
+            cursor->showingTypeHelp = show;
+        return NO_INPUT;
+    }
+    if ((key & PAD_PLUS_KEY_MASK) && cursor->showingTypeHelp
+        && BattleTypeHint_UpdateHelp(input, MOVE_NONE, GrabCancelXValue(), FALSE))
+        cursor->showingTypeHelp = FALSE;
     if (initialize || (key & PAD_PLUS_KEY_MASK))
         DrawMoveCursor(input, &buttons[selected]);
     else if (key == PAD_BUTTON_A)

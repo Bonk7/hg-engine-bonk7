@@ -986,3 +986,5 @@ OptionsApp_HandleNativeInput = 0x021E681C | 1;
 BattleInput_GetCursorMemory = 0x02261280 | 1;
 BattleCursor_CheckKeyInput = 0x0226A6EC | 1;
 BattleCursor_Draw = 0x0226BB1C | 1;
+BattleMenu_DeleteFontSprite = 0x02013660 | 1;
+BattleMenu_ReleaseTextTiles = 0x02021B5C | 1;
