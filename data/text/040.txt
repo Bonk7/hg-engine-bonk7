@@ -514,3 +514,50 @@ Read the notice on the first floor.\nIt will tell you why we are here.
 There is a mark nearby. Have a look\nbefore we start our lesson.
 Sprout Tower 2F\nMeet Falkner near the western beam.
 Burned Tower B1F\nMeet Morty just beyond the mark.
+Route 38 - The leek thief
+Route 38\nLook for stripped stalks on the\nsouth side of the middle path.
+Route 38\nReturn to the grassy pocket south\nof the western trail for your Leek.
+Route 38\nComplete. Leek collected.
+Route 45 - The cliff glider
+Route 45\nRead the upper mark on the west fork\nbelow the first bend.
+Route 45\nReturn to the eastern shelf near\nthe lower fork for your Razor Fang.
+Route 45\nComplete. Razor Fang collected.
+Route 12 - The shell thief
+Route 12\nCheck the tide line on the eastern\nboardwalk, south of the gate.
+Route 12\nReturn to the south end of the\nboardwalk for your Shell Bell.
+Route 12\nComplete. Shell Bell collected.
+Someone has been stripping our leeks.\nI saw feathers by the middle path.\rFollow the stalks to see where\nthe thief went. An Oran Berry might\nbring it out of hiding.
+Stripped stalks trail west from here.\nThe prints turn south into a grassy\npocket at the western end.
+A wild Farfetch’d watches the path.\nSet down one Oran Berry?
+Farfetch’d hops out with its leek\nheld high. Approach it? (Lv. 28)
+You spot a spare Leek among the\nstripped stalks and pick it up.
+A Gligar tracks the updrafts here.\nLook for my upper mark on the west\nfork below the first bend.\rRead it before you go farther.\nSome of these ledges drop one way.
+The upper mark faces into the wind.\nFollow the slope downhill to the\nsecond mark by the lower fork.
+The lower mark points to a ledge\nfarther down on the eastern side.
+A Gligar rides the rising air just\nbeyond the shelf. Approach? (Lv. 40)
+A Razor Fang glints in a crack\non the ledge. You pick it up.
+I saw a wild Kingler take a shell\nthat rang against its claw.\rCheck the eastern boardwalk just\nsouth of the gate for the tide line.
+The scrape marks lead south along\nthe boardwalk toward Route 13.
+A Kingler clacks its claws at the\nwater’s edge. Approach? (Lv. 55)
+The shell rolls out from between\nthe boards. You found a Shell Bell!
+Farfetch’d keeps its distance.\nTry coming back with an Oran Berry.
+You have already finished this trail.
+Someone nearby might know more\nabout this spot.
+The trail is hard to follow here.\nCheck the earlier clues first.
+Your prize is still where you found\nthe Pokémon. You can pick it up there.
+The Pokémon keeps its distance.\nYou can try again later.
+Your Bag is full. The prize will\nbe here when you have room.
+Route 38\nReturn to the western grassy pocket.\nFarfetch’d has taken the bait.
+Route 38\nBring an Oran Berry to the grassy\npocket south of the western trail.
+Route 45\nLook for Gligar on the eastern shelf\nfarther down from the lower mark.
+Route 45\nSearch downhill for the lower mark\nby the fork.
+Route 12\nFollow the boardwalk south toward\nRoute 13 and look for Kingler.
+Dark Cave - The quiet burrow
+Dark Cave, Route 31 entrance\nLook for scraped stone by the dry\npath east of the entrance.
+Dark Cave\nReturn to the burrow beside the\nnorthern puddle for your Smoke Ball.
+Dark Cave\nComplete. Smoke Ball collected.
+I keep finding new scratches here.\nSomething digs in the soft rock.\rCheck the dry path east of here.\nI have left the burrow undisturbed.
+Fine scratches run north toward the\npuddle. The burrow is on dry ground\njust before the water.
+You hear a soft rustle underground.\nA Dunsparce is peeking out.\nApproach it? (Lv. 8)
+A worn Smoke Ball lies by the burrow.\nYou brush off the dust and take it.
+Dark Cave\nFind the burrow just south of the\nnorthern puddle.

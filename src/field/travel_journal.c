@@ -19,6 +19,10 @@ static const struct JournalEntry journal[] = {
     {0, FLAG_ROUTE_REMATCH_WON + 2, FLAG_ROUTE_REMATCH_PAID + 2, 489},
     {FLAG_FALKNER_EXCURSION, FLAG_FALKNER_EXCURSION_WON, FLAG_FALKNER_EXCURSION_PAID, 494},
     {FLAG_MORTY_EXCURSION, FLAG_MORTY_EXCURSION_WON, FLAG_MORTY_EXCURSION_PAID, 498},
+    {FLAG_LEEK_TRAIL_STARTED, FLAG_LEEK_TRAIL_WON, FLAG_LEEK_TRAIL_PAID, 516},
+    {FLAG_CLIFF_TRAIL_STARTED, FLAG_CLIFF_TRAIL_WON, FLAG_CLIFF_TRAIL_PAID, 520},
+    {FLAG_TIDE_TRAIL_STARTED, FLAG_TIDE_TRAIL_WON, FLAG_TIDE_TRAIL_PAID, 524},
+    {FLAG_BURROW_TRAIL_STARTED, FLAG_BURROW_TRAIL_WON, FLAG_BURROW_TRAIL_PAID, 554},
 };
 
 static const u8 rematchRoutes[] = {
@@ -70,6 +74,22 @@ void TravelJournal_Command(SCRIPTCONTEXT *ctx, unsigned command)
             detail = 514;
         if (status == 1 && index == 7 && CheckScriptFlag(FLAG_MORTY_EXCURSION_CLUE))
             detail = 515;
+        if (status == 1 && index == 8) {
+            if (CheckScriptFlag(FLAG_LEEK_TRAIL_READY))
+                detail = 549;
+            else if (CheckScriptFlag(FLAG_LEEK_TRAIL_TRACKS))
+                detail = 550;
+        }
+        if (status == 1 && index == 9) {
+            if (CheckScriptFlag(FLAG_CLIFF_TRAIL_READY))
+                detail = 551;
+            else if (CheckScriptFlag(FLAG_CLIFF_TRAIL_HIGH))
+                detail = 552;
+        }
+        if (status == 1 && index == 10 && CheckScriptFlag(FLAG_TIDE_TRAIL_READY))
+            detail = 553;
+        if (status == 1 && index == 11 && CheckScriptFlag(FLAG_BURROW_TRAIL_READY))
+            detail = 562;
         VarSet(ctx->fsys, 0x8005, detail);
         VarSet(ctx->fsys, 0x8006, status == 3 ? 0 : pinned == index + 1 ? 468 : 493);
     } else if (command == 2 && status && status < 3) {

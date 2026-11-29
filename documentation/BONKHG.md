@@ -156,3 +156,14 @@ De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../d
 **Reisdagboek.** Houd L ingedrukt wanneer je Pokégear kiest in het spelersmenu. Het dagboek bewaart aanwijzingen voor grotuitdagingen en brieven van de Route Aces. Kies een aanwijzing om die bij te lezen of bovenaan vast te zetten. De links naar Regional Event Quests en Mega Stone Research openen de bestaande logboeken.
 
 **Excursies met Falkner en Morty.** Na de lokale Gym-overwinning kun je een bericht lezen bij de ingang van Sprout Tower of Burned Tower. Volg de aanwijzing naar de markering op de volgende verdieping en spreek de Gym Leader daar aan. In het optionele dubbelgevecht vecht hij aan jouw kant. Falkner geeft een Sharp Beak en Morty een Spell Tag. Als je tas vol zit, kun je terugkomen voor de prijs. Het reisdagboek houdt de volgende stap bij.
+
+## Wilde Pokémon-sporen
+
+Nieuwe aanwijzingen verschijnen in je reisdagboek zodra je de persoon langs de route aanspreekt. Volg de sporen en kies zelf of je de wilde ontmoeting start. Vang of versla de Pokémon om de beloning te krijgen. Na vluchten blijft de ontmoeting beschikbaar. Met een volle tas kun je de beloning later op de vindplaats ophalen.
+
+| Route | Aanwijzing | Wilde ontmoeting | Beloning |
+| --- | --- | --- | --- |
+| 38 | Volg de afgepelde stengels naar het westen. Leg één Oran Berry neer om de Pokémon te lokken. | Farfetch’d, Lv. 28 | Leek |
+| 45 | Lees eerst de bovenste markering en volg daarna de helling naar de lagere markering. | Gligar, Lv. 40 | Razor Fang |
+| 12 | Lees de vloedlijn bij de oostelijke steiger en volg de krassporen naar het zuiden. | Kingler, Lv. 55 | Shell Bell |
+| Dark Cave, ingang bij Route 31 | Volg de krassen langs het droge pad naar een hol bij het water. | Dunsparce, Lv. 8 | Smoke Ball |

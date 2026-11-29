@@ -147,6 +147,19 @@ scrdef FalknerExcursion
 scrdef MortyNote
 scrdef MortyInscription
 scrdef MortyExcursion
+scrdef LeekTrailNotice
+scrdef LeekTrailTracks
+scrdef LeekTrailBait
+scrdef CliffTrailNotice
+scrdef CliffTrailHighMark
+scrdef CliffTrailLowMark
+scrdef CliffTrailEncounter
+scrdef TideTrailNotice
+scrdef TideTrailBoard
+scrdef TideTrailEncounter
+scrdef BurrowTrailNotice
+scrdef BurrowTrailTracks
+scrdef BurrowTrailEncounter
 scrdef_end
 
 CenterServices:
@@ -2320,3 +2333,5 @@ FalknerMegaGate:
 #include "travel_journal.inc"
 
 #include "leader_excursions.inc"
+
+#include "wild_trails.inc"

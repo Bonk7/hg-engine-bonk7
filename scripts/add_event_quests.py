@@ -7,7 +7,20 @@ from patch_mega_story import add_quest_object
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    for bank, x, z, sprite, script in (
+    for bank, x, z, sprite, script, *hide_flag in (
+        (169, 4, 24, 99, 2260),   # Dark Cave, Route 31 side researcher
+        (169, 8, 21, 84, 2261),   # Scraped stone
+        (169, 11, 12, 84, 2262, 2915),  # Dunsparce burrow
+        (39, 347, 166, 328, 2250),  # Route 38, farm worker
+        (39, 322, 173, 84, 2251),   # Stripped stalks
+        (39, 297, 189, 1017, 2252, 2901), # Farfetch'd
+        (44, 649, 200, 344, 2253),  # Route 45, hiker
+        (44, 645, 243, 84, 2254),   # Upper cliff mark
+        (44, 653, 267, 84, 2255),   # Lower cliff mark
+        (44, 655, 300, 84, 2256, 2905),  # Gligar ledge
+        (17, 1414, 305, 347, 2257), # Route 12, fisherman
+        (17, 1426, 318, 84, 2258),  # Tide line
+        (17, 1412, 348, 84, 2259, 2909), # Kingler shell pile
         (107, 18, 26, 84, 2244),  # Sprout Tower notice
         (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
         (150, 12, 13, 352, 2246),  # Falkner
@@ -28,7 +41,7 @@ if __name__ == "__main__":
         (93, 50, 86, 344, 2187),  # National Park
         (292, 5, 7, 99, 2185),   # Ruins of Alph research center
     ):
-        add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, script)
+        add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, script, *hide_flag)
 
     source = Path(__file__).resolve().parents[1] / "data/route_aces.def"
     rows = [line.removeprefix("ROUTE_ACE(").removesuffix(")").split(", ")
