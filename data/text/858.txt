@@ -1,4 +1,5 @@
-SELECT: Evo  +X: Wild  +Y: Stats\n+START: Training  +X+Y: Here\nL/R: Page  R: More help
+Hold SELECT for Evolution.\nAdd X for Wild, Y for Stats.\nHold L or R for more controls.
 Tracking! Close the Pokédex.\nUse the listed method when the\nPokémon is available.
-SELECT+START+X: Passport\nL/R: Browse routes\nSELECT+L+R: Original entry
+SELECT+START: Training\nSELECT+X+Y: Local encounters\nL/R: Previous or next page
 Go to the listed route first.\nThen select this page and press A.\nUse the listed time and method.
+SELECT+START+X: Route Passport\nSELECT+L+R: Original entry\nWild pages: Hold A to track.

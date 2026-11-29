@@ -102,7 +102,13 @@ GuideHelp:
     mov r1, #0
     ldr r2, =PAD_BUTTON_R
     tst r3, r2
+    bne GuideHelpRight
+    ldr r2, =PAD_BUTTON_L
+    tst r3, r2
     beq LoadText
+    mov r1, #4
+    b LoadText
+GuideHelpRight:
     mov r1, #2
     b LoadText
 
