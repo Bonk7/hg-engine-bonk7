@@ -154,3 +154,5 @@ De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../d
 **Route Ace-revanches.** Na je eerste League-overwinning dagen Bea (Route 29), Hugh (Route 38) en Jules (Route 15) je opnieuw uit zodra je hun eerste prijs hebt opgehaald. Je ziet de revanche en de nieuwe prijs in het Routepaspoort. De teams bestaan uit zes Pokémon en bereiken respectievelijk level 56, 59 en 64.
 
 **Reisdagboek.** Houd L ingedrukt wanneer je Pokégear kiest in het spelersmenu. Het dagboek bewaart aanwijzingen voor grotuitdagingen en brieven van de Route Aces. Kies een aanwijzing om die bij te lezen of bovenaan vast te zetten. De links naar Regional Event Quests en Mega Stone Research openen de bestaande logboeken.
+
+**Excursies met Falkner en Morty.** Na de lokale Gym-overwinning kun je een bericht lezen bij de ingang van Sprout Tower of Burned Tower. Volg de aanwijzing naar de markering op de volgende verdieping en spreek de Gym Leader daar aan. In het optionele dubbelgevecht vecht hij aan jouw kant. Falkner geeft een Sharp Beak en Morty een Spell Tag. Als je tas vol zit, kun je terugkomen voor de prijs. Het reisdagboek houdt de volgende stap bij.

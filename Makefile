@@ -284,7 +284,7 @@ $(SPECIESDATAGEN): $(wildcard tools/source/speciesdatagen/*.c) data/Species.c in
 
 TOOLS += $(SPECIESDATAGEN)
 
-$(TRAINERDATAGEN): $(BUILD)/mega_research_trainers.inc $(wildcard tools/source/trainerdatagen/*.c) data/Trainers.c data/route_aces.def data/route_ace_rematches.def include/trainer_data.h include/constants/trainerclass.h include/constants/pokemon.h
+$(TRAINERDATAGEN): $(BUILD)/mega_research_trainers.inc $(wildcard tools/source/trainerdatagen/*.c) data/Trainers.c data/route_aces.def data/route_ace_rematches.def data/leader_excursions.def include/trainer_data.h include/constants/trainerclass.h include/constants/pokemon.h
 	cd tools/source/trainerdatagen ; $(MAKE) clean; $(MAKE)
 
 TOOLS += $(TRAINERDATAGEN)

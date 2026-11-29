@@ -492,3 +492,25 @@ Jules, Route 15\nCould your League team beat mine?
 Jules, Route 15\nCome back for your Expert Belt.
 Jules, Route 15\nComplete. Expert Belt collected.
 Pin this lead at the top of the Journal?
+Falkner - The listening beam
+Sprout Tower 2F\nFind the mark on the western beam.
+Sprout Tower 2F\nFalkner is holding your Sharp Beak.
+Sprout Tower\nComplete. Sharp Beak collected.
+Morty - After the fire
+Burned Tower B1F\nCheck the mark near the ladder.
+Burned Tower B1F\nMorty is holding your Spell Tag.
+Burned Tower\nComplete. Spell Tag collected.
+Falkner left a notice.\nLook for a mark on the western beam\non the second floor of Sprout Tower.\rThen meet me upstairs. The sages have\na lesson for both of us. - Falkner\rTo find this lead later, hold L as\nyou choose Pokégear to open the Journal.
+The beam is marked with two wings.\nThey face into the same wind.
+The two wings stand for teamwork.\nThe sages want us to put it to the test.\rWill you battle alongside me?
+Good flying. The sages learned from us,\ntoo. Take this Sharp Beak.
+Morty left a notice.\nFind the mark by the downstairs ladder.\nI will meet you just beyond it. - Morty
+The soot comes away under your hand.\nTwo lanterns are carved into the stone.
+Two lanterns once guided people out.\nLet us practice watching each other.\rSumi and Ren offered to spar with us.\nReady to battle by my side?
+Two lanterns, two people watching.\nTake this Spell Tag with you.
+This note is meant for a Trainer\nwho has beaten the local Gym.
+Your work here is done. The story\nis written in your Travel Journal.
+Read the notice on the first floor.\nIt will tell you why we are here.
+There is a mark nearby. Have a look\nbefore we start our lesson.
+Sprout Tower 2F\nMeet Falkner near the western beam.
+Burned Tower B1F\nMeet Morty just beyond the mark.

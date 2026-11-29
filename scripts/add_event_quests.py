@@ -8,6 +8,12 @@ from patch_mega_story import add_quest_object
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
     for bank, x, z, sprite, script in (
+        (107, 18, 26, 84, 2244),  # Sprout Tower notice
+        (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
+        (150, 12, 13, 352, 2246),  # Falkner
+        (5, 14, 25, 84, 2247),    # Burned Tower notice
+        (204, 22, 17, 84, 2248),  # Burned Tower inscription
+        (204, 25, 17, 355, 2249),  # Morty
         (116, 25, 14, 99, 2239),  # Mt. Mortar entrance survey
         (237, 18, 46, 84, 2240),  # Mt. Mortar 2F survey marker
         (118, 27, 48, 99, 2241),  # Whirl Islands survey

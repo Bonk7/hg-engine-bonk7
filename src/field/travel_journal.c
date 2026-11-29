@@ -17,6 +17,8 @@ static const struct JournalEntry journal[] = {
     {0, FLAG_ROUTE_REMATCH_WON, FLAG_ROUTE_REMATCH_PAID, 481},
     {0, FLAG_ROUTE_REMATCH_WON + 1, FLAG_ROUTE_REMATCH_PAID + 1, 485},
     {0, FLAG_ROUTE_REMATCH_WON + 2, FLAG_ROUTE_REMATCH_PAID + 2, 489},
+    {FLAG_FALKNER_EXCURSION, FLAG_FALKNER_EXCURSION_WON, FLAG_FALKNER_EXCURSION_PAID, 494},
+    {FLAG_MORTY_EXCURSION, FLAG_MORTY_EXCURSION_WON, FLAG_MORTY_EXCURSION_PAID, 498},
 };
 
 static const u8 rematchRoutes[] = {
@@ -64,6 +66,10 @@ void TravelJournal_Command(SCRIPTCONTEXT *ctx, unsigned command)
     unsigned status = JournalStatus(ctx, index);
     if (command == 1) {
         u16 detail = journal[index].title + (status ? status : 1);
+        if (status == 1 && index == 6 && CheckScriptFlag(FLAG_FALKNER_EXCURSION_CLUE))
+            detail = 514;
+        if (status == 1 && index == 7 && CheckScriptFlag(FLAG_MORTY_EXCURSION_CLUE))
+            detail = 515;
         VarSet(ctx->fsys, 0x8005, detail);
         VarSet(ctx->fsys, 0x8006, status == 3 ? 0 : pinned == index + 1 ? 468 : 493);
     } else if (command == 2 && status && status < 3) {

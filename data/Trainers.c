@@ -31591,6 +31591,19 @@ const TrainerData sTrainerData[] = {
 #include "route_ace_rematches.def"
 #undef ACE_REMATCH
 
+#define EXCURSION_TRAINER(id, person, role, lvl, first, second) \
+    [id] = { \
+        .name = #person, \
+        .data = {.trainerClass = TRAINERCLASS_##role, .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE, \
+                 .battleType = SINGLE_BATTLE}, \
+        .party = { \
+            {.ivs = 85, .level = lvl, .species = SPECIES_##first}, \
+            {.ivs = 85, .level = lvl, .species = SPECIES_##second}, \
+        }, \
+    },
+#include "leader_excursions.def"
+#undef EXCURSION_TRAINER
+
 };
 
 const u16 sTrainerTextOrder[] = {

@@ -141,6 +141,12 @@ scrdef MortarMarker
 scrdef WhirlSurvey
 scrdef WhirlMarker
 scrdef TravelJournal
+scrdef FalknerNote
+scrdef FalknerBeam
+scrdef FalknerExcursion
+scrdef MortyNote
+scrdef MortyInscription
+scrdef MortyExcursion
 scrdef_end
 
 CenterServices:
@@ -2313,3 +2319,4 @@ FalknerMegaGate:
 
 #include "travel_journal.inc"
 
+#include "leader_excursions.inc"
