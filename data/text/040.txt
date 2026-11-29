@@ -569,7 +569,8 @@ Grovyle: This forest is too still.\nEven the shadows are wrong.\rI was heading f
 Grovyle: Celebi will know where\nto send me. The shrine is just east.
 Celebi: I can hear the tower’s bell\nthrough that tear in time.\rI can send you back just before\nthe next ring. Are you ready?
 Grovyle: I am. Someone back there\nis counting on me.\rIf this works, look after this\nquiet forest for me, all right?
-Celebi: He made it. For a moment,\nI heard two sets of footsteps.\rHere. He left something bright\namong the roots for you.
-You received a Shiny Ball!
+Celebi: He made it. For a moment,\nI heard two sets of footsteps.\rEven a little borrowed time can\nchange who gets to act first.
+You received TM092, Trick Room!
 Celebi is listening to a faint sound\ncoming from the west.
-Your Bag is full. Celebi will keep\nthe Shiny Ball here for you.
+Your Bag is full. Celebi will keep\nyour gift here for you.
+You already know how to turn time\naround. Take this for the road.\rYou received a PP Max!

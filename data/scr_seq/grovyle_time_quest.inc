@@ -38,11 +38,20 @@ CelebiTimeQuest:
     wait_button
     closemsg
 GrovyleTimeReward:
-    giveitem ITEM_SHINY_BALL, 1, VAR_SPECIAL_RESULT
+    hasitem ITEM_TM092, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne GrovyleTimeAlternateReward
+    giveitem ITEM_TM092, 1, VAR_SPECIAL_RESULT
+    setvar VAR_SPECIAL_x8004, 572
+    goto GrovyleTimeFinishReward
+GrovyleTimeAlternateReward:
+    giveitem ITEM_PP_MAX, 1, VAR_SPECIAL_RESULT
+    setvar VAR_SPECIAL_x8004, 575
+GrovyleTimeFinishReward:
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq GrovyleTimeBagFull
     setflag FLAG_GROVYLE_QUEST_PAID
-    msgbox_extern 40, 572
+    msgbox_extern 40, VAR_SPECIAL_x8004
     wait_button
     closemsg
     hide_person VAR_SPECIAL_LAST_TALKED
