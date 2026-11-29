@@ -986,3 +986,7 @@ AvatarCard_CopyTilemap = 0x0201C4EC | 1;
 AvatarCard_CommitTilemap = 0x0201BF7C | 1;
 
 OptionsApp_HandleNativeInput = 0x021E681C | 1;
+
+BattleInput_GetCursorMemory = 0x02261280 | 1;
+BattleCursor_CheckKeyInput = 0x0226A6EC | 1;
+BattleCursor_Draw = 0x0226BB1C | 1;

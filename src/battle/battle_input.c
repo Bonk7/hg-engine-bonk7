@@ -3,6 +3,7 @@
 
 #include "constants/ability.h"
 #include "constants/battle_script_constants.h"
+#include "constants/buttons.h"
 #include "constants/file.h"
 #include "constants/item.h"
 #include "constants/weather_numbers.h"
@@ -11,6 +12,7 @@
 #include "mega.h"
 #include "pokemon.h"
 #include "sprite.h"
+#include "system.h"
 
 // function declarations for this file
 void Sub_PokeIconResourceLoad(struct BI_PARAM *bip);
@@ -89,16 +91,6 @@ ALIGN4 const u8 SkillMenuPaletteNo[NELEMS(SkillMenuTouchData) - 1] = {
     [TOUCH_DATA_MOVE_3] = 10,
     [TOUCH_DATA_MOVE_4] = 11,
     [TOUCH_DATA_MEGA] = 4,
-};
-
-const u8 DPadSelectTouchDataIndex[] = {
-    // dpad touch data index
-    1,
-    2,
-    3,
-    4,
-    0,
-    5,
 };
 
 static const OAMSpriteTemplate MegaIconObjParam = {
@@ -531,13 +523,11 @@ void BGCallback_Waza_Extend(struct BI_PARAM *bip, int select_bg, int force_put)
         *(u16 *)(0x0226E29E) = 353;
         // swap out touch data ptr
         *(u32 *)(0x0226E930) = (u32)&SkillMenuTouchData; // something like this
-        *(u32 *)(0x02269F4C) = (u32)&DPadSelectTouchDataIndex; // new map x/y grid array for dpad movement callback
     } else {
         scrn_data_id = 37; // old button layout nscr
         *(u16 *)(0x0226E29E) = 37;
         // swap out touch data ptr
         *(u32 *)(0x0226E930) = (u32)&SkillMenuTouchDataNoMega;
-        *(u32 *)(0x02269F4C) = 0x0226E218; // original map x/y grid array for dpad movement callback
     }
 
     // swap out tilemap
@@ -584,12 +574,10 @@ void SwapOutBottomScreen(struct BI_PARAM *bip)
         *(u16 *)(0x0226E29E) = 353; // new button layout nscr
         // swap out touch data ptr
         *(u32 *)(0x0226E930) = (u32)&SkillMenuTouchData; // something like this
-        *(u32 *)(0x02269F4C) = (u32)&DPadSelectTouchDataIndex; // new map x/y grid array for dpad movement callback
     } else {
         *(u16 *)(0x0226E29E) = 37; // old button layout nscr
         // swap out touch data ptr
         *(u32 *)(0x0226E930) = (u32)&SkillMenuTouchDataNoMega;
-        *(u32 *)(0x02269F4C) = 0x0226E218; // original map x/y grid array for dpad movement callback
     }
 }
 
@@ -919,4 +907,89 @@ u16 LONG_CALL ov07_0221FB7C(u32 backgroundId, u32 assetIndex)
 
     ReadFromNarcMemberByIdPair(&ret, ARC_CODE_ADDONS, CODE_ADDON_BACKGROUND_GFX_IDS, (backgroundId * 5 + assetIndex) * sizeof(u16), sizeof(ret));
     return ret;
+}
+
+struct MoveMenuCursor {
+    u8 enabled;
+    s8 row;
+    s8 column;
+    u8 unused;
+};
+
+struct MoveMenuCursorMemory {
+    u8 commandColumn;
+    u8 commandRow;
+    s8 column;
+    s8 row;
+};
+
+struct MoveMenuInput {
+    struct BattleSystem *battle;
+    u8 padding_004[0x18];
+    u16 moves[4];
+    u8 padding_024[0x666];
+    u8 battlerType;
+    u8 padding_68B[0x4D];
+    void *cursorSprite;
+    struct MoveMenuCursor cursor;
+};
+
+_Static_assert(offsetof(struct MoveMenuInput, cursor) == 0x6DC, "Move menu cursor layout");
+
+const struct MoveMenuCursorMemory *LONG_CALL BattleInput_GetCursorMemory(void *client);
+u32 LONG_CALL BattleCursor_CheckKeyInput(struct MoveMenuCursor *cursor, int width, int height, const u8 *grid);
+void LONG_CALL BattleCursor_Draw(void *cursor, int left, int right, int top, int bottom, int depth);
+
+static void DrawMoveCursor(const struct MoveMenuInput *input, const ButtonTBL *button)
+{
+    BattleCursor_Draw(input->cursorSprite, button->left + 8, button->right - 8,
+                      button->top + 8, button->bottom - 8, 272 << 12);
+}
+
+int BattleInput_MoveMenuCursor(struct MoveMenuInput *input, BOOL initialize)
+{
+    enum { WIDTH = 2, HEIGHT = 3, SKIP = 0xFF, NO_INPUT = -1 };
+    const ButtonTBL *buttons = *(const ButtonTBL *volatile *)0x0226E930;
+    struct MoveMenuCursor *cursor = &input->cursor;
+
+    u8 grid[WIDTH * HEIGHT] = {
+        TOUCH_DATA_MOVE_1, TOUCH_DATA_MOVE_2, TOUCH_DATA_MOVE_3, TOUCH_DATA_MOVE_4,
+        TOUCH_DATA_CANCEL, buttons[TOUCH_DATA_MEGA].top == RECT_HIT_END ? TOUCH_DATA_CANCEL : TOUCH_DATA_MEGA
+    };
+    for (unsigned i = 0; i < NELEMS(input->moves); i++) {
+        if (input->moves[i] == MOVE_NONE)
+            grid[i] = SKIP;
+    }
+
+    if (initialize) {
+        int battler = BattleWorkClientNoGet(input->battle, input->battlerType);
+        const struct MoveMenuCursorMemory *saved = BattleInput_GetCursorMemory(BattleWorkClientParamGet(input->battle, battler));
+        cursor->row = saved->row;
+        cursor->column = saved->column;
+    }
+
+    if ((unsigned)cursor->row >= HEIGHT || (unsigned)cursor->column >= WIDTH
+        || grid[cursor->row * WIDTH + cursor->column] == SKIP) {
+        unsigned valid = 0;
+        while (grid[valid] == SKIP)
+            valid++;
+        cursor->row = valid / WIDTH;
+        cursor->column = valid % WIDTH;
+    }
+
+    // The native caller initializes a hidden cursor on the first key press.
+    // Apply arrows during that call as well, without confirming an attack.
+    u32 key = 0;
+    if (!initialize || (gSystem.newKeys & PAD_PLUS_KEY_MASK))
+        key = BattleCursor_CheckKeyInput(cursor, WIDTH, HEIGHT, grid);
+
+    u8 selected = grid[cursor->row * WIDTH + cursor->column];
+    if (initialize || (key & PAD_PLUS_KEY_MASK))
+        DrawMoveCursor(input, &buttons[selected]);
+    else if (key == PAD_BUTTON_A)
+        return selected;
+    else if (key == PAD_BUTTON_B)
+        return TOUCH_DATA_CANCEL;
+
+    return NO_INPUT;
 }

@@ -713,3 +713,4 @@ arm9 PlayerAppearance_GetBattleBackpic 0207280C 2
 0002 RouteSearch_SelectHook 02247D3A 3
 0002 RouteSearch_ConsumeHook 02247D84 3
 0012 PlayerAppearance_TrainerThrowHook 0225A2FC 3
+0012 BattleInput_MoveMenuCursor 02269DD4 3
