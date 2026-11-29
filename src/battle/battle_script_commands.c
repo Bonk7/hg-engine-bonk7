@@ -13,6 +13,7 @@
 #include "constants/save.h"
 #include "constants/species.h"
 #include "constants/system_control.h"
+#include "constants/trainerclass.h"
 #include "constants/weather_numbers.h"
 
 #include "battle.h"
@@ -602,6 +603,32 @@ const btl_scr_cmd_func NewBattleScriptCmdTable[] = {
 
 // clang-format on
 
+static BOOL IsBossClass(int trainerClass)
+{
+    return trainerClass == TRAINERCLASS_RIVAL || trainerClass == TRAINERCLASS_PASSERBY
+        || trainerClass == TRAINERCLASS_LEADER_FALKNER || trainerClass == TRAINERCLASS_LEADER_BUGSY
+        || trainerClass == TRAINERCLASS_LEADER_WHITNEY
+        || (trainerClass >= TRAINERCLASS_LEADER_MORTY && trainerClass <= TRAINERCLASS_LEADER_CLAIR)
+        || (trainerClass >= TRAINERCLASS_CHAMPION && trainerClass <= TRAINERCLASS_ELITE_FOUR_KOGA)
+        || (trainerClass >= TRAINERCLASS_TOWER_TYCOON && trainerClass <= TRAINERCLASS_ELITE_FOUR_BRUNO)
+        || trainerClass == TRAINERCLASS_EXECUTIVE_ARIANA
+        || (trainerClass >= TRAINERCLASS_EXECUTIVE_ARCHER && trainerClass <= TRAINERCLASS_EXECUTIVE_PETREL)
+        || trainerClass == TRAINERCLASS_PKMN_TRAINER_LANCE || trainerClass == TRAINERCLASS_ROCKET_BOSS;
+}
+
+static BOOL ShortBattlePausesAreLocked(const struct BattleSystem *battle)
+{
+    if (battle->battleType & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LEGENDARY_TRIAL
+        | BATTLE_TYPE_TUTORIAL | BATTLE_TYPE_SAFARI | BATTLE_TYPE_PAL_PARK | BATTLE_TYPE_BUG_CONTEST)) {
+        return TRUE;
+    }
+    if (battle->battleType & BATTLE_TYPE_TRAINER) {
+        return IsBossClass(battle->trainers[1].tr_type)
+            || ((battle->battleType & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TAG)) && IsBossClass(battle->trainers[3].tr_type));
+    }
+    return FALSE;
+}
+
 /**
  *  @brief handles all of battle script command execution
  *
@@ -635,9 +662,8 @@ BOOL BattleScriptCommandHandler(void *bw, struct BattleStruct *sp)
 #endif // DEBUG_BATTLE_SCRIPT_COMMANDS
 
         BOOL fastPace = (command == 30 || command == 69)
-            && !(BattleTypeGet(bw) & BATTLE_TYPE_LINK)
-            && !BattleSpeed_IsLocked(bw)
-            && CheckScriptFlag(FLAG_SHORT_BATTLE_PAUSES);
+            && CheckScriptFlag(FLAG_SHORT_BATTLE_PAUSES)
+            && !ShortBattlePausesAreLocked(bw);
         int animation = fastPace && command == 69 ? sp->SkillSeqWork[sp->skill_seq_no + 2] : BATTLE_ANIMATION_NONE;
         if ((animation >= BATTLE_ANIMATION_STAT_BOOST && animation <= BATTLE_ANIMATION_RESTORE_HP)
             || (animation >= BATTLE_ANIMATION_WEATHER_FOG && animation <= BATTLE_ANIMATION_WEATHER_SUN)

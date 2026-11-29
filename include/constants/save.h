@@ -50,7 +50,7 @@
 #define FLAG_WHIRL_SURVEY 2881
 #define FLAG_WHIRL_FOUND 2882
 #define FLAG_WHIRL_PAID 2883
-#define VAR_BATTLE_ANIM_SPEED 0x416C
+// Save variable 0x416C was used by a retired setting.
 #define VAR_PLAYER_APPEARANCE 0x416D
 // Three 16-bit words each, one bit per route.
 #define VAR_ROUTE_ACE_WON 0x4166

@@ -428,12 +428,12 @@ Kris
 Leaf
 Brendan
 Dawn
-Animation speed
-Regular battle speed? Boss battles stay at 1x.\r
-1x
-2x
-3x
-4x
+-
+-
+-
+-
+-
+-
 Onix sleeps beside a carving.\rFrom deepest rumble to highest ring,\nlet the middle echo answer last.
 A deep rumble rolls across the cave.
 A high note rings out above the rumble.
