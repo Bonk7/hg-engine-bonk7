@@ -574,3 +574,7 @@ You received TM161, Leaf Blade!
 Celebi is listening to a faint sound\ncoming from the west.
 Your Bag is full. Celebi will keep\nyour gift here for you.
 You already have Leaf Blade.\nTake this for the road.\rYou received a PP Max!
+Which outfit would you like?
+Regular outfit
+Team Rocket outfit
+Change outfit

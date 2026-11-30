@@ -177,6 +177,7 @@ CenterServices:
     menu_item_add 158, 255, 3
     menu_item_add 164, 255, 4
     menu_item_add 280, 255, 5
+    menu_item_add 579, 255, 8
     menu_item_add 131, 255, 6
     menu_exec
     touchscreen_menu_show
@@ -188,6 +189,7 @@ CenterServices:
     case 3, CenterTeamExp
     case 4, CenterBattleSettings
     case 5, CenterMegaEvolution
+    case 8, CenterPlayerOutfit
     releaseall
     endstd
     end

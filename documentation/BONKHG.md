@@ -178,3 +178,5 @@ De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaa
 | Dunsparce | Rattled | Headbutt | HP, Attack, Sp. Def |
 
 **A Rift in Time.** Praat met de shiny Grovyle ten westen van het altaar in Ilex Forest. Celebi kan hem vanaf het altaar terugsturen naar Temporal Tower. Na zijn vertrek krijg je TM161 (Leaf Blade). Heb je die TM al, dan krijg je een PP Max. Bij een volle tas bewaart Celebi je beloning. De voortgang staat in het reisdagboek.
+
+**Team Rocket-outfit.** Kies eerst Ethan of Lyra zoals gebruikelijk. Bij het begin van je avontuur kies je hun gewone kleding of hun Team Rocket-uniform. Je kunt later wisselen via **Change outfit** bij de service-NPC in een Pokémon Center. Het uniform gebruikt de bestaande sprites voor lopen, healen en saven. Andere animaties, zoals fietsen, surfen en vissen, gebruiken de standaardkleding. De vermomming bij de Radio Tower staat los van deze kledingkeuze.

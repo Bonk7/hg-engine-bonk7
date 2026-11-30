@@ -9,6 +9,7 @@
 #include "legendary_trials.h"
 #include "constants/save.h"
 #include "message.h"
+#include "map_events_internal.h"
 #include "item.h"
 #include "system.h"
 #include "constants/buttons.h"
@@ -24,7 +25,9 @@
 #define SCRIPT_NEW_CMD_EDIT_STATS 3
 #define SCRIPT_NEW_CMD_COUNT_MISSING_DEX 4
 #define SCRIPT_NEW_CMD_CENTER_EGG_MOVES 27
+#define SCRIPT_NEW_CMD_REFRESH_OUTFIT 30
 
+void LONG_CALL PlayerAvatar_ReloadWalkingSprite(FIELD_PLAYER_AVATAR *avatar);
 
 enum {
     EGG_TUTOR_COUNT,
@@ -766,6 +769,12 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
     case 29:
         VarSet(ctx->fsys, 0x8005, EventQuest_GiveGift(ctx, arg0));
+        break;
+
+    case SCRIPT_NEW_CMD_REFRESH_OUTFIT:
+        if (ctx->fsys->playerAvatar->state == PLAYER_STATE_WALKING) {
+            PlayerAvatar_ReloadWalkingSprite(ctx->fsys->playerAvatar);
+        }
         break;
 
     case 33:

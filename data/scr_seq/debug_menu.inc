@@ -2,6 +2,7 @@
 DebugSaveSetup:
     setvar VAR_DEBUG_SETUP, 0
     lockall
+    call PlayerOutfitMenu
     npc_msg 174
     touchscreen_menu_hide
     menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
@@ -20,6 +21,34 @@ DebugSaveSetupDone:
     releaseall
     endstd
     end
+
+CenterPlayerOutfit:
+    call PlayerOutfitMenu
+    releaseall
+    endstd
+    end
+
+PlayerOutfitMenu:
+    msgbox_extern 40, 576
+    touchscreen_menu_hide
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+    menu_item_add 577, 255, 0
+    menu_item_add 578, 255, 1
+    menu_exec
+    touchscreen_menu_show
+    closemsg
+    switch VAR_SPECIAL_RESULT
+    case 0, PlayerOutfitRegular
+    case 1, PlayerOutfitRocket
+    return
+PlayerOutfitRegular:
+    clearflag FLAG_ROCKET_OUTFIT
+    goto PlayerOutfitRefresh
+PlayerOutfitRocket:
+    setflag FLAG_ROCKET_OUTFIT
+PlayerOutfitRefresh:
+    RunNewCommand 30, 0
+    return
 
 DebugMenuPlayer:
     lockall
