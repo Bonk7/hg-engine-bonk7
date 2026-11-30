@@ -8,23 +8,6 @@
 #include "battle_information.h"
 void LONG_CALL BattleInput_CreateTextObject(void *, void *, String *, int, int, int, int, int, int, int, void *);
 
-static void SetLabel(String *text, const char *label)
-{
-    u16 chars[64];
-    unsigned i = 0;
-    for (; label[i] && i < NELEMS(chars)-1; i++) {
-        char c = label[i];
-        if (c >= 'a' && c <= 'z') chars[i] = 0x145 + c-'a';
-        else if (c >= 'A' && c <= 'Z') chars[i] = 0x12B + c-'A';
-        else if (c >= '0' && c <= '9') chars[i] = 0x121 + c-'0';
-        else if (c == '+') chars[i] = 0x1BD;
-        else if (c == '-') chars[i] = 0x1BE;
-        else chars[i] = 0x1DE;
-    }
-    chars[i] = 0xFFFF;
-    CopyU16ArrayToString(text, chars);
-}
-
 static void Print(struct Window *win, int x, int y, int color)
 {
     AddTextPrinterParameterizedWithColor(win, 0, gBattleInfoPanel->text, x, y, 0xFF, TEXT_COLOR(color), NULL);
@@ -32,7 +15,7 @@ static void Print(struct Window *win, int x, int y, int color)
 
 static void Label(struct Window *win, int x, int y, int color, const char *label)
 {
-    SetLabel(gBattleInfoPanel->text, label);
+    BattleInfo_SetLabel(gBattleInfoPanel->text, label);
     Print(win, x, y, color);
 }
 
@@ -42,21 +25,34 @@ static void DrawPanel(struct BattleSystem *battle)
     const struct BattlePokemon *mon = &ctx->battlemon[gBattleInfoPanel->battler];
     struct Window win = {.width = 32, .height = 24, .pixelBuffer = gBattleInfoPanel->pixels};
     for (unsigned row = 0; row < 24; row++) {
-        u32 fill = row < 3 || row >= 21 ? 0x66666666 : row == 14 || row == 15 ? 0x77777777 : 0x11111111;
+        u32 fill = row < 2 || row >= 21 ? 0x66666666 : row == 15 || row == 16 ? 0x77777777 : 0x11111111;
         for (unsigned word = 0; word < 32 * 8; word++)
             gBattleInfoPanel->pixels[row * 32 * 8 + word] = fill;
     }
     Label(&win, 8, 3, 3, "Battle Information");
-    Label(&win, 8, 25, 3, gBattleInfoPanel->battler & 1 ? "Opponent" : "Your side");
+    int foeY = 16;
+    for (int i = 1; i < BattleWorkClientSetMaxGet(battle); i += 2) {
+        const struct BattlePokemon *foe = &ctx->battlemon[i];
+        if (!foe->species || foe->hp <= 0) continue;
+        CopyU16ArrayToString(gBattleInfoPanel->text, foe->nickname);
+        Print(&win, 8, foeY, 2);
+        if (!IS_CLIENT_IN_ILLUSION_NO_ABILITY(battle, i)) {
+            BattleInfo_TypeIcon(foe->type1, 18, foeY / 8);
+            if (foe->type2 != foe->type1)
+                BattleInfo_TypeIcon(foe->type2, 23, foeY / 8);
+        }
+        foeY += 16;
+    }
+    Label(&win, 8, foeY, 3, gBattleInfoPanel->battler & 1 ? "Opponent" : "Your side");
     CopyU16ArrayToString(gBattleInfoPanel->text, mon->nickname);
-    Print(&win, 97, 25, 2);
+    Print(&win, 97, foeY, 2);
     u16 item = mon->item;
     if (gBattleInfoPanel->inspect) {
-        Label(&win, 8, 53, 3, "Held item");
+        Label(&win, 8, 69, 3, "Held item");
     } else {
         static const char *const stats[] = {"Attack","Defense","Speed","Sp Atk","Sp Def","Accuracy","Evasion"};
         for (unsigned i = 0; i < NELEMS(stats); i++) {
-            int x = 8 + (i / 4) * 127, y = 48 + (i % 4) * 15;
+            int x = 8 + (i / 4) * 127, y = foeY + 16 + (i % 4) * 14;
             int stage = mon->states[i+1] - 6;
             char value[] = {' ', '0', 0};
             value[0] = stage < 0 ? '-' : stage > 0 ? '+' : ' ';
@@ -65,8 +61,8 @@ static void DrawPanel(struct BattleSystem *battle)
             Label(&win, x + 77, y, stage > 0 ? 4 : stage < 0 ? 5 : 2, value);
         }
         u32 flags = ctx->field_condition;
-        Label(&win, 8, 115, 3, "Weather");
-        Label(&win, 68, 115, 2, BattleInfo_Weather(flags));
+        Label(&win, 8, 120, 3, "Weather");
+        Label(&win, 68, 120, 2, BattleInfo_Weather(flags));
         if (flags & FIELD_CONDITION_WEATHER) {
             if (flags & (FIELD_CONDITION_RAIN | FIELD_CONDITION_SUN | FIELD_CONDITION_HAIL |
                          FIELD_CONDITION_SANDSTORM | FIELD_CONDITION_SNOW_TEMP | FIELD_CONDITION_SHADOWY_AURA_TEMP)) {
@@ -75,8 +71,8 @@ static void DrawPanel(struct BattleSystem *battle)
                 count[0] = turns >= 10 ? '0' + (turns / 10) % 10 : ' ';
                 count[1] += turns % 10;
                 if (turns == 1) count[7] = 0;
-                Label(&win, 174, 115, 2, count);
-            } else Label(&win, 174, 115, 2, "No timer");
+                Label(&win, 174, 120, 2, count);
+            } else Label(&win, 174, 120, 2, "No timer");
         }
         Label(&win, 8, 138, 3, "Held item");
     }
@@ -85,7 +81,7 @@ static void DrawPanel(struct BattleSystem *battle)
         MsgData *bank = OpenLazyMessageBank(ARC_MSG_DATA, MSG_DATA_ITEM_NAMES, HEAPID_BATTLE_HEAP);
         if (bank) {
             ReadMsgDataIntoString(bank, item, gBattleInfoPanel->text);
-            Print(&win, 80, gBattleInfoPanel->inspect ? 53 : 138, 2);
+            Print(&win, 80, gBattleInfoPanel->inspect ? 69 : 138, 2);
             DestroyMsgData(bank);
         }
         if (gBattleInfoPanel->inspect) {
@@ -93,7 +89,7 @@ static void DrawPanel(struct BattleSystem *battle)
             bank = OpenLazyMessageBank(ARC_MSG_DATA, bankId, HEAPID_BATTLE_HEAP);
             if (bank) {
                 ReadMsgDataIntoString(bank, ITEM_MSG_OFFSET(item), gBattleInfoPanel->text);
-                Print(&win, 8, 76, 2);
+                Print(&win, 8, 88, 2);
                 DestroyMsgData(bank);
             }
         }
@@ -121,7 +117,7 @@ BOOL BattleInformation_HandleInput(u8 *input)
         if (!*object) {
             String *text = String_New(32, HEAPID_BATTLE_HEAP);
             if (text) {
-                SetLabel(text, "Y  Battle Information");
+                BattleInfo_SetLabel(text, "Y  Battle Information");
                 BattleInput_CreateTextObject(input, object, text, 4, 0x010203, 2, 20023, 128, 29, TRUE, NULL);
                 String_Delete(text);
             }

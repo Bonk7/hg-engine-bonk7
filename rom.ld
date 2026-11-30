@@ -995,9 +995,6 @@ GearMenu_GetState = 0x02050650 | 1;
 GearMenu_SelectNative = 0x0203D500 | 1;
 
 PaletteData_GetFadedBuf = 0x02003364 | 1;
+
 BattleTypeIconFile = 0x02077678 | 1;
-LoadBattleTypePalette = 0x02077720 | 1;
-LoadBattleTypeCells = 0x0207775C | 1;
-CreateBattleTypeIcon = 0x020777C8 | 1;
-TypeSprite_GetPosition = 0x0200DE00 | 1;
-TypeSprite_SetPosition = 0x0200DD88 | 1;
+BattleTypeIconPalette = 0x0207769C | 1;
