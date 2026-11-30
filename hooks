@@ -714,3 +714,5 @@ arm9 MegaQuestLog_ListInputHook 02001338 3
 
 # Poll the fifth command before the native touch and cursor dispatch.
 0012 BattleInformation_InputHook 02266BCE 3
+0012 EnemyTypes_LoadHook 02264C24 3
+0012 EnemyTypes_FreeHook 02264C68 3

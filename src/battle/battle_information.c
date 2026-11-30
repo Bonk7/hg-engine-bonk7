@@ -8,6 +8,23 @@
 #include "battle_information.h"
 void LONG_CALL BattleInput_CreateTextObject(void *, void *, String *, int, int, int, int, int, int, int, void *);
 
+static void SetLabel(String *text, const char *label)
+{
+    u16 chars[64];
+    unsigned i = 0;
+    for (; label[i] && i < NELEMS(chars)-1; i++) {
+        char c = label[i];
+        if (c >= 'a' && c <= 'z') chars[i] = 0x145 + c-'a';
+        else if (c >= 'A' && c <= 'Z') chars[i] = 0x12B + c-'A';
+        else if (c >= '0' && c <= '9') chars[i] = 0x121 + c-'0';
+        else if (c == '+') chars[i] = 0x1BD;
+        else if (c == '-') chars[i] = 0x1BE;
+        else chars[i] = 0x1DE;
+    }
+    chars[i] = 0xFFFF;
+    CopyU16ArrayToString(text, chars);
+}
+
 static void Print(struct Window *win, int x, int y, int color)
 {
     AddTextPrinterParameterizedWithColor(win, 0, gBattleInfoPanel->text, x, y, 0xFF, TEXT_COLOR(color), NULL);
@@ -15,7 +32,7 @@ static void Print(struct Window *win, int x, int y, int color)
 
 static void Label(struct Window *win, int x, int y, int color, const char *label)
 {
-    BattleInfo_SetLabel(gBattleInfoPanel->text, label);
+    SetLabel(gBattleInfoPanel->text, label);
     Print(win, x, y, color);
 }
 
@@ -104,7 +121,7 @@ BOOL BattleInformation_HandleInput(u8 *input)
         if (!*object) {
             String *text = String_New(32, HEAPID_BATTLE_HEAP);
             if (text) {
-                BattleInfo_SetLabel(text, "Y  Battle Information");
+                SetLabel(text, "Y  Battle Information");
                 BattleInput_CreateTextObject(input, object, text, 4, 0x010203, 2, 20023, 128, 29, TRUE, NULL);
                 String_Delete(text);
             }

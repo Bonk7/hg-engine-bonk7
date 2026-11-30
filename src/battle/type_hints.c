@@ -239,3 +239,25 @@ BOOL BattleTypeHint_UpdateHelp(void *input, u16 move, int center, BOOL show)
     String_Delete(text);
     return TRUE;
 }
+
+void LONG_CALL EnemyTypes_Start(HealthBox *, void (*)(HealthBox *, u8 *));
+
+static void ReadHudTypes(HealthBox *box, u8 *types)
+{
+    struct BattleSystem *battle = box->battleSys;
+    int battler = box->battler;
+    const struct BattlePokemon *mon = &battle->sp->battlemon[battler];
+    types[0] = types[1] = TYPE_NONE;
+    int side = SanitizeClientForTeamAccess(battle, battler);
+    if ((gIllusionStruct.isSideInIllusion & (1u << side))
+        && gIllusionStruct.illusionClient[side] == battler
+        && gIllusionStruct.illusionPos[side] == battle->sp->sel_mons_no[battler]) return;
+    types[0] = mon->type1;
+    if (mon->type2 != types[0]) types[1] = mon->type2;
+}
+
+void EnemyTypes_OnLoad(HealthBox *box)
+{
+    if (((box->type & 1) && box->type <= 5))
+        EnemyTypes_Start(box, ReadHudTypes);
+}

@@ -3,23 +3,6 @@
 
 struct InfoPanel *gBattleInfoPanel __attribute__((section(".data"))) = NULL;
 
-void BattleInfo_SetLabel(String *text, const char *label)
-{
-    u16 chars[64];
-    unsigned i = 0;
-    for (; label[i] && i < NELEMS(chars)-1; i++) {
-        char c = label[i];
-        if (c >= 'a' && c <= 'z') chars[i] = 0x145 + c-'a';
-        else if (c >= 'A' && c <= 'Z') chars[i] = 0x12B + c-'A';
-        else if (c >= '0' && c <= '9') chars[i] = 0x121 + c-'0';
-        else if (c == '+') chars[i] = 0x1BD;
-        else if (c == '-') chars[i] = 0x1BE;
-        else chars[i] = 0x1DE;
-    }
-    chars[i] = 0xFFFF;
-    CopyU16ArrayToString(text, chars);
-}
-
 u16 *LONG_CALL PaletteData_GetFadedBuf(void *data, int buffer);
 
 void BattleInfo_Close(void)

@@ -26,7 +26,6 @@ struct InfoPanel {
     String *text;
 };
 extern struct InfoPanel *gBattleInfoPanel;
-void LONG_CALL BattleInfo_SetLabel(String *, const char *);
 BOOL LONG_CALL BattleInfo_Open(struct BattleSystem *);
 void LONG_CALL BattleInfo_Close(void);
 const char *LONG_CALL BattleInfo_Weather(u32 flags);
