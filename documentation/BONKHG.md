@@ -177,4 +177,4 @@ De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaa
 | Kingler | Sheer Force | Liquidation | HP, Attack, Defense |
 | Dunsparce | Rattled | Headbutt | HP, Attack, Sp. Def |
 
-**A Rift in Time.** Praat met de shiny Grovyle ten westen van het altaar in Ilex Forest. Celebi kan hem vanaf het altaar terugsturen naar Temporal Tower. Na zijn vertrek krijg je TM092 (Trick Room). Heb je die TM al, dan krijg je een PP Max. Bij een volle tas bewaart Celebi je beloning. De voortgang staat in het reisdagboek.
+**A Rift in Time.** Praat met de shiny Grovyle ten westen van het altaar in Ilex Forest. Celebi kan hem vanaf het altaar terugsturen naar Temporal Tower. Na zijn vertrek krijg je TM161 (Leaf Blade). Heb je die TM al, dan krijg je een PP Max. Bij een volle tas bewaart Celebi je beloning. De voortgang staat in het reisdagboek.

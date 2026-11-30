@@ -390,7 +390,7 @@ The user attacks the foe at full\npower. The attack’s recoil sharply\nreduces 
 The user heightens its mental focus\nand unleashes its power. It may also\nlower the target’s Sp. Def.
 A storm of sharp leaves is whipped\nup. The attack’s recoil sharply\nreduces the user’s Sp. Atk stat.
 The user attacks by wrapping its\nopponent in a fierce wind. This may\nalso confuse the target.
-The user creates a bizarre area in\nwhich slower Pokémon get to move\nfirst for five turns.
+The foe is slashed with a sharp\nleaf. It has a high critical-hit\nratio.
 The user vibrates its wings to generate\na damaging sound wave.\nIt may also lower the foe’s Sp. Def stat.
 The foe is attacked with a powerful\nbeam. The user must rest on the next\nturn to regain its energy.
 The user tucks in its wings and\ncharges from a low altitude. The\nuser also takes serious damage.
