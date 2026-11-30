@@ -65,15 +65,14 @@ static void DrawPanel(struct BattleSystem *battle)
     }
     if (item) {
         enum ItemGeneration gen = ITEM_GENERATION(item);
-        u32 bankId = gen == CUSTOM ? MSG_DATA_ITEM_NAME_ARTICLE_CUSTOM : MSG_DATA_ITEM_FILE(MSG_DATA_ITEM_NAME_ARTICLE_GEN4, gen);
-        MsgData *bank = OpenLazyMessageBank(ARC_MSG_DATA, bankId, HEAPID_BATTLE_HEAP);
+        MsgData *bank = OpenLazyMessageBank(ARC_MSG_DATA, MSG_DATA_ITEM_NAMES, HEAPID_BATTLE_HEAP);
         if (bank) {
-            ReadMsgDataIntoString(bank, ITEM_MSG_OFFSET(item), gBattleInfoPanel->text);
+            ReadMsgDataIntoString(bank, item, gBattleInfoPanel->text);
             Print(&win, 80, gBattleInfoPanel->inspect ? 53 : 138, 2);
             DestroyMsgData(bank);
         }
         if (gBattleInfoPanel->inspect) {
-            bankId = gen == CUSTOM ? MSG_DATA_ITEM_DESCRIPTION_CUSTOM : MSG_DATA_ITEM_FILE(MSG_DATA_ITEM_DESCRIPTION_GEN4, gen);
+            u32 bankId = gen == CUSTOM ? MSG_DATA_ITEM_DESCRIPTION_CUSTOM : MSG_DATA_ITEM_FILE(MSG_DATA_ITEM_DESCRIPTION_GEN4, gen);
             bank = OpenLazyMessageBank(ARC_MSG_DATA, bankId, HEAPID_BATTLE_HEAP);
             if (bank) {
                 ReadMsgDataIntoString(bank, ITEM_MSG_OFFSET(item), gBattleInfoPanel->text);
