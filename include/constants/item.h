@@ -2773,7 +2773,6 @@ enum ItemGeneration {
 #define NUM_UNKNOWN_SLOTS_EXPLORER_KIT 0 // (NUM_UNKNOWN_SLOTS+1) // used to adjust in data/itemdata.c
 
 #define BAG_SLOT_QUANTITY_MAX 999
-#define BAG_TMHM_QUANTITY_MAX 99
 
 // HGSS Pockets
 

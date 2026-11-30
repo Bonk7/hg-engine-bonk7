@@ -154,6 +154,10 @@ u32 Bag_GetItemPocket(BAG_DATA *bag, u16 itemId, ITEM_SLOT **ppSlots, u32 *pCoun
 
 ITEM_SLOT *Pocket_GetItemSlotForAdd(ITEM_SLOT *slots, u32 count, u16 itemId, u16 quantity, u16 maxQuantity)
 {
+    if (itemId == ITEM_NONE || quantity == 0 || quantity > maxQuantity) {
+        return NULL;
+    }
+
     u32 i;
     int found = -1;
 
@@ -179,22 +183,19 @@ ITEM_SLOT *Pocket_GetItemSlotForAdd(ITEM_SLOT *slots, u32 count, u16 itemId, u16
 
 ITEM_SLOT *Bag_GetItemSlotForAdd(BAG_DATA *bag, u16 itemId, u16 quantity, int heap_id)
 {
-    ITEM_SLOT *slots;
-    u32 count;
-    u32 UNUSED pocket_id;
-
-    pocket_id = Bag_GetItemPocket(bag, itemId, &slots, &count, heap_id);
-    if (pocket_id == POCKET_TMHMS) {
-        u16 max = BAG_TMHM_QUANTITY_MAX;
-#ifdef REUSABLE_TMS
-        if (IS_ITEM_TM(itemId)) {
-            max = 1;
-        }
-#endif // REUSABLE_TMS
-        return Pocket_GetItemSlotForAdd(slots, count, itemId, quantity, max);
-    } else {
-        return Pocket_GetItemSlotForAdd(slots, count, itemId, quantity, BAG_SLOT_QUANTITY_MAX);
+    if (itemId == ITEM_NONE || itemId > MAX_TOTAL_ITEM_NUM) {
+        return NULL;
     }
+    ITEM_SLOT *slots = NULL;
+    u32 count = 0;
+    u32 UNUSED pocket = Bag_GetItemPocket(bag, itemId, &slots, &count, heap_id);
+    u16 maxQuantity = BAG_SLOT_QUANTITY_MAX;
+#ifdef REUSABLE_TMS
+    if (pocket == POCKET_TMHMS && IS_ITEM_TM(itemId)) {
+        maxQuantity = 1;
+    }
+#endif
+    return Pocket_GetItemSlotForAdd(slots, count, itemId, quantity, maxQuantity);
 }
 
 BOOL Bag_HasSpaceForItem(BAG_DATA *bag, u16 itemId, u16 quantity, int heap_id)
