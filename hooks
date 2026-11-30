@@ -711,3 +711,6 @@ arm9 MegaQuestLog_ListInputHook 02001338 3
 0002 RouteSearch_SelectHook 02247D3A 3
 0002 RouteSearch_ConsumeHook 02247D84 3
 0012 BattleInput_MoveMenuCursor 02269DD4 3
+
+# Poll the fifth command before the native touch and cursor dispatch.
+0012 BattleInformation_InputHook 02266BCE 3

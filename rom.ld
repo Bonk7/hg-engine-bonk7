@@ -993,3 +993,5 @@ BattleMenu_ReleaseTextTiles = 0x02021B5C | 1;
 GearMenu_GetField = 0x0205064C | 1;
 GearMenu_GetState = 0x02050650 | 1;
 GearMenu_SelectNative = 0x0203D500 | 1;
+
+PaletteData_GetFadedBuf = 0x02003364 | 1;
