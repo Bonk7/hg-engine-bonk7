@@ -115,39 +115,7 @@ static const char *MultiplierLabel(int effect)
     return labels[effect + 6];
 }
 
-static String *HintText(const char *label, const char *suffix)
-{
-    u16 encoded[32];
-    unsigned length = 0;
-    const char *const parts[] = {label, suffix};
-    for (unsigned i = 0; i < NELEMS(parts); i++) {
-        for (const char *p = parts[i]; *p && length < NELEMS(encoded) - 1; p++) {
-            const char character = *p;
-            if (character >= '0' && character <= '9')
-                encoded[length++] = 0x121 + character - '0';
-            else if (character >= 'A' && character <= 'Z')
-                encoded[length++] = 0x12B + character - 'A';
-            else if (character >= 'a' && character <= 'z')
-                encoded[length++] = 0x145 + character - 'a';
-            else if (character == ' ')
-                encoded[length++] = 0x1DE;
-            else if (character == ':')
-                encoded[length++] = 0x1C4;
-            else if (character == '-')
-                encoded[length++] = 0x1BE;
-            else if (character == '*')
-                encoded[length++] = 0x176; // Multiplication sign.
-            else if (character == ',')
-                encoded[length++] = 0x1AD;
-        }
-    }
-    encoded[length] = 0xFFFF;
-
-    String *text = String_New(length + 1, HEAPID_BATTLE_HEAP);
-    if (text)
-        CopyU16ArrayToString(text, encoded);
-    return text;
-}
+String *LONG_CALL BattleHintText(const char *label, const char *suffix);
 
 struct CachedMoveText {
     struct Window window;
@@ -161,13 +129,13 @@ void BattleTypeHint_Create(void *input, void *object, u16 move, int UNUSED slot,
     const int effect = GetHint(*(struct BattleSystem **)input, move);
     String *text = NULL;
     if (effect == EFFECT_IMMUNE) {
-        text = HintText("No effect", "");
+        text = BattleHintText("No effect", "");
         color = HINT_COLOR(7, 8);
     } else if (effect == EFFECT_VARIES) {
-        text = HintText("Varies", "");
+        text = BattleHintText("Varies", "");
         color = HINT_COLOR(1, 2);
     } else if (effect != EFFECT_UNAVAILABLE) {
-        text = HintText(MultiplierLabel(effect), "");
+        text = BattleHintText(MultiplierLabel(effect), "");
         color = effect > 0 ? HINT_COLOR(10, 9) : effect < 0 ? HINT_COLOR(5, 6) : HINT_COLOR(1, 2);
     }
     enum { LABEL_TILES = 8, LABEL_ROWS = 4, TILE_BYTES = 32, MATCHUP_Y = 11 };
@@ -225,7 +193,7 @@ BOOL BattleTypeHint_UpdateHelp(void *input, u16 move, int center, BOOL show)
         }
     }
 
-    String *text = HintText(label, suffix);
+    String *text = BattleHintText(label, suffix);
     if (!text)
         return FALSE;
     // Native Fight menu: text object 4 is the label on the Back button.

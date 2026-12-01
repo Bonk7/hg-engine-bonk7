@@ -110,3 +110,37 @@ void BattleInfo_TypeIcon(int type, int tileX, int tileY)
     }
     if (buffer) sys_FreeMemoryEz(buffer);
 }
+
+String *BattleHintText(const char *label, const char *suffix)
+{
+    u16 encoded[32];
+    unsigned length = 0;
+    const char *const parts[] = {label, suffix};
+    for (unsigned i = 0; i < NELEMS(parts); i++) {
+        for (const char *p = parts[i]; *p && length < NELEMS(encoded) - 1; p++) {
+            const char character = *p;
+            if (character >= '0' && character <= '9')
+                encoded[length++] = 0x121 + character - '0';
+            else if (character >= 'A' && character <= 'Z')
+                encoded[length++] = 0x12B + character - 'A';
+            else if (character >= 'a' && character <= 'z')
+                encoded[length++] = 0x145 + character - 'a';
+            else if (character == ' ')
+                encoded[length++] = 0x1DE;
+            else if (character == ':')
+                encoded[length++] = 0x1C4;
+            else if (character == '-')
+                encoded[length++] = 0x1BE;
+            else if (character == '*')
+                encoded[length++] = 0x176; // Multiplication sign.
+            else if (character == ',')
+                encoded[length++] = 0x1AD;
+        }
+    }
+    encoded[length] = 0xFFFF;
+
+    String *text = String_New(length + 1, HEAPID_BATTLE_HEAP);
+    if (text)
+        CopyU16ArrayToString(text, encoded);
+    return text;
+}
