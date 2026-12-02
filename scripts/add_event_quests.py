@@ -17,14 +17,14 @@ if __name__ == "__main__":
         (169, 11, 12, 84, 2262, 2915),  # Dunsparce burrow
         (39, 347, 166, 328, 2250),  # Route 38, farm worker
         (39, 322, 173, 84, 2251),   # Stripped stalks
-        (39, 297, 189, 1017, 2252, 2901), # Farfetch'd
+        (39, 300, 185, 1017, 2252, 2901), # Farfetch'd
         (44, 649, 200, 344, 2253),  # Route 45, hiker
         (44, 645, 243, 84, 2254),   # Upper cliff mark
         (44, 653, 267, 84, 2255),   # Lower cliff mark
         (44, 655, 300, 84, 2256, 2905),  # Gligar ledge
-        (17, 1414, 305, 347, 2257), # Route 12, fisherman
+        (17, 1413, 305, 347, 2257), # Route 12, fisherman
         (17, 1426, 318, 84, 2258),  # Tide line
-        (17, 1412, 348, 84, 2259, 2909), # Kingler shell pile
+        (17, 1412, 350, 84, 2259, 2909), # Kingler shell pile
         (107, 18, 26, 84, 2244),  # Sprout Tower notice
         (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
         (150, 12, 13, 352, 2246),  # Falkner
