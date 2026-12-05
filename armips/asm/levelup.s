@@ -115,8 +115,8 @@ _moveLoop: // r1 is loop index, r6 is currMoveSet
     
 
 .org 0x0209182C
-    lsl r5, r1, #2
-    ldr r5, [r4, r5]
+    lsl r5, r1, #1
+    ldrh r5, [r4, r5]
 
 .org 0x02091844
     lsl r0, r2, #1

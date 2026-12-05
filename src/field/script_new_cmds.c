@@ -560,7 +560,7 @@ static void MegaQuestLog_Fill(SCRIPTCONTEXT *ctx, BOOL completed)
     gMegaQuestLogList = TRUE;
 }
 
-struct EggTutorArgs {
+struct MoveRelearnerArgs {
     struct PartyPokemon *mon;
     struct PlayerProfile *profile;
     void *options;
@@ -573,9 +573,26 @@ struct EggTutorArgs {
 };
 
 void *LONG_CALL Save_PlayerData_GetOptionsAddr(void *save);
-void LONG_CALL MoveRelearner_LaunchApp(FieldSystem *field, struct EggTutorArgs *args);
+void LONG_CALL MoveRelearner_LaunchApp(FieldSystem *field, struct MoveRelearnerArgs *args);
 BOOL LONG_CALL ScrNative_WaitApplication(SCRIPTCONTEXT *ctx);
 void LONG_CALL SetupNativeScript(SCRIPTCONTEXT *ctx, ScrCmdFunc callback);
+
+BOOL ScrCmd_FinishMoveRelearner(SCRIPTCONTEXT *ctx)
+{
+    u16 *result = ScriptGetVarPointer(ctx);
+    struct MoveRelearnerArgs **runningApp = FieldSysGetAttrAddr(ctx->fsys, SCRIPTENV_AC);
+    struct MoveRelearnerArgs *args = *runningApp;
+    *result = 255;
+    if (args) {
+        *result = args->result[0] == 0 ? 0 : 255;
+        *runningApp = NULL;
+        // The Center egg tutor stores its list inside the arguments.
+        if (args->eligibleMoves != args->moves)
+            sys_FreeMemoryEz(args->eligibleMoves);
+        sys_FreeMemoryEz(args);
+    }
+    return FALSE;
+}
 
 static BOOL CenterEggMoves(SCRIPTCONTEXT *ctx, u16 action)
 {
@@ -611,7 +628,7 @@ static BOOL CenterEggMoves(SCRIPTCONTEXT *ctx, u16 action)
     }
 
     // Keep the list in the app arguments until move_relearner_get_result frees them.
-    struct EggTutorArgs *args = sys_AllocMemory(MOVE_RELEARNER_HEAP, sizeof(*args) + (available + 1) * sizeof(u16));
+    struct MoveRelearnerArgs *args = sys_AllocMemory(MOVE_RELEARNER_HEAP, sizeof(*args) + (available + 1) * sizeof(u16));
     if (args == NULL) {
         return FALSE;
     }
@@ -623,7 +640,7 @@ static BOOL CenterEggMoves(SCRIPTCONTEXT *ctx, u16 action)
     args->type = MOVE_RELEARNER_TUTOR;
     memcpy(args->moves, moves, available * sizeof(u16));
     args->moves[available] = 0xFFFF;
-    *(struct EggTutorArgs **)FieldSysGetAttrAddr(ctx->fsys, SCRIPTENV_AC) = args;
+    *(struct MoveRelearnerArgs **)FieldSysGetAttrAddr(ctx->fsys, SCRIPTENV_AC) = args;
     VarSet(ctx->fsys, 0x8007, 1);
     MoveRelearner_LaunchApp(ctx->fsys, args);
     SetupNativeScript(ctx, ScrNative_WaitApplication);

@@ -2211,6 +2211,11 @@ void LONG_CALL LoadLevelUpLearnset_HandleAlternateForm(int species, int form, u3
 {
     ReadFromNarcMemberByIdPair(levelUpLearnset, ARC_LEVELUP_LEARNSETS, 0, PokeOtherFormMonsNoGet(species, form) * MAX_LEVELUP_MOVES * sizeof(u32), MAX_LEVELUP_MOVES * sizeof(u32));
 
+    // Reserved form slots in the archive have zero-filled rows.
+    if (!levelUpLearnset[0])
+        levelUpLearnset[0] = LEVEL_UP_LEARNSET_END;
+    levelUpLearnset[MAX_LEVELUP_MOVES - 1] = LEVEL_UP_LEARNSET_END;
+
 #ifdef BLOCK_LEARNING_UNIMPLEMENTED_MOVES
     // shift moves to skip the unimplemented ones
     int writeIndex = 0;

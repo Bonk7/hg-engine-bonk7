@@ -6,9 +6,8 @@
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 121
-    getmenuchoice VAR_SPECIAL_RESULT
+    msgbox_extern 40, 121
+    yesno VAR_SPECIAL_RESULT
     closemsg
     compare VAR_SPECIAL_RESULT, 0
     goto_if_ne Done
@@ -39,8 +38,7 @@
     goto Done
 
 NoMoves:
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 122
+    msgbox_extern 40, 122
     wait_button
     closemsg
 Done:

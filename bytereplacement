@@ -610,3 +610,6 @@ arm9 0206CDBC 3D DB
 0054 021E6012 03 20
 # Use the green foreground for the active native option, including Frame.
 0054 021E65CA 03
+
+# The move application borrows the eligible move list until the result command.
+arm9 0204ED30 C0 46 C0 46

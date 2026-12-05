@@ -1965,9 +1965,8 @@ CenterEggMoveNone:
     goto CenterMoveReminderDone
 
 CenterMoveReminder:
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 121
-    getmenuchoice VAR_SPECIAL_RESULT
+    msgbox_extern 40, 121
+    yesno VAR_SPECIAL_RESULT
     closemsg
     compare VAR_SPECIAL_RESULT, 0
     goto_if_ne CenterMoveReminderDone
@@ -1998,8 +1997,7 @@ CenterMoveReminder:
     goto CenterMoveReminderDone
 
 CenterMoveReminderNoMoves:
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 122
+    msgbox_extern 40, 122
     wait_button
     closemsg
 CenterMoveReminderDone:
@@ -2009,18 +2007,16 @@ CenterMoveReminderDone:
 
 CenterTeamExp:
     goto_if_set FLAG_TEAM_EXP_ENABLED, CenterTeamExpOfferDisable
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 123
-    getmenuchoice VAR_SPECIAL_RESULT
+    msgbox_extern 40, 123
+    yesno VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_ne CenterTeamExpDone
     setflag FLAG_TEAM_EXP_ENABLED
     goto CenterTeamExpDone
 
 CenterTeamExpOfferDisable:
-    get_std_msg_naix 3, VAR_SPECIAL_RESULT
-    msgbox_extern VAR_SPECIAL_RESULT, 124
-    getmenuchoice VAR_SPECIAL_RESULT
+    msgbox_extern 40, 124
+    yesno VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_ne CenterTeamExpDone
     clearflag FLAG_TEAM_EXP_ENABLED
