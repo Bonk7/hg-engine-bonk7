@@ -449,15 +449,15 @@ My prize is the {STRVAR_1 0, 0, 0}!\nTake on my route team?
 Well battled! You earned the\n{STRVAR_1 0, 0, 0}!
 Your Bag is full. I will hold on to\nyour prize until you have room.
 That was a fine battle! I hear other\nroutes have their own Ace Trainers.
-The Karate King trains here. I map the\npaths his students use. Could you help?\rFind the stone marker on the upper\nfloor. I need to know if it still stands.
-Look above the entrance chambers.\nThe marker is near the upper trail.
-The marker is firm. Someone has carved\na fist into the stone.
+The Karate King trains here. I map the\npaths his students use. Could you help?\rFind the sign on the upper floor.\nI need to know if it still stands.
+Look above the entrance chambers.\nThe sign is near the upper trail.
+The sign stands firm. A fist is\ncarved into the wooden frame.
 The upper trail is still marked. Good!\nTake this Expert Belt for your trouble.
-The currents change faster than my map.\nCould you check my tide marker?\rGo down one floor and look west.\nTell me where the water left its mark.
-The tide marker is one floor down,\non the west side of the island.
+The currents change faster than my map.\nCould you check my tide sign?\rGo down one floor and look west.\nSee how high the water rose.
+The tide sign is one floor down,\non the west side of the island.
 Salt clings to the upper notch.\nThe last tide rose higher than usual.
 The upper notch? I will mark the route\non my chart. Here, take this Mystic Water.
-A weathered marker. It looks like\nsomeone still checks it regularly.
+A weathered sign. It looks like\nsomeone still checks it regularly.
 Thanks for the report. It will help\nthe next traveler who comes this way.
 Did the tide reach the upper notch?
 I need to know if it reached that mark.\nTake another look if you are unsure.
@@ -472,11 +472,11 @@ Union Cave B1F\nUse the stone inscription to wake Onix.
 Union Cave B1F\nReturn to Onix for your Metal Coat.
 Union Cave B1F\nComplete. Metal Coat collected.
 Mt. Mortar survey
-Mt. Mortar\nCheck the marker on the upper floor.
+Mt. Mortar\nCheck the sign on the upper floor.
 Mt. Mortar\nReport to the entrance researcher.
 Mt. Mortar\nComplete. Expert Belt collected.
 Whirl Islands survey
-Whirl Islands B1F\nLook west for the tide marker.
+Whirl Islands B1F\nLook west for the tide sign.
 Whirl Islands\nTell the researcher what you saw.
 Whirl Islands\nComplete. Mystic Water collected.
 Route 29 letter from Bea
@@ -493,51 +493,51 @@ Jules, Route 15\nCome back for your Expert Belt.
 Jules, Route 15\nComplete. Expert Belt collected.
 Pin this lead at the top of the Journal?
 Falkner - The listening beam
-Sprout Tower 2F\nFind the mark on the western beam.
+Sprout Tower 2F\nRead the sign by the western beam.
 Sprout Tower 2F\nFalkner is holding your Sharp Beak.
 Sprout Tower\nComplete. Sharp Beak collected.
 Morty - After the fire
-Burned Tower B1F\nCheck the mark near the ladder.
+Burned Tower B1F\nRead the sign near the ladder.
 Burned Tower B1F\nMorty is holding your Spell Tag.
 Burned Tower\nComplete. Spell Tag collected.
-Falkner left a notice.\nLook for a mark on the western beam\non the second floor of Sprout Tower.\rThen meet me upstairs. The sages have\na lesson for both of us. - Falkner\rTo find this lead later, hold L as\nyou choose Pokégear to open the Journal.
-The beam is marked with two wings.\nThey face into the same wind.
+Falkner left a notice.\nRead the sign by the western beam\non the second floor of Sprout Tower.\rThen meet me upstairs. The sages have\na lesson for both of us. - Falkner\rTo find this lead later, hold L as\nyou choose Pokégear to open the Journal.
+Two wings are painted on the sign.\nThey face into the same wind.
 The two wings stand for teamwork.\nThe sages want us to put it to the test.\rWill you battle alongside me?
 Good flying. The sages learned from us,\ntoo. Take this Sharp Beak.
-Morty left a notice.\nFind the mark by the downstairs ladder.\nI will meet you just beyond it. - Morty
-The soot comes away under your hand.\nTwo lanterns are carved into the stone.
+Morty left a notice.\nRead the sign by the ladder below.\nI will meet you just beyond it. - Morty
+You wipe the soot off the sign.\nTwo painted lanterns appear.
 Two lanterns once guided people out.\nLet us practice watching each other.\rSumi and Ren offered to spar with us.\nReady to battle by my side?
 Two lanterns, two people watching.\nTake this Spell Tag with you.
 This note is meant for a Trainer\nwho has beaten the local Gym.
 Your work here is done. The story\nis written in your Travel Journal.
 Read the notice on the first floor.\nIt will tell you why we are here.
-There is a mark nearby. Have a look\nbefore we start our lesson.
+There is a sign nearby. Read it\nbefore we start our lesson.
 Sprout Tower 2F\nMeet Falkner near the western beam.
-Burned Tower B1F\nMeet Morty just beyond the mark.
+Burned Tower B1F\nMeet Morty just beyond the sign.
 Route 38 - The leek thief
-Route 38\nLook for stripped stalks on the\nsouth side of the middle path.
+Route 38\nRead the sign on the south side\nof the middle path.
 Route 38\nReturn to the grassy pocket south\nof the western trail for your Leek.
 Route 38\nComplete. Leek collected.
 Route 45 - The cliff glider
-Route 45\nRead the first mark east of the\nDark Cave exit.
+Route 45\nRead the first sign east of the\nDark Cave exit.
 Route 45\nReturn to the bridge east of Dark\nCave for your Razor Fang.
 Route 45\nComplete. Razor Fang collected.
 Route 12 - The shell thief
-Route 12\nCheck the tide line on the eastern\nboardwalk, south of the gate.
+Route 12\nRead the sign on the eastern\nboardwalk, south of the gate.
 Route 12\nReturn to the south end of the\nboardwalk for your Shell Bell.
 Route 12\nComplete. Shell Bell collected.
-Someone has been stripping our leeks.\nI saw feathers by the middle path.\rFollow the stalks to see where\nthe thief went. An Oran Berry might\nbring it out of hiding.
+Someone has been stripping our leeks.\nI saw feathers by the middle path.\rI left a sign where I found them.\nAn Oran Berry might bring the thief\nout of hiding.
 Stripped stalks trail west from here.\nThe prints turn south into a grassy\npocket at the western end.
 A wild Farfetch’d watches the path.\nSet down one Oran Berry?
 Farfetch’d hops out with its leek\nheld high. Approach it? (Lv. 28)
 You spot a spare Leek among the\nstripped stalks and pick it up.
-A Gligar tracks the updrafts here.\nLook for my first mark east of the\nDark Cave exit.\rRead it before you go farther.\nWatch the rocks by the bridge.
-The first mark faces into the wind.\nFollow the path east to the\nsecond mark by the bridge.
-The second mark points east.\nLook along the edge of the bridge.
+A Gligar tracks the updrafts here.\nLook for my first sign east of the\nDark Cave exit.\rRead it before you go farther.\nWatch the rocks by the bridge.
+The first sign faces into the wind.\nFollow the path east to the\nsecond sign by the bridge.
+The second sign points east.\nCheck the sign at the water’s edge.
 A Gligar rides the rising air by\nthe bridge. Approach? (Lv. 40)
 A Razor Fang glints in a crack\non the ledge. You pick it up.
-I saw a wild Kingler take a shell\nthat rang against its claw.\rCheck the eastern boardwalk just\nsouth of the gate for the tide line.
-The scrape marks lead south along\nthe boardwalk toward Route 13.
+I saw a wild Kingler take a shell\nthat rang against its claw.\rLook for the sign on the eastern\nboardwalk just south of the gate.
+The scrape marks lead south to\na sign on the way to Route 13.
 A Kingler clacks its claws at the\nwater’s edge. Approach? (Lv. 55)
 The shell rolls out from between\nthe boards. You found a Shell Bell!
 Farfetch’d keeps its distance.\nTry coming back with an Oran Berry.
@@ -549,15 +549,15 @@ The Pokémon keeps its distance.\nYou can try again later.
 Your Bag is full. The prize will\nbe here when you have room.
 Route 38\nReturn to the western grassy pocket.\nFarfetch’d has taken the bait.
 Route 38\nBring an Oran Berry to the grassy\npocket south of the western trail.
-Route 45\nLook for Gligar by the bridge\neast of the second mark.
-Route 45\nFollow the path east to the\nsecond mark by the bridge.
+Route 45\nCheck the sign at the water’s edge\neast of the second sign.
+Route 45\nFollow the path east to the\nsecond sign by the bridge.
 Route 12\nFollow the boardwalk south toward\nRoute 13 and look for Kingler.
 Dark Cave - The quiet burrow
-Dark Cave, Route 31 entrance\nLook for scraped stone by the dry\npath east of the entrance.
+Dark Cave, Route 31 entrance\nRead the sign by the dry path\neast of the entrance.
 Dark Cave\nReturn to the western burrow\nby the rocks for your Smoke Ball.
 Dark Cave\nComplete. Smoke Ball collected.
-I keep finding new scratches here.\nSomething digs in the soft rock.\rCheck the dry path east of here.\nI have left the burrow undisturbed.
-Follow the dry path north.\nLook for the burrow beside the\nwestern rock wall.
+I keep finding new scratches here.\nSomething digs in the soft rock.\rRead the sign on the path to the east.\nI have left the burrow undisturbed.
+Follow the dry path north.\nA sign marks the burrow beside\nthe western rock wall.
 You hear a soft rustle underground.\nA Dunsparce is peeking out.\nApproach it? (Lv. 8)
 A worn Smoke Ball lies by the burrow.\nYou brush off the dust and take it.
 Dark Cave\nFollow the path north to the burrow\nby the western rocks.

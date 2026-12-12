@@ -5,6 +5,9 @@ import sys
 from patch_mega_story import add_quest_object
 
 
+QUEST_SIGN = 1052
+
+
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
     # Fixed IDs so the common script can stage the departure in Ilex Forest.
@@ -13,28 +16,28 @@ if __name__ == "__main__":
     add_quest_object(ilex, 14, 21, 1040, 2264, 2918, local_id=91)
     for bank, x, z, sprite, script, *hide_flag in (
         (169, 4, 24, 99, 2260),   # Dark Cave, Route 31 side researcher
-        (169, 8, 21, 84, 2261),   # Scraped stone
-        (169, 7, 12, 84, 2262, 2915),  # Dunsparce burrow
+        (169, 8, 21, QUEST_SIGN, 2261),   # Scratches by the path
+        (169, 7, 12, QUEST_SIGN, 2262, 2915),  # Dunsparce burrow
         (39, 347, 166, 328, 2250),  # Route 38, farm worker
-        (39, 322, 173, 84, 2251),   # Stripped stalks
+        (39, 322, 173, QUEST_SIGN, 2251),   # Stripped stalks
         (39, 300, 185, 1017, 2252, 2901), # Farfetch'd
         (44, 649, 200, 344, 2253),  # Route 45, hiker
-        (44, 655, 199, 84, 2254),   # Upper cliff mark
-        (44, 661, 199, 84, 2255),   # Lower cliff mark
-        (44, 662, 201, 84, 2256, 2905),  # Gligar ledge
+        (44, 655, 199, QUEST_SIGN, 2254),   # First bridge sign
+        (44, 661, 199, QUEST_SIGN, 2255),   # Second bridge sign
+        (44, 662, 201, QUEST_SIGN, 2256, 2905),  # Gligar ledge
         (17, 1413, 305, 347, 2257), # Route 12, fisherman
-        (17, 1426, 318, 84, 2258),  # Tide line
-        (17, 1412, 334, 84, 2259, 2909), # Kingler shell pile
-        (107, 13, 28, 84, 2244),  # Sprout Tower notice
-        (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
+        (17, 1426, 318, QUEST_SIGN, 2258),  # Tide line
+        (17, 1412, 334, QUEST_SIGN, 2259, 2909), # Kingler shell pile
+        (107, 13, 28, QUEST_SIGN, 2244),  # Sprout Tower notice
+        (150, 10, 16, QUEST_SIGN, 2245),  # Sprout Tower beam mark
         (150, 12, 13, 352, 2246),  # Falkner
-        (5, 14, 25, 84, 2247),    # Burned Tower notice
-        (204, 22, 17, 84, 2248),  # Burned Tower inscription
+        (5, 14, 25, QUEST_SIGN, 2247),    # Burned Tower notice
+        (204, 22, 17, QUEST_SIGN, 2248),  # Burned Tower lantern sign
         (204, 25, 17, 355, 2249),  # Morty
         (116, 25, 14, 99, 2239),  # Mt. Mortar entrance survey
-        (237, 18, 46, 84, 2240),  # Mt. Mortar 2F survey marker
+        (237, 18, 46, QUEST_SIGN, 2240),  # Mt. Mortar 2F survey marker
         (118, 27, 48, 99, 2241),  # Whirl Islands survey
-        (228, 18, 36, 84, 2242),  # Whirl Islands B1F tide marker
+        (228, 18, 36, QUEST_SIGN, 2242),  # Whirl Islands B1F tide marker
         (148, 25, 27, 1050, 2188),  # Union Cave: Onix and its three singing stones
         (148, 19, 23, 84, 2189),
         (148, 24, 28, 84, 2190),

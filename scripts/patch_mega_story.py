@@ -19,9 +19,9 @@ def add_quest_object(path, x, z, sprite, script, flag=0, local_id=None):
         raise ValueError(f"{path}: quest NPC position ({x}, {z}) is occupied")
     if existing is not None:
         obj = objects[existing]
-        if obj[12:14] != (x, z):
+        if obj[1] != sprite or obj[12:14] != (x, z):
             offset = start + existing * layout.size
-            path.write_bytes(events[:offset] + layout.pack(*obj[:12], x, z, obj[14])
+            path.write_bytes(events[:offset] + layout.pack(obj[0], sprite, *obj[2:12], x, z, obj[14])
                              + events[offset + layout.size:])
         return
     if local_id is None:

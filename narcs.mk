@@ -485,6 +485,12 @@ $(OVERWORLDS_DIR)/5_0000.btx0: $(GROVYLE_OVERWORLD).png $(GROVYLE_OVERWORLD).jso
 	cp $(GROVYLE_OVERWORLD)-tsure_poke1.pal $(BUILD)/grovyle_quest/overworld-tsure_poke1.pal
 	$(BTX) $(BUILD)/grovyle_quest/overworld.png $@
 
+# Static quest signs follow the shiny Grovyle entry in a/0/8/1.
+QUEST_SIGN := data/graphics/quest_sign/sign
+ALL_OVERWORLDS_OBJS += $(OVERWORLDS_DIR)/5_0001.btx0
+$(OVERWORLDS_DIR)/5_0001.btx0: $(QUEST_SIGN).png $(QUEST_SIGN).json $(QUEST_SIGN)-sign.pal
+	$(BTX) $< $@
+
 $(OVERWORLDS_NARC): $(ALL_OVERWORLDS_SRCS) $(ALL_OVERWORLDS_OBJS) narcs.mk
 	rm -f $(OVERWORLDS_DIR)/4_*.btx0
 	$(NARCHIVE) create $@ $(OVERWORLDS_DIR) -nf

@@ -148,7 +148,7 @@ De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../d
 
 **Routepaspoort.** Houd SELECT+START+X vast wanneer je een soortentry opent. Blader met L/R door de routes. Het paspoort toont per Ace Trainer of het gevecht beschikbaar is, de prijs klaarligt of je die al hebt opgehaald. Het leest dezelfde voortgang als het gesprek met de Ace Trainer, ook in bestaande saves.
 
-**Veldwerk in Mt. Mortar en de Whirl Islands.** Spreek de veldonderzoekers bij de ingang aan. In Mt. Mortar volg je het trainingspad naar een markering op de bovenverdieping voor een Expert Belt. In de Whirl Islands lees je op B1F een getijdenmarkering af voor Mystic Water. Meld je bevinding bij dezelfde onderzoeker. Een volle tas stelt het ophalen van de beloning uit.
+**Veldwerk in Mt. Mortar en de Whirl Islands.** Spreek de veldonderzoekers bij de ingang aan. In Mt. Mortar volg je het trainingspad naar een houten bord op de bovenverdieping voor een Expert Belt. In de Whirl Islands lees je op B1F de waterstand op een bord af voor Mystic Water. Meld je bevinding bij dezelfde onderzoeker. Een volle tas stelt het ophalen van de beloning uit.
 
 **Vangkansen en volgen.** Houd bij een Pokédex-beschrijving SELECT+X vast en blader met L/R. Het percentage geeft de basiskans op deze soort zodra je via de getoonde methode een ontmoeting krijgt. Radio, zwermen en andere bijzondere omstandigheden staan op aparte pagina's. Houd ook A vast wanneer je een pagina met `A: Track` op de genoemde route opent. De routezoeker controleert bij het spelen of de soort op dat moment via je gekozen methode beschikbaar is.
 
@@ -156,18 +156,18 @@ De volledige lijst met locaties, teams en prijzen staat in [route_aces.def](../d
 
 **Reisdagboek.** Houd L ingedrukt wanneer je Pokégear kiest in het spelersmenu. Het dagboek bewaart aanwijzingen voor grotuitdagingen en brieven van de Route Aces. Kies een aanwijzing om die bij te lezen of bovenaan vast te zetten. De links naar Regional Event Quests en Mega Stone Research openen de bestaande logboeken.
 
-**Excursies met Falkner en Morty.** Na de lokale Gym-overwinning kun je een bericht lezen bij de ingang van Sprout Tower of Burned Tower. Volg de aanwijzing naar de markering op de volgende verdieping en spreek de Gym Leader daar aan. In het optionele dubbelgevecht vecht hij aan jouw kant. Falkner geeft een Sharp Beak en Morty een Spell Tag. Als je tas vol zit, kun je terugkomen voor de prijs. Het reisdagboek houdt de volgende stap bij.
+**Excursies met Falkner en Morty.** Na de lokale Gym-overwinning kun je een bericht lezen bij de ingang van Sprout Tower of Burned Tower. Volg de aanwijzing naar het bord op de volgende verdieping en spreek de Gym Leader daar aan. In het optionele dubbelgevecht vecht hij aan jouw kant. Falkner geeft een Sharp Beak en Morty een Spell Tag. Als je tas vol zit, kun je terugkomen voor de prijs. Het reisdagboek houdt de volgende stap bij.
 
 ## Wilde Pokémon-sporen
 
-Nieuwe aanwijzingen verschijnen in je reisdagboek zodra je de persoon langs de route aanspreekt. Volg de sporen en kies zelf of je de wilde ontmoeting start. Vang of versla de Pokémon om de beloning te krijgen. Na vluchten blijft de ontmoeting beschikbaar. Met een volle tas kun je de beloning later op de vindplaats ophalen.
+Nieuwe aanwijzingen verschijnen in je reisdagboek zodra je de persoon langs de route aanspreekt. Lees de houten borden met **A**, volg de sporen en kies zelf of je de wilde ontmoeting start. Vang of versla de Pokémon om de beloning te krijgen. Na vluchten blijft de ontmoeting beschikbaar. Met een volle tas kun je de beloning later op de vindplaats ophalen.
 
 | Route | Aanwijzing | Wilde ontmoeting | Beloning |
 | --- | --- | --- | --- |
 | 38 | Volg de afgepelde stengels naar het westen. Leg één Oran Berry neer om de Pokémon te lokken. | Farfetch’d, Lv. 28 | Leek |
-| 45 | Lees eerst de bovenste markering en volg daarna de helling naar de lagere markering. | Gligar, Lv. 40 | Razor Fang |
+| 45 | Lees vanaf Dark Cave de borden langs de brug naar het oosten. | Gligar, Lv. 40 | Razor Fang |
 | 12 | Lees de vloedlijn bij de oostelijke steiger en volg de krassporen naar het zuiden. | Kingler, Lv. 55 | Shell Bell |
-| Dark Cave, ingang bij Route 31 | Volg de krassen langs het droge pad naar een hol bij het water. | Dunsparce, Lv. 8 | Smoke Ball |
+| Dark Cave, ingang bij Route 31 | Volg de krassen langs het droge pad naar het bord bij de westelijke rotswand. | Dunsparce, Lv. 8 | Smoke Ball |
 
 De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaanval en drie gegarandeerde IV's van 31. De overige IV's, Nature en shiny-kans volgen de gewone wilde ontmoeting.
 
