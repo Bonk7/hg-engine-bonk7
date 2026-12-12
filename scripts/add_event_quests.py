@@ -19,13 +19,13 @@ if __name__ == "__main__":
         (39, 322, 173, 84, 2251),   # Stripped stalks
         (39, 300, 185, 1017, 2252, 2901), # Farfetch'd
         (44, 649, 200, 344, 2253),  # Route 45, hiker
-        (44, 645, 243, 84, 2254),   # Upper cliff mark
-        (44, 653, 267, 84, 2255),   # Lower cliff mark
-        (44, 655, 300, 84, 2256, 2905),  # Gligar ledge
+        (44, 655, 199, 84, 2254),   # Upper cliff mark
+        (44, 661, 199, 84, 2255),   # Lower cliff mark
+        (44, 662, 201, 84, 2256, 2905),  # Gligar ledge
         (17, 1413, 305, 347, 2257), # Route 12, fisherman
         (17, 1426, 318, 84, 2258),  # Tide line
         (17, 1412, 350, 84, 2259, 2909), # Kingler shell pile
-        (107, 18, 26, 84, 2244),  # Sprout Tower notice
+        (107, 14, 29, 84, 2244),  # Sprout Tower notice
         (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
         (150, 12, 13, 352, 2246),  # Falkner
         (5, 14, 25, 84, 2247),    # Burned Tower notice
@@ -34,7 +34,7 @@ if __name__ == "__main__":
         (116, 25, 14, 99, 2239),  # Mt. Mortar entrance survey
         (237, 18, 46, 84, 2240),  # Mt. Mortar 2F survey marker
         (118, 27, 48, 99, 2241),  # Whirl Islands survey
-        (228, 14, 36, 84, 2242),  # Whirl Islands B1F tide marker
+        (228, 18, 36, 84, 2242),  # Whirl Islands B1F tide marker
         (148, 26, 29, 1050, 2188),  # Union Cave: Onix and its three singing stones
         (148, 20, 24, 84, 2189),
         (148, 24, 28, 84, 2190),
@@ -42,7 +42,7 @@ if __name__ == "__main__":
         (424, 9, 14, 99, 2182),   # Pewter Museum
         (158, 3, 4, 325, 2183),  # Kurt's house
         (129, 8, 4, 341, 2184),  # Mahogany east house
-        (93, 50, 86, 344, 2187),  # National Park
+        (93, 50, 84, 344, 2187),  # National Park
         (292, 5, 7, 99, 2185),   # Ruins of Alph research center
     ):
         add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, script, *hide_flag)

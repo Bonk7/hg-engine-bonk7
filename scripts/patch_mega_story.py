@@ -14,10 +14,16 @@ def add_quest_object(path, x, z, sprite, script, flag=0, local_id=None):
     layout = struct.Struct("<14HI")
     end = start + count * layout.size
     objects = list(layout.iter_unpack(events[start:end]))
-    if any(obj[5] == script for obj in objects):
-        return
-    if any(obj[12:14] == (x, z) for obj in objects):
+    existing = next((index for index, obj in enumerate(objects) if obj[5] == script), None)
+    if any(index != existing and obj[12:14] == (x, z) for index, obj in enumerate(objects)):
         raise ValueError(f"{path}: quest NPC position ({x}, {z}) is occupied")
+    if existing is not None:
+        obj = objects[existing]
+        if obj[12:14] != (x, z):
+            offset = start + existing * layout.size
+            path.write_bytes(events[:offset] + layout.pack(*obj[:12], x, z, obj[14])
+                             + events[offset + layout.size:])
+        return
     if local_id is None:
         local_id = max((obj[0] for obj in objects), default=-1) + 1
     if any(obj[0] == local_id for obj in objects):
@@ -60,7 +66,7 @@ if __name__ == "__main__":
     operation, *arguments = sys.argv[1:]
     paths = list(map(Path, arguments))
     if operation == "elm":
-        add_quest_object(*paths, 14, 25, 99, 2082)
+        add_quest_object(*paths, 11, 25, 99, 2082)
     elif operation == "early-stones":
         union_cave, tower, route_center, route_32 = paths
         add_quest_object(union_cave, 27, 31, 87, 2086, 2632, 30)

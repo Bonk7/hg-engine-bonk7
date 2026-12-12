@@ -519,8 +519,8 @@ Route 38\nLook for stripped stalks on the\nsouth side of the middle path.
 Route 38\nReturn to the grassy pocket south\nof the western trail for your Leek.
 Route 38\nComplete. Leek collected.
 Route 45 - The cliff glider
-Route 45\nRead the upper mark on the west fork\nbelow the first bend.
-Route 45\nReturn to the eastern shelf near\nthe lower fork for your Razor Fang.
+Route 45\nRead the first mark east of the\nDark Cave exit.
+Route 45\nReturn to the bridge east of Dark\nCave for your Razor Fang.
 Route 45\nComplete. Razor Fang collected.
 Route 12 - The shell thief
 Route 12\nCheck the tide line on the eastern\nboardwalk, south of the gate.
@@ -531,10 +531,10 @@ Stripped stalks trail west from here.\nThe prints turn south into a grassy\npock
 A wild Farfetch’d watches the path.\nSet down one Oran Berry?
 Farfetch’d hops out with its leek\nheld high. Approach it? (Lv. 28)
 You spot a spare Leek among the\nstripped stalks and pick it up.
-A Gligar tracks the updrafts here.\nLook for my upper mark on the west\nfork below the first bend.\rRead it before you go farther.\nSome of these ledges drop one way.
-The upper mark faces into the wind.\nFollow the slope downhill to the\nsecond mark by the lower fork.
-The lower mark points to a ledge\nfarther down on the eastern side.
-A Gligar rides the rising air just\nbeyond the shelf. Approach? (Lv. 40)
+A Gligar tracks the updrafts here.\nLook for my first mark east of the\nDark Cave exit.\rRead it before you go farther.\nWatch the rocks by the bridge.
+The first mark faces into the wind.\nFollow the path east to the\nsecond mark by the bridge.
+The second mark points east.\nLook along the edge of the bridge.
+A Gligar rides the rising air by\nthe bridge. Approach? (Lv. 40)
 A Razor Fang glints in a crack\non the ledge. You pick it up.
 I saw a wild Kingler take a shell\nthat rang against its claw.\rCheck the eastern boardwalk just\nsouth of the gate for the tide line.
 The scrape marks lead south along\nthe boardwalk toward Route 13.
@@ -549,8 +549,8 @@ The Pokémon keeps its distance.\nYou can try again later.
 Your Bag is full. The prize will\nbe here when you have room.
 Route 38\nReturn to the western grassy pocket.\nFarfetch’d has taken the bait.
 Route 38\nBring an Oran Berry to the grassy\npocket south of the western trail.
-Route 45\nLook for Gligar on the eastern shelf\nfarther down from the lower mark.
-Route 45\nSearch downhill for the lower mark\nby the fork.
+Route 45\nLook for Gligar by the bridge\neast of the second mark.
+Route 45\nFollow the path east to the\nsecond mark by the bridge.
 Route 12\nFollow the boardwalk south toward\nRoute 13 and look for Kingler.
 Dark Cave - The quiet burrow
 Dark Cave, Route 31 entrance\nLook for scraped stone by the dry\npath east of the entrance.
