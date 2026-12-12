@@ -554,13 +554,13 @@ Route 45\nFollow the path east to the\nsecond mark by the bridge.
 Route 12\nFollow the boardwalk south toward\nRoute 13 and look for Kingler.
 Dark Cave - The quiet burrow
 Dark Cave, Route 31 entrance\nLook for scraped stone by the dry\npath east of the entrance.
-Dark Cave\nReturn to the burrow beside the\nnorthern puddle for your Smoke Ball.
+Dark Cave\nReturn to the western burrow\nby the rocks for your Smoke Ball.
 Dark Cave\nComplete. Smoke Ball collected.
 I keep finding new scratches here.\nSomething digs in the soft rock.\rCheck the dry path east of here.\nI have left the burrow undisturbed.
-Fine scratches run north toward the\npuddle. The burrow is on dry ground\njust before the water.
+Follow the dry path north.\nLook for the burrow beside the\nwestern rock wall.
 You hear a soft rustle underground.\nA Dunsparce is peeking out.\nApproach it? (Lv. 8)
 A worn Smoke Ball lies by the burrow.\nYou brush off the dust and take it.
-Dark Cave\nFind the burrow just south of the\nnorthern puddle.
+Dark Cave\nFollow the path north to the burrow\nby the western rocks.
 A Rift in Time
 Ilex Forest\nSpeak to Celebi by the shrine.\rGrovyle needs a path back to\nTemporal Tower.
 Ilex Forest\nGrovyle made it home.\rCelebi has something for you\nby the shrine.

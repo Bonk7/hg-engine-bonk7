@@ -66,7 +66,7 @@ if __name__ == "__main__":
     operation, *arguments = sys.argv[1:]
     paths = list(map(Path, arguments))
     if operation == "elm":
-        add_quest_object(*paths, 11, 25, 99, 2082)
+        add_quest_object(*paths, 10, 24, 99, 2082)
     elif operation == "early-stones":
         union_cave, tower, route_center, route_32 = paths
         add_quest_object(union_cave, 27, 31, 87, 2086, 2632, 30)

@@ -14,7 +14,7 @@ if __name__ == "__main__":
     for bank, x, z, sprite, script, *hide_flag in (
         (169, 4, 24, 99, 2260),   # Dark Cave, Route 31 side researcher
         (169, 8, 21, 84, 2261),   # Scraped stone
-        (169, 11, 12, 84, 2262, 2915),  # Dunsparce burrow
+        (169, 7, 12, 84, 2262, 2915),  # Dunsparce burrow
         (39, 347, 166, 328, 2250),  # Route 38, farm worker
         (39, 322, 173, 84, 2251),   # Stripped stalks
         (39, 300, 185, 1017, 2252, 2901), # Farfetch'd
@@ -24,8 +24,8 @@ if __name__ == "__main__":
         (44, 662, 201, 84, 2256, 2905),  # Gligar ledge
         (17, 1413, 305, 347, 2257), # Route 12, fisherman
         (17, 1426, 318, 84, 2258),  # Tide line
-        (17, 1412, 350, 84, 2259, 2909), # Kingler shell pile
-        (107, 14, 29, 84, 2244),  # Sprout Tower notice
+        (17, 1412, 334, 84, 2259, 2909), # Kingler shell pile
+        (107, 13, 28, 84, 2244),  # Sprout Tower notice
         (150, 10, 16, 84, 2245),  # Sprout Tower beam mark
         (150, 12, 13, 352, 2246),  # Falkner
         (5, 14, 25, 84, 2247),    # Burned Tower notice
@@ -35,8 +35,8 @@ if __name__ == "__main__":
         (237, 18, 46, 84, 2240),  # Mt. Mortar 2F survey marker
         (118, 27, 48, 99, 2241),  # Whirl Islands survey
         (228, 18, 36, 84, 2242),  # Whirl Islands B1F tide marker
-        (148, 26, 29, 1050, 2188),  # Union Cave: Onix and its three singing stones
-        (148, 20, 24, 84, 2189),
+        (148, 25, 27, 1050, 2188),  # Union Cave: Onix and its three singing stones
+        (148, 19, 23, 84, 2189),
         (148, 24, 28, 84, 2190),
         (148, 23, 26, 84, 2191),
         (424, 9, 14, 99, 2182),   # Pewter Museum
