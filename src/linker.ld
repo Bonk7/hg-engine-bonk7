@@ -12,6 +12,7 @@ SECTIONS {
                 FILL (0xABCD)
 
                 __text_start = . ;
+                *(.rodata.hg_header)
                 *(.init)
                 *(.text)
                 *(.ctors)

@@ -1,3 +1,4 @@
+#include "constants/file.h"
 #include "constants/item.h"
 #include "pokemon_storage_system.h"
 #include "save.h"
@@ -87,7 +88,7 @@ static BOOL MatchMembers(struct BoxPokemon *mon, const struct PresetMember *memb
     return TRUE;
 }
 
-static u16 LoadPreset(PCStorage *storage, struct Party *party, int preset)
+static u16 LoadPreset(PCStorage *storage, struct Party *party, int preset, struct PartyPokemon *incoming)
 {
     struct PresetHeader header;
     memcpy(&header, PresetBlock(storage, preset, 3), sizeof(header));
@@ -119,7 +120,6 @@ static u16 LoadPreset(PCStorage *storage, struct Party *party, int preset)
         }
     }
 
-    struct PartyPokemon incoming[TEAM_SIZE];
     u8 modifiers[TEAM_SIZE][sizeof(party->aprijuiceModifiers[0])] = {0};
     u32 retained = 0;
     BOOL canBattle = FALSE;
@@ -203,7 +203,14 @@ u16 BoxLink_ApplyPreset(SCRIPTCONTEXT *ctx, u16 preset, BOOL saving)
     if (party->count < 1 || party->count > party->maxPossibleCount || party->maxPossibleCount > TEAM_SIZE) {
         return PRESET_EMPTY;
     }
-    return saving ? SavePreset(storage, party, preset) : LoadPreset(storage, party, preset);
+    if (saving) return SavePreset(storage, party, preset);
+
+    // Stage six party records off the field script stack, including during PC scans.
+    struct PartyPokemon *incoming = sys_AllocMemory(HEAPID_WORLD, TEAM_SIZE * sizeof(*incoming));
+    if (!incoming) return PRESET_NO_SPACE;
+    u16 result = LoadPreset(storage, party, preset, incoming);
+    sys_FreeMemoryEz(incoming);
+    return result;
 }
 
 void BoxLink_AddMenuOptions(SCRIPTCONTEXT *ctx, BOOL presetList)

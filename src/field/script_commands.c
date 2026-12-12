@@ -50,7 +50,7 @@ BOOL ScrCmd_GiveEgg(SCRIPTCONTEXT *ctx)
     u8 partyCount = party->count;
     if (partyCount < 6) {
         struct PartyPokemon *pokemon = AllocMonZeroed(11);
-        ZeroMonData(pokemon);
+        if (!pokemon) return FALSE;
         int val = sub_02017FE4(1, offset);
 
         SetEggStats(pokemon, species, 1, profile, 3, val);
@@ -98,7 +98,7 @@ BOOL ScrCmd_GiveTogepiEgg(SCRIPTCONTEXT *ctx)
     }
 
     togepi = AllocMonZeroed(11);
-    ZeroMonData(togepi);
+    if (!togepi) return FALSE;
 
     SetEggStats(togepi, SPECIES_TOGEPI, 1, profile, 3, sub_02017FE4(1, 13));
 
@@ -140,6 +140,39 @@ BOOL ScrCmd_GiveTogepiEgg(SCRIPTCONTEXT *ctx)
     return FALSE;
 }
 
+// Both recipients use boxed data. A deposited Pokémon has no party-only tail.
+static void TransferEggMoves(struct BoxPokemon *recipient, struct BoxPokemon *donor)
+{
+    if (GetBoxMonData(recipient, MON_DATA_HELD_ITEM, NULL) != ITEM_MIRROR_HERB &&
+        GetBoxMonData(recipient, MON_DATA_SPECIES, NULL) != GetBoxMonData(donor, MON_DATA_SPECIES, NULL)) {
+        return;
+    }
+
+    u16 known[4];
+    unsigned slot = 0;
+    for (unsigned i = 0; i < NELEMS(known); i++) {
+        known[i] = GetBoxMonData(recipient, MON_DATA_MOVE1 + i, NULL);
+    }
+    while (slot < NELEMS(known) && known[slot]) slot++;
+    if (slot == NELEMS(known)) return;
+
+    u16 eligible[MAX_EGG_MOVES];
+    unsigned count = LoadBoxEggMoves(recipient, eligible);
+    for (unsigned i = 0; i < NELEMS(known) && slot < NELEMS(known); i++) {
+        u32 move = GetBoxMonData(donor, MON_DATA_MOVE1 + i, NULL);
+        if (!move || move == known[0] || move == known[1] || move == known[2] || move == known[3]) continue;
+        for (unsigned j = 0; j < count; j++) {
+            if (move != eligible[j]) continue;
+            SetBoxMonData(recipient, MON_DATA_MOVE1 + slot, &move);
+            u32 pp = GetBoxMonData(recipient, MON_DATA_MOVE1MAXPP + slot, NULL);
+            SetBoxMonData(recipient, MON_DATA_MOVE1PP + slot, &pp);
+            known[slot] = move;
+            while (slot < NELEMS(known) && known[slot]) slot++;
+            break;
+        }
+    }
+}
+
 BOOL ScrCmd_DaycareSanitizeMon(SCRIPTCONTEXT *ctx)
 {
     struct PartyPokemon *partyMon;
@@ -147,15 +180,15 @@ BOOL ScrCmd_DaycareSanitizeMon(SCRIPTCONTEXT *ctx)
     FieldSystem *fieldSystem = ctx->fsys;
     u16 party_slot = ScriptGetVar(ctx);
     u16 *ret_ptr = ScriptGetVarPointer(ctx);
-    void *party = SaveData_GetPlayerPartyPtr(fieldSystem->savedata);
-    partyMon = Party_GetMonByIndex(party, party_slot);
+    struct Party *party = SaveData_GetPlayerPartyPtr(fieldSystem->savedata);
 
     *ret_ptr = 0;
 
-    if (party_slot == 0xFF) {
+    if (party_slot >= NELEMS(party->members) || party_slot >= party->count) {
         return FALSE;
     }
 
+    partyMon = Party_GetMonByIndex(party, party_slot);
     u32 held_item = GetMonData(partyMon, MON_DATA_HELD_ITEM, NULL);
     if (held_item == ITEM_GRISEOUS_ORB) {
         BAG_DATA *bag = Sav2_Bag_get(fieldSystem->savedata);
@@ -184,144 +217,11 @@ BOOL ScrCmd_DaycareSanitizeMon(SCRIPTCONTEXT *ctx)
         }
     }
 
-    // Get the other mon in the Daycare
     Daycare *daycare = Save_Daycare_Get(SaveBlock2_get());
-    struct BoxPokemon *daycareMon;
-
-    daycareMon = Daycare_GetBoxMonI(daycare, 0);
-
-    // Only perform custom logic if there is already a deposited mon
-    if (GetBoxMonData(daycareMon, MON_DATA_SPECIES, NULL) != SPECIES_NONE) {
-        u32 inheriterMoves[4];
-        u32 donorMoves[4];
-        u16 temp_egg_moves[MAX_EGG_MOVES];
-        u16 baby_egg_moves[MAX_EGG_MOVES];
-        u8 potentialOverrideMoveSlot;
-        u8 numEggMoves;
-        u32 newMove;
-        u32 pp;
-        // u8 buf[64];
-
-        // Begin custom logic for Mirror Herb
-        if (GetMonData(partyMon, MON_DATA_HELD_ITEM, NULL) == ITEM_MIRROR_HERB || GetMonData(partyMon, MON_DATA_SPECIES, NULL) == GetBoxMonData(daycareMon, MON_DATA_SPECIES, NULL)) {
-            // sprintf(buf, "Party mon logic.\n");
-            // debugsyscall(buf);
-
-            // Check if there is an empty moveslot
-            for (potentialOverrideMoveSlot = 0; potentialOverrideMoveSlot < 4; potentialOverrideMoveSlot++) {
-                if (GetMonData(partyMon, MON_DATA_MOVE1 + potentialOverrideMoveSlot, NULL) == MOVE_NONE) {
-                    break;
-                }
-            }
-
-            // sprintf(buf, "potentialOverrideMoveSlot: %d.\n", potentialOverrideMoveSlot);
-            // debugsyscall(buf);
-
-            for (u8 i = 0; i < 4; i++) {
-                inheriterMoves[i] = GetMonData(partyMon, MON_DATA_MOVE1 + i, NULL);
-                // sprintf(buf, "inheriterMoves %d: %d.\n", i, inheriterMoves[i]);
-                // debugsyscall(buf);
-            }
-
-            if (potentialOverrideMoveSlot != 4) {
-                numEggMoves = LoadEggMoves(partyMon, temp_egg_moves);
-
-                u32 numAvailableToInheritMoves = 0;
-                for (u8 i = 0; i < numEggMoves; i++) {
-                    if (temp_egg_moves[i] != inheriterMoves[0] && temp_egg_moves[i] != inheriterMoves[1] && temp_egg_moves[i] != inheriterMoves[2] && temp_egg_moves[i] != inheriterMoves[3]) {
-                        baby_egg_moves[numAvailableToInheritMoves] = temp_egg_moves[i];
-
-                        // sprintf(buf, "baby_egg_moves %d: %d.\n", numAvailableToInheritMoves, baby_egg_moves[numAvailableToInheritMoves]);
-                        // debugsyscall(buf);
-
-                        numAvailableToInheritMoves++;
-                    }
-                }
-
-                donorMoves[0] = GetBoxMonData(daycareMon, MON_DATA_MOVE1, NULL);
-                donorMoves[1] = GetBoxMonData(daycareMon, MON_DATA_MOVE2, NULL);
-                donorMoves[2] = GetBoxMonData(daycareMon, MON_DATA_MOVE3, NULL);
-                donorMoves[3] = GetBoxMonData(daycareMon, MON_DATA_MOVE4, NULL);
-
-                for (u8 i = 0; i < 4; i++) {
-                    for (u8 j = 0; j < numAvailableToInheritMoves; j++) {
-                        if (donorMoves[i] == baby_egg_moves[j]) {
-                            newMove = baby_egg_moves[j];
-                            SetMonData(partyMon, MON_DATA_MOVE1 + potentialOverrideMoveSlot, &newMove);
-                            pp = GetMonData(partyMon, MON_DATA_MOVE1MAXPP + potentialOverrideMoveSlot, NULL);
-                            SetMonData(partyMon, MON_DATA_MOVE1PP + potentialOverrideMoveSlot, &pp);
-                            potentialOverrideMoveSlot++;
-                            if (potentialOverrideMoveSlot >= 4) {
-                                break;
-                            }
-                        }
-                    }
-                    if (potentialOverrideMoveSlot >= 4) {
-                        break;
-                    }
-                }
-            }
-        }
-
-        if (GetBoxMonData(daycareMon, MON_DATA_HELD_ITEM, NULL) == ITEM_MIRROR_HERB || GetMonData(partyMon, MON_DATA_SPECIES, NULL) == GetBoxMonData(daycareMon, MON_DATA_SPECIES, NULL)) {
-            // sprintf(buf, "Party mon logic.\n");
-            // debugsyscall(buf);
-
-            // Check if there is an empty moveslot
-            for (potentialOverrideMoveSlot = 0; potentialOverrideMoveSlot < 4; potentialOverrideMoveSlot++) {
-                if (GetBoxMonData(daycareMon, MON_DATA_MOVE1 + potentialOverrideMoveSlot, NULL) == MOVE_NONE) {
-                    break;
-                }
-            }
-
-            // sprintf(buf, "potentialOverrideMoveSlot: %d.\n", potentialOverrideMoveSlot);
-            // debugsyscall(buf);
-
-            for (u8 i = 0; i < 4; i++) {
-                inheriterMoves[i] = GetMonData(partyMon, MON_DATA_MOVE1 + i, NULL);
-                // sprintf(buf, "inheriterMoves %d: %d.\n", i, inheriterMoves[i]);
-                // debugsyscall(buf);
-            }
-
-            if (potentialOverrideMoveSlot != 4) {
-                numEggMoves = LoadEggMoves((struct PartyPokemon *)daycareMon, baby_egg_moves);
-
-                u32 numAvailableToInheritMoves = 0;
-                for (u8 i = 0; i < numEggMoves; i++) {
-                    if (temp_egg_moves[i] != inheriterMoves[0] && temp_egg_moves[i] != inheriterMoves[1] && temp_egg_moves[i] != inheriterMoves[2] && temp_egg_moves[i] != inheriterMoves[3]) {
-                        baby_egg_moves[numAvailableToInheritMoves] = temp_egg_moves[i];
-
-                        // sprintf(buf, "baby_egg_moves %d: %d.\n", numAvailableToInheritMoves, baby_egg_moves[numAvailableToInheritMoves]);
-                        // debugsyscall(buf);
-
-                        numAvailableToInheritMoves++;
-                    }
-                }
-
-                donorMoves[0] = GetMonData(partyMon, MON_DATA_MOVE1, NULL);
-                donorMoves[1] = GetMonData(partyMon, MON_DATA_MOVE2, NULL);
-                donorMoves[2] = GetMonData(partyMon, MON_DATA_MOVE3, NULL);
-                donorMoves[3] = GetMonData(partyMon, MON_DATA_MOVE4, NULL);
-
-                for (u8 i = 0; i < 4; i++) {
-                    for (u8 j = 0; j < numAvailableToInheritMoves; j++) {
-                        if (donorMoves[i] == baby_egg_moves[j]) {
-                            newMove = baby_egg_moves[j];
-                            SetBoxMonData(daycareMon, MON_DATA_MOVE1 + potentialOverrideMoveSlot, &newMove);
-                            pp = GetBoxMonData(daycareMon, MON_DATA_MOVE1MAXPP + potentialOverrideMoveSlot, NULL);
-                            SetBoxMonData(daycareMon, MON_DATA_MOVE1PP + potentialOverrideMoveSlot, &pp);
-                            potentialOverrideMoveSlot++;
-                            if (potentialOverrideMoveSlot >= 4) {
-                                break;
-                            }
-                        }
-                    }
-                    if (potentialOverrideMoveSlot >= 4) {
-                        break;
-                    }
-                }
-            }
-        }
+    struct BoxPokemon *other = Daycare_GetBoxMonI(daycare, 0);
+    if (GetBoxMonData(other, MON_DATA_SPECIES, NULL) != SPECIES_NONE) {
+        TransferEggMoves(&partyMon->box, other);
+        TransferEggMoves(other, &partyMon->box);
     }
     return FALSE;
 }

@@ -1649,6 +1649,7 @@ BOOL LONG_CALL Party_UpdateDeerlingSeasonForm(struct Party *party);
  *  @param dest destination for the array of egg moves
  *  @return number of egg moves in dest
  */
+u8 LONG_CALL LoadBoxEggMoves(struct BoxPokemon *pokemon, u16 *dest);
 u8 LONG_CALL LoadEggMoves(struct PartyPokemon *pokemon, u16 *dest);
 
 /**

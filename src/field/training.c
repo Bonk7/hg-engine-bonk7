@@ -19,7 +19,7 @@ u16 Training_GetTargetLevel(void *saveData)
 BOOL Training_TrainPartyMember(void *saveData, u16 slot)
 {
     struct Party *party = SaveData_GetPlayerPartyPtr(saveData);
-    if (slot >= party->count) {
+    if (slot >= NELEMS(party->members) || slot >= party->count) {
         return FALSE;
     }
 
@@ -41,7 +41,7 @@ BOOL Training_TrainPartyMember(void *saveData, u16 slot)
 BOOL Training_TransferStats(void *saveData, u16 slot, BOOL editIVs, u8 values[6], BOOL apply)
 {
     struct Party *party = SaveData_GetPlayerPartyPtr(saveData);
-    if (slot >= party->count || (editIVs && !CheckScriptFlag(FLAG_CHAMPION_CLEARED))) {
+    if (slot >= NELEMS(party->members) || slot >= party->count || (editIVs && !CheckScriptFlag(FLAG_CHAMPION_CLEARED))) {
         return FALSE;
     }
     struct PartyPokemon *mon = Party_GetMonByIndex(party, slot);

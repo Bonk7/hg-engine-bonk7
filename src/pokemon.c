@@ -28,7 +28,7 @@ struct OVERWORLD_TAG *LONG_CALL ObjectEvent_GetGraphicsInfo(u32 spriteId);
 // [preevo] = {species, form}, [postevo] = {species, form},
 u16 ALIGN4 gEvolutionSceneOverride[2][2];
 
-char __attribute__((section(".init"))) sHeaderString[] = "hg-engine rocks!";
+const char __attribute__((section(".rodata.hg_header"))) sHeaderString[] = "hg-engine rocks!";
 // #include "../data/IconPaletteTable.c"
 
 /**
@@ -974,7 +974,12 @@ BOOL LONG_CALL Party_TryResetShaymin(struct Party *party, int min_max, const str
  */
 u8 LONG_CALL LoadEggMoves(struct PartyPokemon *pokemon, u16 *dest)
 {
-    u16 species = PokeOtherFormMonsNoGet(GetMonData(pokemon, MON_DATA_SPECIES, NULL), GetMonData(pokemon, MON_DATA_FORM, NULL));
+    return LoadBoxEggMoves(&pokemon->box, dest);
+}
+
+u8 LONG_CALL LoadBoxEggMoves(struct BoxPokemon *pokemon, u16 *dest)
+{
+    u16 species = PokeOtherFormMonsNoGet(GetBoxMonData(pokemon, MON_DATA_SPECIES, NULL), GetBoxMonData(pokemon, MON_DATA_FORM, NULL));
     ReadFromNarcMemberByIdPair(dest, ARC_EGG_MOVES, 0, species * MAX_EGG_MOVES * sizeof(u16), MAX_EGG_MOVES * sizeof(u16));
 
     u8 count = 0;

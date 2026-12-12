@@ -2185,36 +2185,17 @@ BOOL CanSetFirstBattlerWithAbilityInSlotOrder(struct BattleStruct *ctx, u32 abil
         return TRUE;
     }
 
-    int counter = 0;
-    while (counter <= SPREAD_MOVE_LOOP_MAX) {
-        switch (ctx->clientLoopForSpreadMoves) {
-        case SPREAD_MOVE_LOOP_ALLY: {
-            counter++;
-            int ally = BATTLER_ALLY(ctx->attack_client);
-            if (GetBattlerAbility(ctx, ally) == ability) {
-                ctx->battlerIdTemp = ally;
-                return TRUE;
-            }
-        }
-            FALLTHROUGH;
-        case SPREAD_MOVE_LOOP_OPPONENT_LEFT: {
-            counter++;
-            int opLeft = BATTLER_OPPONENT_SIDE_LEFT(ctx->attack_client);
-            if (GetBattlerAbility(ctx, opLeft) == ability) {
-                ctx->battlerIdTemp = opLeft;
-                return TRUE;
-            }
-        }
-            FALLTHROUGH;
-        case SPREAD_MOVE_LOOP_OPPONENT_RIGHT: {
-            counter++;
-            int opRight = BATTLER_OPPONENT_SIDE_RIGHT(ctx->attack_client);
-            if (GetBattlerAbility(ctx, opRight) == ability) {
-                ctx->battlerIdTemp = opRight;
-                return TRUE;
-            }
-            break;
-        }
+    // The spread-move cursor can already be past the final target.
+    // Check each remaining slot once, without mutating the caller's cursor.
+    const int targets[] = {
+        BATTLER_ALLY(ctx->attack_client),
+        BATTLER_OPPONENT_SIDE_LEFT(ctx->attack_client),
+        BATTLER_OPPONENT_SIDE_RIGHT(ctx->attack_client),
+    };
+    for (unsigned i = ctx->clientLoopForSpreadMoves; i < NELEMS(targets); i++) {
+        if (GetBattlerAbility(ctx, targets[i]) == ability) {
+            ctx->battlerIdTemp = targets[i];
+            return TRUE;
         }
     }
 

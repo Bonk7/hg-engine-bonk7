@@ -406,8 +406,8 @@ static BOOL MegaQuestLog_OpenDetail(SCRIPTCONTEXT *ctx, u16 selection)
     }
     if (!sMegaQuestDetail.pixelBuffer) {
         if (line) String_Delete(line);
-        if (quest != ui) DestroyMsgData(quest);
-        DestroyMsgData(ui);
+        if (quest && quest != ui) DestroyMsgData(quest);
+        if (ui) DestroyMsgData(ui);
         return FALSE;
     }
     FillWindowPixelBuffer(&sMegaQuestDetail, 15);
@@ -587,7 +587,7 @@ BOOL ScrCmd_FinishMoveRelearner(SCRIPTCONTEXT *ctx)
         *result = args->result[0] == 0 ? 0 : 255;
         *runningApp = NULL;
         // The Center egg tutor stores its list inside the arguments.
-        if (args->eligibleMoves != args->moves)
+        if (args->eligibleMoves && args->eligibleMoves != args->moves)
             sys_FreeMemoryEz(args->eligibleMoves);
         sys_FreeMemoryEz(args);
     }
@@ -599,7 +599,7 @@ static BOOL CenterEggMoves(SCRIPTCONTEXT *ctx, u16 action)
     VarSet(ctx->fsys, 0x8007, 0);
     struct Party *party = SaveData_GetPlayerPartyPtr(ctx->fsys->savedata);
     u16 slot = VarGet(ctx->fsys, 0x8005);
-    if (slot >= party->count) {
+    if (slot >= NELEMS(party->members) || slot >= party->count) {
         return FALSE;
     }
     struct PartyPokemon *mon = Party_GetMonByIndex(party, slot);
@@ -623,7 +623,7 @@ static BOOL CenterEggMoves(SCRIPTCONTEXT *ctx, u16 action)
         VarSet(ctx->fsys, 0x8007, available);
         return FALSE;
     }
-    if (action != EGG_TUTOR_OPEN) {
+    if (action != EGG_TUTOR_OPEN || *(void **)FieldSysGetAttrAddr(ctx->fsys, SCRIPTENV_AC)) {
         return FALSE;
     }
 
