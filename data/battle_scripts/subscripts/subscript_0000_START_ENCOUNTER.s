@@ -67,6 +67,20 @@ _TotemEncounter:
 _SendOutPokemonMessage:
     Wait
     WaitButtonABTime 30
+    // Only the first phase sets this flag. Apply once, before switch-in abilities.
+    CompareVarToValue OPCODE_FLAG_NOT, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_LEGENDARY_TRIAL, _CheckSendOut
+    UpdateMonData OPCODE_ADD, BATTLER_CATEGORY_ENEMY, BMON_DATA_STAT_CHANGE_ATK, 1
+    UpdateMonData OPCODE_ADD, BATTLER_CATEGORY_ENEMY, BMON_DATA_STAT_CHANGE_DEF, 1
+    UpdateMonData OPCODE_ADD, BATTLER_CATEGORY_ENEMY, BMON_DATA_STAT_CHANGE_SPEED, 1
+    UpdateMonData OPCODE_ADD, BATTLER_CATEGORY_ENEMY, BMON_DATA_STAT_CHANGE_SPATK, 1
+    UpdateMonData OPCODE_ADD, BATTLER_CATEGORY_ENEMY, BMON_DATA_STAT_CHANGE_SPDEF, 1
+    PlayBattleAnimation BATTLER_CATEGORY_ENEMY, BATTLE_ANIMATION_STAT_BOOST
+    Wait
+    PrintGlobalMessage 1761, TAG_NICKNAME, BATTLER_CATEGORY_ENEMY
+    Wait
+    WaitButtonABTime 30
+
+_CheckSendOut:
     CompareVarToValue OPCODE_FLAG_SET, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_MULTI, _SendOutPokemonMessage_Multi
     CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_DOUBLES, _SendOutPokemonMessage_Doubles
     // Go! {0}!
