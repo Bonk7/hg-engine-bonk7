@@ -105,7 +105,7 @@ scrdef PortableBoxLink
 scrdef DebugSaveSetup
 scrdef DebugMenuPlayer
 scrdef AlphResearch
-scrdef CenterServices
+scrdef CenterMoveDesk
 scrdef CaptureReview
 scrdef CenterShinyTrial
 scrdef ElmMegaResearch
@@ -162,9 +162,11 @@ scrdef BurrowTrailTracks
 scrdef BurrowTrailEncounter
 scrdef GrovyleTimeQuest
 scrdef CelebiTimeQuest
+scrdef CenterSettingsDesk
+scrdef LeagueTeamDesk
 scrdef_end
 
-CenterServices:
+LeagueTeamDesk:
     play_se SEQ_SE_DP_SELECT
     lockall
     faceplayer
@@ -172,8 +174,35 @@ CenterServices:
     touchscreen_menu_hide
     menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
     menu_item_add 156, 255, 1
+    goto CenterMoveOptions
+
+CenterMoveDesk:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    faceplayer
+    msgbox_extern 40, 580
+    touchscreen_menu_hide
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+CenterMoveOptions:
     menu_item_add 157, 255, 2
     menu_item_add 354, 255, 7
+    menu_item_add 131, 255, 6
+    menu_exec
+    touchscreen_menu_show
+    closemsg
+    switch VAR_SPECIAL_RESULT
+    case 1, VioletTrainingMenu
+    case 2, CenterMoveReminder
+    case 7, CenterEggMoveTutor
+    goto VioletTrainingExit
+
+CenterSettingsDesk:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    faceplayer
+    msgbox_extern 40, 581
+    touchscreen_menu_hide
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
     menu_item_add 158, 255, 3
     menu_item_add 164, 255, 4
     menu_item_add 280, 255, 5
@@ -183,16 +212,11 @@ CenterServices:
     touchscreen_menu_show
     closemsg
     switch VAR_SPECIAL_RESULT
-    case 1, VioletTrainingMenu
-    case 2, CenterMoveReminder
-    case 7, CenterEggMoveTutor
     case 3, CenterTeamExp
     case 4, CenterBattleSettings
     case 5, CenterMegaEvolution
     case 8, CenterPlayerOutfit
-    releaseall
-    endstd
-    end
+    goto VioletTrainingExit
 
 scr_seq_0003_002:
     play_se SEQ_SE_DP_SELECT

@@ -62,6 +62,26 @@ def adjacent(pos):
     return {(pos[0] + dx, pos[1] + dz) for dx, dz in DIRECTIONS}
 
 
+def interaction_tiles(inside, pos):
+    # A player can speak across a counter (behavior 0x80) but cannot walk on it.
+    x, z = pos
+    tiles = adjacent(pos)
+    for dx, dz in DIRECTIONS:
+        if inside.get((x + dx, z + dz), 0) & 255 == 0x80:
+            tiles.add((x + dx * 2, z + dz * 2))
+    return tiles
+
+
+def position_conflict(objects, old, pos):
+    occupants = [o for o in objects if o[12:14] == pos]
+    if len(occupants) < 2:
+        return False
+    # Cherrygrove uses mutually exclusive open/closed staff on the same tile.
+    return not (len(occupants) == 2 and {o[4] for o in occupants} == {789, 790}
+                and all(o[1] == 336 and o[0] in old and old[o[0]][12:14] == pos
+                        and old[o[0]][4] == o[4] for o in occupants))
+
+
 def reachable(inside, outside, warps, obstacles):
     # Allow water traversal with field moves. Never walk backwards over ledges.
     def passable(value):
@@ -125,7 +145,7 @@ def main():
             seen = reachable(inside, outside, warps, obstacles)
             for obj in changed:
                 pos = obj[12:14]
-                if not inside.get(pos, BLOCKED) & BLOCKED and adjacent(pos) & seen:
+                if not inside.get(pos, BLOCKED) & BLOCKED and interaction_tiles(inside, pos) & seen:
                     accessible.add(pos)
         for obj in changed:
             checked += 1
@@ -133,7 +153,7 @@ def main():
             script = obj[5]
             if 2192 <= script <= 2238 and expected.pop(script, None) != (bank, *pos):
                 failures.append(f"Unexpected Ace {script} in bank {bank} at {pos}")
-            if pos not in accessible or pos in signs | warps or sum(o[12:14] == pos for o in objects) > 1:
+            if pos not in accessible or pos in signs | warps or position_conflict(objects, old, pos):
                 failures.append(f"Check bank {bank}, script {script}, tile {pos}")
     if expected:
         failures.append(f"Missing Ace scripts {sorted(expected)}")

@@ -127,7 +127,7 @@ I can train one team member up to\nLv. {STRVAR_1 52, 0, 0}. Want to train?\r
 Training complete! The Move Reminder\ncan help with any missed moves.\r
 That Pokémon cannot be trained here.\nTry a team member below my target level.\r
 How can I help your team?\r
-Catch-up training
+Level up
 Adjust EVs
 Back
 Choose a stat to adjust.\r
@@ -578,3 +578,5 @@ Which outfit would you like?
 Regular outfit
 Team Rocket outfit
 Change outfit
+Welcome to the Move Desk!\nHow can I help?\r
+Welcome to Trainer Services!\nWhat would you like to do?\r

@@ -1,14 +1,18 @@
-"""Add the team-services attendant and Shiny Trial host to Pokémon Center ground floors."""
+"""Reuse the link counters for team services and keep the separate Shiny Trial host."""
 
 from pathlib import Path
 import struct
 import sys
 
+from patch_mega_story import remove_generated_objects
 
-SERVICE_SCRIPT = 2079
+TRAINING = 2074
+MOVE_DESK = 2079
+SETTINGS = 2265
+LEAGUE_TEAM_DESK = 2266
 SHINY_TRIAL_SCRIPT = 2081
 NURSE_SPRITE = 335
-ATTENDANT_SPRITE = 341
+LINK_RECEPTIONIST = 336
 SHINY_TRIAL_HOST_SPRITE = 344
 OBJECT = struct.Struct("<14HI")
 
@@ -18,7 +22,32 @@ CENTER_LOBBIES = (
     66, 78, 153, 160, 163, 178, 212, 222, 232, 264, 315, 350,
     363, 383, 389, 420, 428, 435, 453, 460, 463, 466, 480, 486,
 )
-POSITIONS = {**dict.fromkeys(CENTER_LOBBIES, (10, 14)), 271: (8, 21)}
+LEAGUE = 271
+
+
+def assign_counters(path: Path, bank: int) -> None:
+    # Old builds added a separate team attendant. Keep every other local ID intact.
+    remove_generated_objects(path, {MOVE_DESK: 0}, sprite=341)
+    data = bytearray(path.read_bytes())
+    offset = 4 + 20 * struct.unpack_from("<I", data)[0]
+    count = struct.unpack_from("<I", data, offset)[0]
+    desks = {(2, 4): TRAINING, (6, 4): MOVE_DESK, (11, 4): SETTINGS}
+    if bank == LEAGUE:
+        desks = {(3, 13): LEAGUE_TEAM_DESK, (19, 13): SETTINGS}
+    found = set()
+    for i in range(count):
+        start = offset + 4 + i * OBJECT.size
+        obj = OBJECT.unpack_from(data, start)
+        if obj[1] != LINK_RECEPTIONIST or obj[12:14] not in desks:
+            continue
+        # Cherrygrove swaps two receptionists according to story flags.
+        # Give both variants the same service without touching their flags.
+        pos = obj[12:14]
+        found.add(pos)
+        struct.pack_into("<H", data, start + 10, desks[pos])
+    if found != desks.keys():
+        raise ValueError(f"{path}: missing link counters {desks.keys() - found}")
+    path.write_bytes(data)
 
 
 def add_staff_member(path: Path, x: int, z: int, sprite: int, script: int) -> None:
@@ -52,9 +81,9 @@ def add_staff_member(path: Path, x: int, z: int, sprite: int, script: int) -> No
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    for bank, (x, z) in POSITIONS.items():
+    for bank in (*CENTER_LOBBIES, LEAGUE):
         path = directory / f"2_{bank:03d}"
-        add_staff_member(path, x, z, ATTENDANT_SPRITE, SERVICE_SCRIPT)
+        assign_counters(path, bank)
         # Two lobbies have an existing pedestrian at the default host position.
-        host_x, host_z = (4, 21) if bank == 271 else (7 if bank in (153, 212) else 6, 14)
+        host_x, host_z = (4, 21) if bank == LEAGUE else (7 if bank in (153, 212) else 6, 14)
         add_staff_member(path, host_x, host_z, SHINY_TRIAL_HOST_SPRITE, SHINY_TRIAL_SCRIPT)

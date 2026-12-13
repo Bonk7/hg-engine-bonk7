@@ -45,7 +45,7 @@ def training_pages(species, entry, learnset, moves, move_ids, machines, tutors):
     yields = [f"{name} {(evs >> (i * 2)) & 3}" for i, name in enumerate(("HP", "Atk", "Def", "Spe", "SpA", "SpD")) if (evs >> (i * 2)) & 3]
     pages = [["Training", "EV yield: " + (", ".join(yields) or "None")]]
     if learnset.get("EggMoves"):
-        pages.append(["Egg Move tutor", "Talk to the staff member", "in any Pokémon Center."])
+        pages.append(["Egg Move tutor", "Pokémon Center", "Middle counter upstairs."])
     for key, heading in (("LevelMoves", "Level-up moves"), ("MachineMoves", "TM/HM moves"),
                          ("EggMoves", "Egg moves")):
         display = []
