@@ -181,3 +181,34 @@ De vier Pokémon uit deze speurtochten hebben hun verborgen Ability, een bonusaa
 **A Rift in Time.** Praat met de shiny Grovyle ten westen van het altaar in Ilex Forest. Celebi kan hem vanaf het altaar terugsturen naar Temporal Tower. Na zijn vertrek krijg je TM161 (Leaf Blade). Heb je die TM al, dan krijg je een PP Max. Bij een volle tas bewaart Celebi je beloning. De voortgang staat in het reisdagboek.
 
 **Team Rocket-outfit.** Kies eerst Ethan of Lyra zoals gebruikelijk. Bij het begin van je avontuur kies je hun gewone kleding of hun Team Rocket-uniform. Je kunt later wisselen via **Change outfit** bij de rechterbalie in een Pokémon Center. Het uniform gebruikt de bestaande sprites voor lopen, healen en saven. Andere animaties, zoals fietsen, surfen en vissen, gebruiken de standaardkleding. De vermomming bij de Radio Tower staat los van deze kledingkeuze.
+
+### Dark Ball
+
+De Dark Ball garandeert een vangst waar vangen is toegestaan. Alle zes IV’s worden 31.
+Het aantal badges bepaalt het nieuwe level, ook als het wilde level hoger was.
+De soort behoudt zijn eigen groeicurve, aanvallen, EV’s, nature en shiny-status.
+De tas gebruikt het Dusk Ball-icoon en de opgeslagen Pokémon gebruikt de Dusk Ball.
+
+| Badges | Eerste gymgevecht | Ace | Level |
+| --- | --- | --- | --- |
+| 0 | Falkner | Pidgeot | 15 |
+| 1 | Bugsy | Scyther | 21 |
+| 2 | Whitney | Miltank | 25 |
+| 3 | Morty | Gengar | 30 |
+| 4 | Chuck | Poliwrath | 35 |
+| 5 | Jasmine | Steelix | 40 |
+| 6 | Pryce | Piloswine | 39 |
+| 7 | Clair | Kingdra | 48 |
+| 8 | Lt. Surge | Electivire | 58 |
+| 9 | Janine | Drapion | 59 |
+| 10 | Erika | Roserade | 60 |
+| 11 | Sabrina | Alakazam | 61 |
+| 12 | Brock | Rampardos | 62 |
+| 13 | Misty | Starmie | 62 |
+| 14 | Blaine | Magmortar | 65 |
+| 15 | Blue | Pidgeot | 69 |
+| 16 | Alle badges | — | 100 |
+
+In Johto geldt de verhaalvolgorde, in Kanto de oplopende ace-levels.
+De volgorde waarin je zelf de badges haalt heeft geen invloed.
+Controleer na een build de teams en de verpakte items met `python scripts/check_dark_ball.py`.

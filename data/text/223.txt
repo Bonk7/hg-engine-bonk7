@@ -1,1 +1,2 @@
 a {COLOR 255}Shiny Ball{COLOR 0}
+a {COLOR 255}Dark Ball{COLOR 0}
