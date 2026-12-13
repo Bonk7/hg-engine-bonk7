@@ -212,3 +212,24 @@ De tas gebruikt het Dusk Ball-icoon en de opgeslagen Pokémon gebruikt de Dusk B
 In Johto geldt de verhaalvolgorde, in Kanto de oplopende ace-levels.
 De volgorde waarin je zelf de badges haalt heeft geen invloed.
 Controleer na een build de teams en de verpakte items met `python scripts/check_dark_ball.py`.
+
+### Undercoverzaken van Team Rocket
+
+Spreek de agent op de route aan. Bij het aannemen kiest het spel willekeurig één
+van twee verdachten. De aanwijzing, de vermomming en het team horen bij elkaar.
+Na een nederlaag of een bezoek aan een andere route blijft dezelfde verdachte
+actief. Keer na winst terug naar de agent. Per zaak krijg je één Pokémon met
+een voorwerp en één Dark Ball.
+
+| Route | Zaak | Hoogste level Grunt | Geredde Pokémon | Voorwerp |
+| --- | --- | --- | --- | --- |
+| 33 | Vals alarm bij Union Cave | 17 | Houndour Lv. 15 | Charcoal |
+| 37 | Ontvoering tussen de Apricorn-bomen | 25 | Riolu Lv. 22 | Soothe Bell |
+| 48 | Illegale veerdienst | 35 | Lapras Lv. 32 | Mystic Water |
+| 6 | Gestolen havengenerator | 56 | Magnezone Lv. 53 | Magnet |
+| 7 | Valse vleugels bij Celadon | 57 | Flygon Lv. 54 | Dragon Fang |
+
+Test ook door de verkeerde verdachte te spreken, een gevecht te weigeren en
+de beloning met zes teamleden op te halen. Maak een plek vrij en spreek de
+agent opnieuw. Als alleen de bal niet past, blijft alleen die klaarstaan.
+Na voltooiing geeft de agent bij een volgend gesprek geen tweede beloning.

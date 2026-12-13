@@ -164,6 +164,9 @@ scrdef GrovyleTimeQuest
 scrdef CelebiTimeQuest
 scrdef CenterSettingsDesk
 scrdef LeagueTeamDesk
+#define ROCKET_CASE(route, ...) scrdef Officer##route ; scrdef West##route ; scrdef East##route
+#include "../rocket_cases.def"
+#undef ROCKET_CASE
 scrdef_end
 
 LeagueTeamDesk:
@@ -2351,6 +2354,7 @@ FalknerMegaGate:
 #include "event_quests.inc"
 #include "union_echo.inc"
 #include "route_aces.inc"
+#include "rocket_cases.inc"
 
 #include "cave_fieldwork.inc"
 

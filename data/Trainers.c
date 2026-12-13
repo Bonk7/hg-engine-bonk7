@@ -31604,6 +31604,25 @@ const TrainerData sTrainerData[] = {
 #include "leader_excursions.def"
 #undef EXCURSION_TRAINER
 
+#define UNDERCOVER(id, role, lvl, first, second, ace) \
+    [id] = { \
+        .name = "Grunt", \
+        .data = {.trainerClass = TRAINERCLASS_##role, .aiFlags = F_PRIORITIZE_SUPER_EFFECTIVE, \
+                 .battleType = SINGLE_BATTLE}, \
+        .party = { \
+            {.ivs = 75, .level = lvl - 2, .species = SPECIES_##first}, \
+            {.ivs = 75, .level = lvl - 1, .species = SPECIES_##second}, \
+            {.ivs = 90, .level = lvl, .species = SPECIES_##ace}, \
+        }, \
+        .text = {{.type = TRMSG_LOSE, .text = "So much for my cover!\n"}}, \
+    },
+#define ROCKET_CASE(route, state, msg, gift, level, item, id, lvl, a, b, c, d, e, f) \
+    UNDERCOVER(id, TEAM_ROCKET, lvl, a, b, c) \
+    UNDERCOVER(id + 1, TEAM_ROCKET_F, lvl, d, e, f)
+#include "rocket_cases.def"
+#undef ROCKET_CASE
+#undef UNDERCOVER
+
 };
 
 const u16 sTrainerTextOrder[] = {
@@ -32251,6 +32270,9 @@ const u16 sTrainerTextOrder[] = {
 #define ACE_REMATCH(route, id, ...) id,
 #include "route_ace_rematches.def"
 #undef ACE_REMATCH
+#define ROCKET_CASE(route, state, msg, gift, level, item, id, ...) id, id + 1,
+#include "rocket_cases.def"
+#undef ROCKET_CASE
 };
 
 const u32 sTrainerDataCount = sizeof(sTrainerData) / sizeof(sTrainerData[0]);

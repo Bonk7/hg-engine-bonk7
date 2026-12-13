@@ -50,6 +50,24 @@ if __name__ == "__main__":
     ):
         add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, script, *hide_flag)
 
+    # Officer, western suspect, eastern suspect. Both suspects wear civilian clothes.
+    cases = {
+        33: (34, (464, 469), (453, 471, 345), (469, 463, 346)),
+        37: (38, (392, 217), (387, 207, 41), (396, 195, 42)),
+        48: (147, (102, 340), (84, 322, 333), (102, 346, 325)),
+        6: (11, (1298, 273), (1292, 268, 348), (1305, 282, 327)),
+        7: (12, (1263, 239), (1254, 240, 341), (1267, 247, 37)),
+    }
+    source = Path(__file__).resolve().parents[1] / "data/rocket_cases.def"
+    routes = [int(line.split(",")[0].split("(")[1]) for line in source.read_text().splitlines()
+              if line.startswith("ROCKET_CASE(")]
+    if routes != list(cases):
+        raise ValueError("Rocket case scripts and placements must be in the same order")
+    for index, route in enumerate(routes):
+        bank, officer, west, east = cases[route]
+        for offset, (x, z, sprite) in enumerate(((*officer, 34), west, east)):
+            add_quest_object(directory / f"2_{bank:03d}", x, z, sprite, 2267 + index * 3 + offset)
+
     source = Path(__file__).resolve().parents[1] / "data/route_aces.def"
     rows = [line.removeprefix("ROUTE_ACE(").removesuffix(")").split(", ")
             for line in source.read_text().splitlines() if line.startswith("ROUTE_ACE(")]

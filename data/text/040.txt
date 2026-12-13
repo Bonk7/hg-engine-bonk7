@@ -580,3 +580,44 @@ Team Rocket outfit
 Change outfit
 Welcome to the Move Desk!\nHow can I help?\r
 Welcome to Trainer Services!\nWhat would you like to do?\r
+That officer seems worried.\nHave you asked what happened?
+Your partner is safe with me.\nMake room in your party first.
+I still have your Dark Ball.\nMake room in your Bag for it.
+You received a Dark Ball!\rIt never misses. The Pokémon gets\nperfect IVs and the next Gym’s level.
+I already gave my statement.\nTry the other suspect.
+The officer has my statement.\nIt’s good to have this sorted out.
+Officer: A rescue whistle sounded\noutside Union Cave. A false alarm!\rWhile we searched, Team Rocket\ntook our tracker, Houndour.\rWill you help us find it?
+Houndour left muddy prints heading\nwest. Look for a camper in the rain.
+I heard a whistle northeast of here.\nCheck the picnicker by Union Cave.
+Grunt: That dog sniffed out our\nstash! Think you can take it back?
+Grunt: All right! One whistle and\nit’ll run back to the officer.
+Houndour ran straight past me\nto you! Take good care of it.\rHoundour joined you with Charcoal!
+Two short whistles mean it’s safe.\nHoundour taught us that one.
+Officer: The Apricorn pickers found\na Riolu tied up in a cart.\rSomeone in disguise drove it away.\nWill you track down the driver?
+The cart lost a wheel northwest\nof here. Ask the farmer about it.
+A bell was ringing to the north.\nLook for the cowgirl to the east.
+Grunt: Riolu sensed my disguise.\nCan you beat Team Rocket too?
+Grunt: Take the keys! Tell the\nofficer the cart is unlocked.
+Riolu felt you coming before I did.\nIt wants to train with you.\rRiolu joined you with a Soothe Bell!
+The farmers fixed the cart.\nNow it only carries Apricorns.
+Officer: A Lapras was lured away\nwith a recording of its mother.\rTeam Rocket is selling it as a ferry.\nCan you shut down their operation?
+A hiker took a speaker uphill.\nSearch northwest of here.
+The ferry tickets came from a woman\njust south of me. Start there.
+Grunt: One ride costs a fortune!\nWant to fight for a free ticket?
+Grunt: I’ll cut the ropes. Go tell\nthe officer Lapras can swim free.
+Lapras sang all the way back.\nIt wants you aboard!\rLapras joined you with Mystic Water!
+There’s a real song on the wind now.\nNo more recordings.
+Officer: Someone stole a generator\nbound for Vermilion Harbor.\rOur Magnezone followed the cargo.\nCan you find the Rocket courier?
+An anchor was stamped on the crate.\nFind the sailor to the northwest.
+A woman signed for the cargo.\nShe headed southeast from here.
+Grunt: That magnet won’t let go!\nAre you here to fight for it?
+Grunt: Fine! The port gets its power.\nReport back to the officer.
+Magnezone got the lights back on!\nIt’s sticking with you now.\rMagnezone joined you with a Magnet!
+The lights at the harbor are back.\nShips can dock safely again.
+Officer: Team Rocket is selling\nfake wings outside Celadon.\rThey trapped a Flygon to pose for\nphotos. Will you free it?
+The receipts smell of fine cologne.\nCheck the gentleman to the west.
+A lady was counting the proceeds\nsoutheast of here. Question her.
+Grunt: These wings are genuine!\nCare to battle over that claim?
+Grunt: The show’s over. I’ll send\nFlygon back to the officer.
+Flygon circled us three times.\nIt’s waiting for you to take off!\rFlygon joined you with a Dragon Fang!
+The customers got their money back.\nThe wings made great kites.
