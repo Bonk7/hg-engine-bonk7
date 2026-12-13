@@ -233,3 +233,21 @@ Test ook door de verkeerde verdachte te spreken, een gevecht te weigeren en
 de beloning met zes teamleden op te halen. Maak een plek vrij en spreek de
 agent opnieuw. Als alleen de bal niet past, blijft alleen die klaarstaan.
 Na voltooiing geeft de agent bij een volgend gesprek geen tweede beloning.
+
+### Evolution Ball
+
+Na vier badges verkopen de reguliere Poké Marts de Evolution Ball voor ₽7.500.
+De vangkans is gelijk aan die van een Ultra Ball. Het icoon en de opgeslagen bal
+gebruiken de Nest Ball. De evolutie gebeurt direct bij een succesvolle vangst,
+vóór je de Pokémon inspecteert of naar een box stuurt. Level, aanvallen en
+shiny-status blijven behouden. Een gevangen Pidgey wordt bijvoorbeeld Pidgeot.
+Ook de tussenstap wordt in de Pokédex geregistreerd.
+
+Bij meerdere geldige evoluties bepaalt de persoonlijkheid de tak. Geslachtsregels
+blijven gelden. Nincada wordt Ninjask, zonder een tweede Pokémon te maken.
+Kan de Pokémon niet verder evolueren, dan worden maximaal drie IV’s op 31 gezet.
+De hoogste basisstats krijgen voorrang en al perfecte IV’s worden overgeslagen.
+
+Controleer de verpakte tabellen met `python scripts/check_evolution_ball.py`.
+Test een vangst met twee evoluties, een Eevee en een Pokémon zonder evolutie.
+Controleer in Summary ook de naam en de Ability en probeer de Dark Ball opnieuw.

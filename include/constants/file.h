@@ -151,6 +151,7 @@
 #define OVERLAY_INHERITMOVES                         150
 #define OVERLAY_CREATETRADEMON                       151
 #define OVERLAY_BATTLE_SELECTIONSCREENINPUT          152
+#define OVERLAY_CAPTURE_BALL_EFFECTS                 153
 
 #define MAX_ACTIVE_OVERLAYS 8
 

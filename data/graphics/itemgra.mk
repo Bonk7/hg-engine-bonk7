@@ -26876,25 +26876,35 @@ ITEMGFX_SRCS += $(ITEMGFX_DEPENDENCIES_DIR)/dusk_ball.png
 ITEMGFX_OBJS += $(ITEMGFX_DIR)/2688-00.NCGR
 ITEMGFX_PALS += $(ITEMGFX_DIR)/2688-01.NCLR
 
-$(ITEMGFX_DIR)/2689-00.NCGR:$(ITEMGFX_DEPENDENCIES_DIR)/dummy.png data/graphics/itemgra.mk
+$(ITEMGFX_DIR)/2689-00.NCGR:$(ITEMGFX_DEPENDENCIES_DIR)/nest_ball.png data/graphics/itemgra.mk
 	$(GFX) $< $@ -clobbersize -version101 -bitdepth 4
 
-$(ITEMGFX_DIR)/2689-01.NCLR:$(ITEMGFX_DEPENDENCIES_DIR)/dummy.png data/graphics/itemgra.mk
+$(ITEMGFX_DIR)/2689-01.NCLR:$(ITEMGFX_DEPENDENCIES_DIR)/nest_ball.png data/graphics/itemgra.mk
 	$(GFX) $< $@ -ir -bitdepth 4
 
-ITEMGFX_SRCS += $(ITEMGFX_DEPENDENCIES_DIR)/dummy.png
+ITEMGFX_SRCS += $(ITEMGFX_DEPENDENCIES_DIR)/nest_ball.png
 ITEMGFX_OBJS += $(ITEMGFX_DIR)/2689-00.NCGR
 ITEMGFX_PALS += $(ITEMGFX_DIR)/2689-01.NCLR
 
-$(ITEMGFX_DIR)/2690-00.NCGR:$(ITEMGFX_DEPENDENCIES_DIR)/return.png data/graphics/itemgra.mk
+$(ITEMGFX_DIR)/2690-00.NCGR:$(ITEMGFX_DEPENDENCIES_DIR)/dummy.png data/graphics/itemgra.mk
 	$(GFX) $< $@ -clobbersize -version101 -bitdepth 4
 
-$(ITEMGFX_DIR)/2690-01.NCLR:$(ITEMGFX_DEPENDENCIES_DIR)/return.png data/graphics/itemgra.mk
+$(ITEMGFX_DIR)/2690-01.NCLR:$(ITEMGFX_DEPENDENCIES_DIR)/dummy.png data/graphics/itemgra.mk
+	$(GFX) $< $@ -ir -bitdepth 4
+
+ITEMGFX_SRCS += $(ITEMGFX_DEPENDENCIES_DIR)/dummy.png
+ITEMGFX_OBJS += $(ITEMGFX_DIR)/2690-00.NCGR
+ITEMGFX_PALS += $(ITEMGFX_DIR)/2690-01.NCLR
+
+$(ITEMGFX_DIR)/2691-00.NCGR:$(ITEMGFX_DEPENDENCIES_DIR)/return.png data/graphics/itemgra.mk
+	$(GFX) $< $@ -clobbersize -version101 -bitdepth 4
+
+$(ITEMGFX_DIR)/2691-01.NCLR:$(ITEMGFX_DEPENDENCIES_DIR)/return.png data/graphics/itemgra.mk
 	$(GFX) $< $@ -ir -bitdepth 4
 
 ITEMGFX_SRCS += $(ITEMGFX_DEPENDENCIES_DIR)/return.png
-ITEMGFX_OBJS += $(ITEMGFX_DIR)/2690-00.NCGR
-ITEMGFX_PALS += $(ITEMGFX_DIR)/2690-01.NCLR
+ITEMGFX_OBJS += $(ITEMGFX_DIR)/2691-00.NCGR
+ITEMGFX_PALS += $(ITEMGFX_DIR)/2691-01.NCLR
 
 
 

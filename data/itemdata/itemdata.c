@@ -174610,4 +174610,13 @@ const ITEMDATA __data[] =
     .battleUseFunc = 1,
 },
 
+[ITEM_EVOLUTION_BALL] =
+{
+    ITEM_PRICE(7500),
+    .naturalGiftType = 31,
+    .fieldPocket = POCKET_BALLS,
+    .battlePocket = BATTLE_POCKET_POKE_BALLS,
+    .battleUseFunc = 1,
+},
+
 };

@@ -16,7 +16,7 @@ def main():
             aces[leader[1]] = max(map(int, re.findall(r"\.level = (\d+)", team)))
     johto = "FALKNER BUGSY WHITNEY MORTY CHUCK JASMINE PRYCE CLAIR".split()
     levels = [aces.pop(name) for name in johto] + sorted(aces.values()) + [100]
-    source = Path("src/battle/shiny_ball.c").read_text()
+    source = Path("src/individual/CaptureBallEffects.c").read_text()
     table = source.split("levels[] = {")[1].split("}")[0]
     assert len(levels) == 17 and levels == list(map(int, re.findall(r"\d+", table))), levels
 
@@ -30,7 +30,7 @@ def main():
     assert icons[2 * dark + 2][:4] == b"RGCN" and icons[2 * dark + 3][:4] == b"RLCN"
     assert icons[2 * dark + 2:2 * dark + 4] == icons[28:30]  # Dusk Ball art
     assert icons[2 * dark + 2:2 * dark + 4] != icons[-4:-2]
-    assert len(icons) == 2 * dark + 8  # Includes dummy and return.
+    assert len(icons) == 2 * len(names) + 6  # Includes dummy and return.
     assert unpack_from("<H", texts[222])[0] == len(names)
     for bank in (221, 223, 224):
         assert unpack_from("<H", texts[bank])[0] == len(names) - names.index("Shiny Ball")
